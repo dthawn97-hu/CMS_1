@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowLeft, Bold, Cake, DoorOpen, Italic, Link2, List, ListOrdered, LogOut, Minus, Plus, RefreshCw, Save, Search, Trash2, Underline as UIcon, CalendarCheck } from 'lucide-react';
 import { money } from '../store.jsx';
+import { EMPTY_TAX, taxLabel, taxSum, useTaxes } from '../taxStore.js';
 import { Btn, Card, Tabs, Title, VatPick, ask, toast } from '../ui.jsx';
 import { Lbl, Modal, Table, Underline, dmy, vnd } from './FinanceFunds.jsx';
 
@@ -12,10 +13,11 @@ const COUNTERS = { util: ['Quầy tiện ích', SVC, ['Tất cả', 'Dịch vụ
 const shell = 'rounded-xl border border-slate-200 bg-white';
 
 /* ---------------- Tạo hóa đơn bán hàng ---------------- */
-const blank = () => ({ id: uid(), items: [], vat: 0, paid: 0, customer: 'Khách lẻ', note: '', method: 'Tiền mặt', pay: '', payments: [] });
+const blank = () => ({ id: uid(), items: [], tax: EMPTY_TAX, paid: 0, customer: 'Khách lẻ', note: '', method: 'Tiền mặt', pay: '', payments: [] });
 export function PosInvoice() {
+  const [taxes] = useTaxes();
   const [q, setQ] = useState(''), [cat, setCat] = useState('Tất cả'), [ctr, setCtr] = useState('util'), [d, setD] = useState(blank()), [tab, setTab] = useState('pay'), [list, setList] = useState([]);
-  const tt = x => { const s = x.items.reduce((a, i) => a + i.price * i.n, 0); return s + Math.round(s * (x.vat || 0) / 100); }, sub = d.items.reduce((a, i) => a + i.price * i.n, 0), tot = tt(d), left = tot - d.paid, CATS = COUNTERS[ctr][2], svcs = COUNTERS[ctr][1].filter(s => (cat === 'Tất cả' || s.cat === cat) && s.name.toLowerCase().includes(q.toLowerCase())), patch = p => setD({ ...d, ...p });
+  const tt = x => { const s = x.items.reduce((a, i) => a + i.price * i.n, 0); return s + Math.round(s * taxSum(taxes, x.tax) / 100); }, sub = d.items.reduce((a, i) => a + i.price * i.n, 0), tot = tt(d), left = tot - d.paid, taxRate = taxSum(taxes, d.tax), tLabel = taxLabel(taxes, d.tax), CATS = COUNTERS[ctr][2], svcs = COUNTERS[ctr][1].filter(s => (cat === 'Tất cả' || s.cat === cat) && s.name.toLowerCase().includes(q.toLowerCase())), patch = p => setD({ ...d, ...p });
   const add = s => patch({ items: d.items.find(i => i.id === s.id) ? d.items.map(i => i.id === s.id ? { ...i, n: i.n + 1 } : i) : [...d.items, { ...s, n: 1 }] });
   const qty = (id, k) => patch({ items: d.items.flatMap(i => i.id === id ? (i.n + k > 0 ? [{ ...i, n: i.n + k }] : []) : [i]) });
   const finish = (inv, msg) => { setList([{ ...inv, no: `BH-${String(list.length + 1).padStart(4, '0')}`, date: today(), total: tt(inv) }, ...list.filter(x => x.id !== inv.id)]); setD(blank()); toast(msg); };
@@ -39,7 +41,7 @@ export function PosInvoice() {
             <span className="w-24 text-right max-md:flex-1 max-md:w-auto font-semibold">{vnd(i.price * i.n)}</span><button type="button" title="Bỏ dịch vụ" className="text-slate-400 hover:text-red-500 max-md:w-9 max-md:h-9 max-md:grid max-md:place-items-center" onClick={() => patch({ items: d.items.filter(x => x.id !== i.id) })}><Trash2 className="w-4 h-4" /></button></div>) : <p className="text-sm text-slate-400">Chưa chọn dịch vụ nào.</p>}</div>
         <div className="p-5 max-md:p-4"><div className="inline-flex max-md:flex bg-slate-100 rounded-xl p-1 mb-5">{[['pay', 'Thanh toán'], ['list', 'Danh sách đã thanh toán']].map(([k, l]) => <button key={k} type="button" onClick={() => setTab(k)} className={`px-4 max-md:px-2 max-md:flex-1 py-2 rounded-lg text-sm ${tab === k ? 'bg-white text-ink font-semibold shadow-sm' : 'text-slate-500'}`}>{l}</button>)}</div>
           {tab === 'pay' ? <><div className="grid grid-cols-2 gap-4"><Lbl l="Hình thức thanh toán"><select className="field" value={d.method} onChange={e => patch({ method: e.target.value })}>{METHODS.map(m => <option key={m}>{m}</option>)}</select></Lbl><Lbl l="Loại tiền"><select disabled className="field"><option>VND</option></select></Lbl></div>
-            <Lbl l="VAT" className="mt-4"><VatPick key={d.id} value={d.vat} onChange={v => patch({ vat: v })} /></Lbl>{d.vat > 0 && <p className="mt-2 text-xs text-slate-500">Tạm tính {vnd(sub)} + VAT {d.vat}% {vnd(tot - sub)}</p>}
+            <Lbl l="Thuế / Phí" className="mt-4"><VatPick key={d.id} value={d.tax} onChange={v => patch({ tax: v })} /></Lbl>{taxRate > 0 && <p className="mt-2 text-xs text-slate-500">Tạm tính {vnd(sub)} + {tLabel} ({vnd(tot - sub)})</p>}
             <Lbl l="Số tiền phải trả" className="mt-4"><input inputMode="numeric" className="field !h-12" placeholder={left ? money(left) : ''} value={d.pay === '' ? '' : money(+d.pay)} onChange={e => patch({ pay: e.target.value.replace(/\D/g, '') })} /></Lbl>
             <div className="grid grid-cols-2 max-md:!grid-cols-1 gap-4 mt-5 pt-5 border-t"><Lbl l="Tên khách hàng(*)"><input className="field" value={d.customer} onChange={e => patch({ customer: e.target.value })} /></Lbl><Lbl l="Mô tả ngắn"><input className="field" placeholder="Ghi chú (tùy chọn)" value={d.note} onChange={e => patch({ note: e.target.value })} /></Lbl></div></>
             : <div className="min-h-[200px] max-md:min-h-0">{list.length ? <><div className="md:hidden space-y-2">{list.map(x => <div key={x.id} className="rounded-xl border p-3 text-sm"><div className="flex items-start justify-between gap-2"><div><b>{x.no}</b><div className="text-[11px] text-slate-400">{dmy(x.date)} · {x.customer}</div></div><b>{vnd(x.total)}</b></div><div className="mt-2 flex items-center justify-between"><span className={`px-2 py-0.5 rounded-full text-xs font-medium ${x.paid >= x.total ? 'bg-brand/10 text-brand-dark' : 'bg-slate-100 text-slate-600'}`}>{x.paid >= x.total ? 'Đã thanh toán' : 'Chưa thanh toán'}</span>{x.paid < x.total && <button type="button" className="text-xs font-semibold text-brand-dark" onClick={() => { setD(x); setList(list.filter(y => y.id !== x.id)); setTab('pay'); }}>Mở lại</button>}</div></div>)}</div><div className="max-md:hidden"><table className="w-full text-sm"><thead><tr className="text-xs text-slate-500 border-b">{['Số HĐ', 'Khách', 'Tổng', 'Trạng thái', ''].map((h, i) => <th key={i} className={`py-2 font-medium ${i === 2 ? 'text-right' : 'text-left'}`}>{h}</th>)}</tr></thead>
