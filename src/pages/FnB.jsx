@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, Pencil, Plus, RefreshCw, Trash2, UtensilsCrossed, X } from 'lucide-react';
 import { money } from '../store.jsx';
-import { Btn, Card, SheetTabs, Tabs, Title, ask, toast } from '../ui.jsx';
+import { Btn, Card, SheetTabs, Tabs, VatPick, ask, toast } from '../ui.jsx';
 
 // ponytail: dữ liệu mẫu, chỉ nằm trong state của trang (PMS chưa có backend) — nối API F&B khi có PMS
 const uid = () => Math.random().toString(16).slice(2, 8).toUpperCase(), vnd = n => money(n) + 'đ';
@@ -22,7 +22,7 @@ export default function FnB() {
   const [orders, setOrders] = useState([['4124A8', 't1', [['d1', 1]]], ['B333C9', 't2'], ['BA9B13', 't3']].map(([id, t, items = []]) => ({ id, t, st: 'Đang gọi', items })));
   const [ings, setIngs] = useState([{ id: 'i1', name: 'Tôm', unit: 'kg', min: 5 }]);
   const [dlg, setDlg] = useState(null), [open, setOpen] = useState(null), [cat, setCat] = useState('c1'), [newCat, setNewCat] = useState(''), [menu, setMenu] = useState(null), [tf, setTf] = useState('all'), [sheet, setSheet] = useState(null);
-  const dishes = cats.flatMap(c => c.dishes), dish = id => dishes.find(d => d.id === id), total = o => o.items.reduce((a, [d, n]) => a + (dish(d)?.price ?? 0) * n, 0);
+  const dishes = cats.flatMap(c => c.dishes), dish = id => dishes.find(d => d.id === id), sub = o => o.items.reduce((a, [d, n]) => a + (dish(d)?.price ?? 0) * n, 0), total = o => sub(o) + Math.round(sub(o) * (o.vat || 0) / 100);
   const del = async (what, name, run) => { if (await ask(`Xoá ${what} "${name}"? Thao tác không thể hoàn tác.`, { title: `Xoá ${what}?`, ok: 'Xoá', danger: true })) run(); };
   const curCat = cats.find(c => c.id === cat) ?? cats[0], patchOrder = (id, p) => setOrders(orders.map(o => o.id === id ? { ...o, ...p } : o));
   const addItem = (o, did) => { if (!did) return; const has = o.items.find(([d]) => d === did); patchOrder(o.id, { items: has ? o.items.map(([d, n]) => d === did ? [d, n + 1] : [d, n]) : [...o.items, [did, 1]] }); };
@@ -30,7 +30,7 @@ export default function FnB() {
   const newTable = () => { if (!dlg.name.trim()) return toast('Nhập tên bàn', true); setTables([...tables, { id: 't' + Date.now(), name: dlg.name.trim(), seats: +dlg.seats || 4, area: dlg.area, st: 'Trống' }]); setDlg(null); toast('Đã thêm bàn'); };
   const saveDish = () => { if (!dlg.name.trim() || !+dlg.price) return toast('Nhập tên món và giá', true); setCats(cats.map(c => c.id === curCat.id ? { ...c, dishes: [...c.dishes, { id: uid(), name: dlg.name.trim(), price: +dlg.price, on: true }] } : c)); setDlg(null); toast('Đã thêm món'); };
   const saveIng = () => { if (!dlg.name.trim()) return toast('Nhập tên nguyên vật liệu', true); const g = { id: dlg.id ?? uid(), name: dlg.name.trim(), unit: dlg.unit, min: +dlg.min || 0 }; setIngs(dlg.id ? ings.map(i => i.id === dlg.id ? g : i) : [...ings, g]); setDlg(null); toast('Đã lưu nguyên vật liệu'); };
-  return <><Title keep t="F&B" sub="Quản lý bàn, đơn hàng và thực đơn nhà hàng." />
+  return <>
     <div className="max-md:hidden"><Tabs value={tab} onChange={setTab} items={FTABS} /></div><SheetTabs items={FTABS} value={tab} onChange={setTab} />
 
     {tab === 't' && <><div className="md:hidden grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2 mb-3">{['all', ...Object.keys(TS)].map(k => <button key={k} type="button" onClick={() => setTf(k)} className={`rounded-xl border py-2 px-1 text-[13px] leading-tight text-center inline-flex items-center justify-center gap-1.5 ${tf === k ? 'bg-ink text-white border-ink font-semibold' : 'bg-white text-slate-700 border-slate-200'}`}>{k !== 'all' && <i className={`w-2.5 h-2.5 rounded-full ${TS[k].dot} ${tf === k ? 'ring-1 ring-white' : ''}`} />}{k === 'all' ? 'Tất cả' : k} <span className="opacity-60">{k === 'all' ? tables.length : tables.filter(t => t.st === k).length}</span></button>)}</div>
@@ -62,7 +62,7 @@ export default function FnB() {
         {open === o.id && <div className="border-t px-5 py-4 text-sm space-y-3">{o.items.length ? o.items.map(([d, n]) => <div key={d} className="flex items-center gap-3"><span className="flex-1">{dish(d)?.name ?? '—'}</span><span className="text-slate-500">× {n}</span><span className="w-28 max-md:w-auto text-right">{vnd((dish(d)?.price ?? 0) * n)}</span>
             <button type="button" title="Bớt món" className="max-md:w-9 max-md:h-9 max-md:grid max-md:place-items-center" onClick={() => patchOrder(o.id, { items: o.items.flatMap(([x, c]) => x === d ? (c > 1 ? [[x, c - 1]] : []) : [[x, c]]) })}><X className="w-4 h-4 text-slate-400" /></button></div>) : <p className="text-slate-400">Chưa có món nào trong đơn.</p>}
           <div className="flex items-center gap-3 pt-3 border-t max-md:flex-wrap"><select className="field !w-56 max-md:!w-full !py-2" value="" onChange={e => addItem(o, e.target.value)}><option value="">+ Thêm món...</option>{dishes.filter(d => d.on).map(d => <option key={d.id} value={d.id}>{d.name} — {vnd(d.price)}</option>)}</select>
-            <select className="field !w-40 max-md:!w-full !py-2" value={o.st} onChange={e => patchOrder(o.id, { st: e.target.value })}>{OS.map(s => <option key={s}>{s}</option>)}</select><div className="flex-1 max-md:hidden" /><Btn className="max-md:w-full" onClick={() => pay(o)}>Thanh toán</Btn></div></div>}</Card>)}
+            <select className="field !w-40 max-md:!w-full !py-2" value={o.st} onChange={e => patchOrder(o.id, { st: e.target.value })}>{OS.map(s => <option key={s}>{s}</option>)}</select><div className="flex-1 max-md:hidden" /><VatPick key={o.id} value={o.vat || 0} onChange={v => patchOrder(o.id, { vat: v })} className="max-md:w-full" /><Btn className="max-md:w-full" onClick={() => pay(o)}>Thanh toán</Btn></div>{o.vat > 0 && <div className="text-right text-slate-500">Tạm tính {vnd(sub(o))} + VAT {o.vat}% {vnd(total(o) - sub(o))} = <b className="text-ink">{vnd(total(o))}</b></div>}</div>}</Card>)}
         {!orders.length && <Card className="py-14 text-center text-slate-400">Không có đơn hàng đang mở</Card>}</div></>}
 
     {tab === 'm' && <div className="grid grid-cols-[300px_1fr] max-md:grid-cols-1 gap-5 items-start"><Card className="overflow-hidden"><div className="divide-y min-h-[240px] max-md:min-h-0">{cats.map(c => <div key={c.id} role="button" tabIndex={0} onClick={() => setCat(c.id)} className={`group flex items-center px-4 py-3.5 cursor-pointer ${curCat?.id === c.id ? 'bg-slate-100' : 'hover:bg-slate-50'}`}>

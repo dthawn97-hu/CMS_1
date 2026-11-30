@@ -3,7 +3,6 @@ import { CalendarCheck, Plus, Search, Trash2, ArrowLeft, ChevronRight, Eye, User
 import { Btn, Card, Select, toast } from '../ui.jsx';
 
 // ponytail: dữ liệu chỉ nằm trong state của trang (PMS chưa có backend) — nối API/DB khi có PMS
-const MobHead = ({ t, sub }) => <div className="md:hidden mb-4"><h1 className="font-serif text-ink">{t}</h1><p className="text-slate-500">{sub}</p></div>;
 const SIDE = 'block w-full text-left px-4 py-3 rounded-lg text-sm border-l-4';
 const side = on => `${SIDE} ${on ? 'bg-slate-100 text-ink font-semibold border-ink' : 'text-slate-500 border-transparent hover:bg-slate-50'}`;
 const Lbl = ({ l, req, children, className = '' }) => <label className={`block ${className}`}><span className="block font-semibold text-ink mb-1.5">{l}{req && <span className="text-red-500"> *</span>}</span>{children}</label>;
@@ -81,7 +80,7 @@ export function Sources() {
   const [src, setSrc] = useState(() => Object.fromEntries(Object.entries(SRC_TREE).map(([g, l]) => [g, l.map(n => ({ n }))]))), [g, setG] = useState('OTA'), [sel, setSel] = useState(0), [q, setQ] = useState(''), [off, setOff] = useState({}), [det, setDet] = useState(false);
   const list = src[g] ?? [], cur = list[sel], upd = p => setSrc({ ...src, [g]: list.map((s, i) => i === sel ? { ...s, ...p } : s) });
   const shown = list.map((s, i) => [s, i]).filter(([s]) => s.n.toLowerCase().includes(q.toLowerCase()));
-  return <><div className={det ? 'hidden' : ''}><MobHead t="Nhóm nguồn" sub="Quản lý nguồn đặt phòng theo từng nhóm để lọc và thống kê booking." /></div>
+  return <>
   <div className="grid grid-cols-[340px_1fr] max-md:grid-cols-1 gap-5 items-start">
     <Card className={`max-h-[640px] max-md:max-h-none overflow-y-auto ${det ? 'max-md:hidden' : ''}`}><div className="sticky top-0 bg-white border-b p-2 space-y-2">
       <Select className="[&_.field]:font-semibold" f={{ v: { g }, set: (k, x) => { setG(x); setSel(0); setQ(''); } }} k="g" opts={GROUPS.map(([n]) => [n, `${n} (${(src[n] ?? []).length})`])} /><label className="relative block"><Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" /><input className="field !pl-9" placeholder={`Lọc nguồn trong ${g}`} value={q} onChange={e => setQ(e.target.value)} /></label>
@@ -105,7 +104,7 @@ const SEGS = ['Gia đình', 'Công tác', 'Nhóm'];
 export function Segments() {
   const [list, setList] = useState([...SEGS.map(n => ({ n, def: true }))]), [sel, setSel] = useState(0), [det, setDet] = useState(false), cur = list[sel];
   const upd = p => setList(list.map((s, i) => i === sel ? { ...s, ...p } : s));
-  return <><div className={det ? 'hidden' : ''}><MobHead t="Phân khúc khách hàng" sub="Quản lý các phân khúc dùng để phân loại khách trong booking." /></div>
+  return <>
   <div className="grid grid-cols-[340px_1fr] max-md:grid-cols-1 gap-5 items-start">
     <Card className={det ? 'max-md:hidden' : ''}><div className="p-2 border-b"><Btn kind="ghost" className="w-full justify-center" onClick={() => { setList([...list, { n: 'Phân khúc mới' }]); setSel(list.length); setDet(true); }}><Plus className="w-4 h-4 mr-1 inline" />Thêm phân khúc</Btn></div>
       {list.map((s, i) => <button key={i} type="button" onClick={() => { setSel(i); setDet(true); }} className={`w-full text-left px-4 py-3 border-b last:border-b-0 border-l-4 ${i === sel ? 'bg-slate-100 max-md:bg-brand/10 border-l-ink max-md:border-l-brand' : 'border-l-transparent hover:bg-slate-50'}`}>

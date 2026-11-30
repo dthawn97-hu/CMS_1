@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, Download, ExternalLink, Plus, Search, X } from 'lucide-react';
 import { addDays, money, useDB, ymd } from '../store.jsx';
-import { useFin, uid } from '../finStore.js';
+import { useFin, uid, addRequest } from '../finStore.js';
 import { Btn, Card, Title, toast } from '../ui.jsx';
 
 // ponytail: dữ liệu chỉ nằm trong bộ nhớ trình duyệt (PMS chưa có backend) — nối API khi có PMS
@@ -50,6 +50,7 @@ function Vouchers({ fund }) {
   const bankName = no => fin.banks.find(b => b.no === no)?.bank ?? '';
   const open = () => setDlg({ type: 'thu', date: ymd(new Date()), who: '', bank: fin.banks[0]?.no ?? '', group: '', amount: '', reason: '' });
   const save = () => { if (!+dlg.amount) return toast('Nhập số tiền', true); if (!dlg.reason.trim()) return toast('Nhập lý do', true); if (bank && !dlg.bank) return toast('Chọn tài khoản ngân hàng (hãy thêm ở Cấu hình Thu/Chi)', true);
+    if (dlg.type === 'chi') { addRequest({ kind: 'chi', by: db.account.ho_va_ten || 'Lễ tân', title: `Phiếu chi · ${vnd(+dlg.amount)}`, lines: [`${dmy(dlg.date)} · ${bank ? 'Ngân hàng' : 'Tiền mặt'}${dlg.who ? ` · ${dlg.who}` : ''}`, `Lý do: ${dlg.reason.trim()}`], p: { ...dlg, fund, amount: +dlg.amount, by: db.account.ho_va_ten } }); setDlg(null); return toast('Đã gửi phiếu chi, chờ quản lý duyệt'); }
     const pre = (dlg.type === 'thu' ? 'PT' : 'PC') + '-' + dlg.date.slice(5, 7) + dlg.date.slice(8), n = fin.vouchers.filter(v => v.no.startsWith(pre)).length + 1;
     set(s => ({ ...s, vouchers: [...s.vouchers, { ...dlg, id: uid(), fund, no: `${pre}-${String(n).padStart(4, '0')}`, amount: +dlg.amount, recon: false, by: db.account.ho_va_ten }] })); setDlg(null); toast('Đã lập phiếu'); };
   const groups = dlg ? fin.cfg[dlg.type].filter(g => g.on) : [];

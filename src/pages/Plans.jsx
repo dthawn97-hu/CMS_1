@@ -9,11 +9,11 @@ import { usePlan } from '../planStore.js';
 export const PLANS = [
   { id: 'free', name: 'Miễn phí', tag: 'Dùng thử & cơ sở nhỏ', price: 0, note: 'Miễn phí trọn đời', cta: 'Dùng miễn phí ngay',
     perks: ['Sơ đồ phòng trực quan thời gian thực', 'Check-in, Check-out, Đặt cọc', 'Bàn giao ca & Thu chi tiền mặt', 'Quản lý buồng phòng, dọn phòng', '5 tài khoản để quản lý', 'Mobile App quản lý từ xa', 'Hỗ trợ tài liệu & video hướng dẫn'] },
-  { id: 'pro', name: 'Cơ bản', tag: '1–2 sao & nghỉ giờ', price: 15000, note: '', cta: 'Đăng ký gói Cơ bản', diff: 'Vận hành khách sạn trọn vẹn (PMS): kho, F&B, tài chính, báo cáo. Bán phòng nhập tay hoặc trực tiếp, chưa kết nối OTA.', lack: ['Quản lý kênh OTA (Bellhop CMS)', 'Đồng bộ 2 chiều & chống Overbooking'],
-    perks: ['Toàn bộ tính năng gói Miễn phí', 'Không giới hạn người dùng', 'Kho hàng hóa, F&B, minibar tại phòng', 'Chính sách giá giờ, đêm, ngày, tuần', 'Báo cáo doanh thu & ca trực chuyên sâu', 'Hỗ trợ Hotline & Zalo 24/7', 'Tài chính, Bàn giao ca, Phân tích'] },
+  { id: 'pro', name: 'Cơ bản', tag: '1–2 sao & nghỉ giờ', price: 15000, note: '', cta: 'Đăng ký gói Cơ bản', diff: 'Vận hành khách sạn trọn vẹn (PMS): kho, nhà hàng, tài chính, báo cáo. Bán phòng nhập tay hoặc trực tiếp, chưa kết nối OTA.', lack: ['Quản lý kênh OTA (Bellhop CMS)', 'Đồng bộ 2 chiều & chống Overbooking'],
+    perks: ['Toàn bộ tính năng gói Miễn phí', 'Không giới hạn người dùng', 'Kho hàng hóa, Nhà hàng, minibar tại phòng', 'Chính sách giá giờ, đêm, ngày, tuần', 'Báo cáo doanh thu & ca trực chuyên sâu', 'Hỗ trợ Hotline & Zalo 24/7', 'Tài chính, Bàn giao ca, Phân tích'] },
   { id: 'max', name: 'Nâng cao', tag: '2–3 sao & đa kênh', price: 39000, note: '', cta: 'Chọn gói Nâng cao', hot: true, diff: 'Thêm bán phòng đa kênh (CMS): kết nối 50+ OTA, đồng bộ tồn phòng & giá tự động, chống trùng phòng.', lack: ['Booking Engine website & thanh toán online', 'Quản trị chuỗi nhiều chi nhánh'],
     perks: ['Toàn bộ tính năng gói Cơ bản', 'Quản lý kênh OTA (Bellhop CMS)', 'Kết nối 50+ OTA: Booking, Agoda, Traveloka...', 'Đồng bộ 2 chiều tự động trong 2s', 'Chống Overbooking (trùng phòng) 100%', 'Giá thông minh theo mùa', 'Chuyên viên đồng hành kết nối OTA'] },
-  { id: 'ent', name: 'Cao cấp', tag: '3–5 sao & chuỗi', price: 55000, note: '', cta: 'Chọn gói Cao cấp',
+  { id: 'ent', name: 'Chuyên nghiệp', tag: '3–5 sao & chuỗi', price: 55000, note: '', cta: 'Chọn gói Chuyên nghiệp',
     perks: ['Toàn bộ tính năng gói Nâng cao', 'Booking Engine website & Fanpage', 'Cổng thanh toán online (Bellhop Payment)', 'Đồng bộ kế toán MISA (Bellhop Finance)', 'Trợ lý AI Concierge phản hồi 24/7', 'Quản trị chuỗi nhiều chi nhánh', 'Đào tạo trực tiếp & SLA cam kết'] },
 ];
 // Giá niêm yết là giá theo NĂM, tính theo phòng/tháng; trả theo tháng cao hơn để năm tiết kiệm 20%
@@ -35,7 +35,7 @@ const T = true, F = false;
 const GROUPS = [
   ['PMS — Vận hành', [
     ['Sơ đồ phòng trực quan thời gian thực', T, T, T, T], ['Check-in, Check-out, Đặt cọc', T, T, T, T], ['Bàn giao ca & Thu chi tiền mặt', T, T, T, T], ['Quản lý buồng phòng, dọn phòng', T, T, T, T],
-    ['Kho hàng hóa, F&B, minibar tại phòng', F, T, T, T], ['Chính sách giá giờ, đêm, ngày, tuần', F, T, T, T]]],
+    ['Kho hàng hóa, Nhà hàng, minibar tại phòng', F, T, T, T], ['Chính sách giá giờ, đêm, ngày, tuần', F, T, T, T]]],
   ['Tài chính & Báo cáo', [
     ['Tài chính, Bàn giao ca, Phân tích', F, T, T, T], ['Báo cáo doanh thu & ca trực chuyên sâu', F, T, T, T], ['Đồng bộ kế toán MISA (Bellhop Finance)', F, F, F, T]]],
   ['CMS — Kênh bán OTA', [
@@ -57,7 +57,6 @@ function MobCompare({ onBack, cur }) {
   const opts = P.map(id => <option key={id} value={id}>{nameOf(id)}{id === cur ? ' (Đang dùng)' : ''}</option>);
   return <div className="md:hidden">
     <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-slate-700 mb-3"><ArrowLeft className="w-4 h-4" />Quay lại</button>
-    <h1 className="font-serif text-2xl font-bold text-ink">So sánh các gói</h1><p className="text-sm text-slate-500 mt-1 mb-3">Chi tiết tính năng của từng gói dịch vụ PMS & CMS</p>
     <label className="relative block mb-3"><Search className="w-4 h-4 absolute left-3 top-3.5 text-slate-400" /><input className="field !pl-9" placeholder="Tìm tính năng (buồng phòng, kho, OTA…)" value={q} onChange={e => setQ(e.target.value)} /></label>
     <Card className="p-3 mb-3"><div className="text-[11px] font-semibold tracking-wide text-slate-500 mb-2">CHẾ ĐỘ SO SÁNH</div>
       <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 text-sm">{[['two', 'So sánh 2 gói'], ['all', 'Toàn bộ 4 gói']].map(([k, l]) => <button key={k} type="button" onClick={() => setMode(k)} className={`rounded-lg py-2 ${mode === k ? 'bg-white text-ink font-semibold shadow-sm' : 'text-slate-500'}`}>{l}</button>)}</div>
@@ -82,7 +81,6 @@ function PlanDetail({ id, setId, yearly, rooms, pick, cur, onClose }) {
 function MobPlans({ yearly, setYearly, rooms, roomsIn, setRoomsIn, pick, cur, onCompare, onDetail }) {
   const ci = PLANS.findIndex(p => p.id === cur), nx = PLANS.find(p => p.hot && PLANS.indexOf(p) > ci);
   return <div className="md:hidden">
-    <h1 className="font-serif text-2xl font-bold text-ink">Gói dịch vụ</h1><p className="text-sm text-slate-500 mt-1 mb-3">Chọn gói phù hợp với quy mô khách sạn. Một gói dùng chung cho cả CMS và PMS.</p>
     {nx && <div className="rounded-2xl bg-gradient-to-r from-navy-900 to-navy-700 text-white p-4 mb-4"><div className="font-serif font-bold">Nâng cấp lên {nx.name} để mở khoá Bellhop CMS, kết nối 50+ OTA, đồng bộ 2 chiều, chống Overbooking…</div><button type="button" onClick={() => pick(nx)} className="mt-3 w-full h-11 rounded-xl bg-amber-400 text-navy-900 font-semibold inline-flex items-center justify-center gap-2">Nâng cấp ngay<ArrowUp className="w-4 h-4" /></button></div>}
     <RoomsInput v={roomsIn} set={setRoomsIn} cls="mb-3 w-full justify-between" />
     <Seg className="mb-4 w-full" value={yearly ? 'y' : 'm'} onChange={v => setYearly(v === 'y')} items={[['y', 'Theo năm'], ['m', 'Theo tháng']]} />

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { CalendarCheck, Map as MapIcon, LayoutGrid, Users, BedDouble, UtensilsCrossed, ShoppingCart, ClipboardList, BarChart3, LayoutDashboard, Briefcase, Wallet, Handshake, Crown, SlidersHorizontal, Package, PanelLeft, Search, Bell, LogOut, UserRound, BellRing, Building2, CalendarDays, ChevronDown, ChevronRight, Inbox, Link2, TrendingUp, Lock, ShieldCheck } from 'lucide-react';
+import { CalendarCheck, Map as MapIcon, LayoutGrid, Users, BedDouble, UtensilsCrossed, ShoppingCart, ClipboardList, BarChart3, LayoutDashboard, Briefcase, Wallet, Handshake, Crown, SlidersHorizontal, Package, PanelLeft, Search, Bell, LogOut, UserRound, BellRing, Building2, CalendarDays, ChevronDown, ChevronRight, Inbox, Link2, TrendingUp, Lock, ShieldCheck, Mail } from 'lucide-react';
 import { DBProvider, useDB } from './store.jsx';
 import { PLAN_IDS, PLAN_NAMES, setPlan, usePlan } from './planStore.js';
 import { Toaster, MobileDatePicker, MobileSelectSheet, ask, toast } from './ui.jsx';
@@ -33,46 +33,50 @@ import { PosInvoice, Campaigns, SmtpConfig } from './pages/SalesPages.jsx';
 import EmailHistory from './pages/EmailHistory.jsx';
 import Overview, { Soon } from './pages/Overview.jsx';
 import { Smart, Dynamic, DynamicForm } from './pages/Revenue.jsx';
+import Upgrade, { promoName, slugOf } from './pages/Upgrade.jsx';
 import { Account, Hotel, Rooms, RoomForm, Policies, PolicyForm } from './pages/Config.jsx';
 
 const sub = (p, a) => a.map(t => [t, p + '/' + t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z]+/g, '-').replace(/-$/, '')]);
-const PMS_OPS = sub('/pms', ['Front desk', 'Sơ đồ phòng', 'Đặt phòng', 'Quản lý khách', 'Buồng phòng', 'F&B', 'Quản lý kho', 'Bán hàng & Marketing']),
+const PMS_OPS = sub('/pms', ['Front desk', 'Sơ đồ phòng', 'Đặt phòng', 'Quản lý khách', 'Buồng phòng', 'Nhà hàng', 'Quản lý kho', 'Bán tại quầy']),
   FIN_T = sub('/pms/tai-chinh', ['Hóa đơn', 'Cấu hình Thu/Chi', 'Quản lý dòng tiền', 'Quản lý công nợ']), FIN_A = sub('/pms/phan-tich', ['Thống kê chung', 'Thống kê vận hành', 'Doanh thu', 'Báo cáo']), SHIFT = ['/pms/ban-giao-ca'], STOCK = sub('/pms/quan-ly-kho', ['Cấu hình kho', 'Quản lý kho', 'Quản lý mua hàng']),
   SALES = [['Tạo hóa đơn', '/pms/ban-hang/tao-hoa-don'], ['Tiếp thị Email', [['Chiến dịch Email', '/pms/ban-hang/email/chien-dich'], ['Lịch sử', '/pms/ban-hang/email/lich-su'], ['Cấu hình', '/pms/ban-hang/email/cau-hinh']]]];
 const leaves = x => x.flatMap(k => Array.isArray(k[1]) ? leaves(k[1]) : [k[1]]);
 // Navbar 3 phần: mở (Tổng quan) · thân (PMS + CMS) · kết (Cấu hình)
 const NAV = [
   [null, [['Tổng quan', LayoutDashboard, '/overview']]],
-  ['PMS - VẬN HÀNH', [['Lễ tân', CalendarCheck, PMS_OPS[0][1]], ['Sơ đồ phòng', MapIcon, PMS_OPS[1][1]], ['Đặt phòng', ClipboardList, PMS_OPS[2][1]], ['Quản lý khách', Users, PMS_OPS[3][1]], ['Buồng phòng', BedDouble, PMS_OPS[4][1]], ['Duyệt yêu cầu', ShieldCheck, '/pms/duyet-yeu-cau'], ['F&B', UtensilsCrossed, PMS_OPS[5][1]], ['Quản lý kho', Package, STOCK], ['Bán hàng & Marketing', ShoppingCart, SALES]]],
+  ['PMS - VẬN HÀNH', [['Lễ tân', CalendarCheck, PMS_OPS[0][1]], ['Sơ đồ phòng', MapIcon, PMS_OPS[1][1]], ['Đặt phòng', ClipboardList, PMS_OPS[2][1]], ['Quản lý khách', Users, PMS_OPS[3][1]], ['Buồng phòng', BedDouble, PMS_OPS[4][1]], ['Duyệt yêu cầu', ShieldCheck, '/pms/duyet-yeu-cau'], ['Nhà hàng', UtensilsCrossed, PMS_OPS[5][1]], ['Quản lý kho', Package, STOCK], ['Bán tại quầy', ShoppingCart, SALES[0][1]]]],
   ['TÀI CHÍNH & BÁO CÁO', [['Tài chính', Wallet, FIN_T], ['Quản lý bàn giao ca', Handshake, '/pms/quan-ly-ca'], ['Phân tích', BarChart3, FIN_A]]],
   ['BELLHOP EXTRANET', [['Lịch phòng', CalendarDays, [['Bán phòng', '/sales'], ['Cập nhật hàng loạt', '/bulk']]],
     ['Đặt phòng OTA', Inbox, '/booking'], ['Đồng bộ CMS', Link2, '/sync'],
-    ['Công cụ tối ưu doanh thu', TrendingUp, [['Chính sách giá OTA', '/policies'], ['Giá Liên Kết', '/smart'], ['Giá thông minh', '/dynamic']]]]],
+    ['Công cụ tối ưu doanh thu', TrendingUp, [['Chính sách giá OTA', '/policies'], ['Giá Liên Kết', '/smart'], ['Giá thông minh', '/dynamic']]], ['Tiếp thị Email', Mail, SALES[1][1]]]],
   ['CẤU HÌNH', [['Cấu hình chung', SlidersHorizontal, '/hotel', SETTINGS_PATHS], ["Gói dịch vụ", Package, "/plans"]], true]
 ];
 
 // gói tối thiểu (0 Miễn phí · 1 Cơ bản · 2 Nâng cao) để dùng từng mục; mục không có tên ở đây dùng được ở mọi gói
-const MIN = { 'F&B': 1, 'Quản lý kho': 1, 'Phân tích': 1, 'Hóa đơn': 1, 'Quản lý công nợ': 1, 'Tiếp thị Email': 1, 'Lịch phòng': 2, 'Đặt phòng OTA': 2, 'Đồng bộ CMS': 2, 'Công cụ tối ưu doanh thu': 2 };
+const MIN = { 'BELLHOP EXTRANET': 2, 'Nhà hàng': 1, 'Quản lý kho': 1, 'Phân tích': 1, 'Hóa đơn': 1, 'Quản lý công nợ': 1, 'Tiếp thị Email': 2, 'Lịch phòng': 2, 'Đặt phòng OTA': 2, 'Đồng bộ CMS': 2, 'Công cụ tối ưu doanh thu': 2 };
+// mọi mục thuộc BELLHOP EXTRANET (bị khoá) dùng chung một trang giới thiệu
+const EXTRANET = NAV.find(g => g[0] === 'BELLHOP EXTRANET')[1].map(i => i[0]), upg = n => `/upgrade/${slugOf(EXTRANET.includes(n) ? 'BELLHOP EXTRANET' : n)}`;
 // MIN áp dụng cho cả mục lớn lẫn mục con (vd. Tài chính → Hóa đơn)
 const walk = (n, t) => [...(MIN[n] != null ? [[Array.isArray(t) ? leaves(t) : [t], MIN[n]]] : []), ...(Array.isArray(t) ? t.flatMap(([n2, t2]) => walk(n2, t2)) : [])],
   MIN_PATHS = NAV.flatMap(([, items]) => items.flatMap(i => walk(i[0], i[2]))), minOf = p => Math.max(0, ...MIN_PATHS.filter(([ls]) => ls.some(l => p === l || p.startsWith(l + '/'))).map(x => x[1]));
 
+// Sidebar: gói chưa có Extranet thì gộp cả nhóm BELLHOP EXTRANET thành 1 mục dẫn tới trang giới thiệu
 function Sidebar({ open }) {
   const { pathname } = useLocation(), { db } = useDB(), pi = PLAN_IDS.indexOf(usePlan()), lk = n => (MIN[n] ?? 0) > pi, okLeaves = x => x.flatMap(([n, to]) => lk(n) ? [] : Array.isArray(to) ? okLeaves(to) : [to]), act = p => pathname === p || pathname.startsWith(p + '/'), [ex, setEx] = useState({}), isO = (k, d) => ex[k] ?? d, tg = (e, k, d) => { e.preventDefault(); setEx({ ...ex, [k]: !isO(k, d) }); };
   return <aside className={`${open ? 'w-[264px]' : 'lg:w-[68px]'} max-lg:w-[264px] max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:transition-transform ${open ? '' : 'max-lg:-translate-x-full'} shrink-0 bg-navy-900 text-slate-300 flex flex-col sticky top-0 h-screen overflow-y-auto overflow-x-hidden no-sb`}>
     <div className={`py-4 whitespace-nowrap text-white text-xl font-bold flex items-center gap-2.5 ${open ? "px-5" : "lg:justify-center lg:px-0 px-5"}`}><span className="w-8 h-8 rounded-lg bg-white grid place-items-center text-navy-900"><BellRing className="w-5 h-5" strokeWidth={2.2} /></span>{open && ' bellhop'}</div>
-    <nav className={`${open ? "px-2.5" : "lg:px-2"} flex-1 flex flex-col`}>{NAV.map(([lbl, items, end]) => <div key={lbl || 'top'} className={`space-y-0.5 ${end ? 'mt-auto pt-3 pb-3 border-t border-white/10' : 'mb-3'}`}>
-      {open && lbl && !end && <div className="px-3 pt-1 pb-1 text-[11px] font-semibold tracking-widest text-slate-300">{lbl}</div>}
-      {items.map(([t, Icon, x, m]) => {
+    <nav className={`${open ? "px-2.5" : "lg:px-2"} flex-1 flex flex-col`}>{NAV.map(([l0, it0, end]) => [l0, l0 === 'BELLHOP EXTRANET' && it0.every(i => lk(i[0])) ? [['BELLHOP EXTRANET', Link2, '/upgrade/bellhop-extranet']] : it0, end]).map(([lbl, items, end]) => <div key={lbl || 'top'} className={`space-y-0.5 ${end ? 'mt-auto pt-3 pb-3 border-t border-white/10' : 'mb-3'}`}>
+      {open && lbl && !end && lbl !== items[0][0] && <div className="px-3 pt-1 pb-1 text-[11px] font-semibold tracking-widest text-slate-300">{lbl}</div>}
+      {[...items].sort((a, b) => lk(a[0]) - lk(b[0])).map(([t, Icon, x, m]) => { // mục dùng được (sáng) lên trước, mục bị khoá theo gói xuống sau
       const kids = Array.isArray(x), on = kids ? leaves(x).some(act) : (m || [x]).some(act), exp = kids && isO(t, on);
       if (x === '/plans') return <NavLink key={t} title="Gói dịch vụ — mở khoá thêm tính năng" to={x} className={`relative flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm overflow-hidden ${open ? '' : 'lg:justify-center lg:px-0 lg:py-3'} ${on ? 'bg-amber-400 text-navy-900 shadow-lg' : 'bg-gradient-to-r from-amber-400/25 via-orange-400/10 to-transparent text-amber-100 ring-1 ring-amber-300/40 hover:from-amber-400/40'}`}>
         <span className="relative shrink-0"><Crown className={`w-[18px] h-[18px] ${on ? '' : 'text-amber-300'}`} /><span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-300 animate-ping" /><span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-300" /></span>
         {open && <><span className="flex-1 min-w-0 leading-tight"><b className="block truncate font-semibold">{t}</b><span className={`block truncate text-[11px] ${on ? 'text-navy-900/80' : 'text-amber-200'}`}>Mở khoá thêm tính năng</span></span><span className={`shrink-0 rounded-full text-[10px] font-bold px-2 py-0.5 ${on ? 'bg-navy-900 text-amber-300' : 'bg-amber-400 text-navy-900'}`}>Nâng cấp</span></>}</NavLink>;
-      if ((MIN[t] ?? 0) > pi) return <NavLink key={t} title={`Cần gói ${PLAN_NAMES[PLAN_IDS[MIN[t]]]} trở lên`} to="/plans" className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-navy-800 ${open ? '' : 'lg:justify-center lg:px-0 lg:py-3'}`}><Icon className="w-[18px] h-[18px]" />{open && <><span className="flex-1 truncate whitespace-nowrap">{t}</span><Lock className="w-3.5 h-3.5" /></>}</NavLink>;
+      if ((MIN[t] ?? 0) > pi) return <NavLink key={t} title={`Cần gói ${PLAN_NAMES[PLAN_IDS[MIN[t]]]} trở lên`} to={upg(t)} className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-navy-800 ${open ? '' : 'lg:justify-center lg:px-0 lg:py-3'}`}><Icon className="w-[18px] h-[18px]" />{open && <><span className="flex-1 truncate whitespace-nowrap">{t}</span><Lock className="w-3.5 h-3.5" /></>}</NavLink>;
       return <div key={t}>
         <NavLink title={t} to={kids ? okLeaves(x)[0] ?? leaves(x)[0] : x} onClick={e => kids && open && tg(e, t, on)} className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm ${open ? "" : "lg:justify-center lg:px-0 lg:py-3"} ${on ? 'bg-navy-700 text-white font-semibold' : 'hover:bg-navy-800'}`}>
           <Icon className="w-[18px] h-[18px]" />{open && <span className="flex-1 truncate whitespace-nowrap">{t}</span>}{open && kids && (exp ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />)}</NavLink>
-        {open && kids && exp && <div className="ml-5 border-l border-white/10 pl-2.5 space-y-0.5 mt-1">{x.map(([n, to]) => lk(n) ? <NavLink key={n} to="/plans" title={`Cần gói ${PLAN_NAMES[PLAN_IDS[MIN[n]]]} trở lên`} className="flex items-center gap-2 whitespace-nowrap px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-navy-800"><span className="flex-1 truncate">{n}</span><Lock className="w-3.5 h-3.5" /></NavLink> : Array.isArray(to) ? <div key={n}><NavLink to={leaves(to)[0]} onClick={e => tg(e, n, leaves(to).some(act))} className={`flex items-center whitespace-nowrap px-3 py-2 rounded-lg text-sm ${leaves(to).some(act) ? 'text-white font-semibold' : 'text-slate-300 hover:text-white'}`}><span className="flex-1 truncate">{n}</span>{isO(n, leaves(to).some(act)) ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</NavLink>
+        {open && kids && exp && <div className="ml-5 border-l border-white/10 pl-2.5 space-y-0.5 mt-1">{[...x].sort((a, b) => lk(a[0]) - lk(b[0])).map(([n, to]) => lk(n) ? <NavLink key={n} to={upg(n)} title={`Cần gói ${PLAN_NAMES[PLAN_IDS[MIN[n]]]} trở lên`} className="flex items-center gap-2 whitespace-nowrap px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-navy-800"><span className="flex-1 truncate">{n}</span><Lock className="w-3.5 h-3.5" /></NavLink> : Array.isArray(to) ? <div key={n}><NavLink to={leaves(to)[0]} onClick={e => tg(e, n, leaves(to).some(act))} className={`flex items-center whitespace-nowrap px-3 py-2 rounded-lg text-sm ${leaves(to).some(act) ? 'text-white font-semibold' : 'text-slate-300 hover:text-white'}`}><span className="flex-1 truncate">{n}</span>{isO(n, leaves(to).some(act)) ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</NavLink>
           {isO(n, leaves(to).some(act)) && <div className="ml-3 border-l border-white/10 pl-2 space-y-0.5 mt-0.5">{to.map(([n2, t2]) => <NavLink key={t2} to={t2} className={`block truncate whitespace-nowrap px-3 py-2 rounded-lg text-sm ${act(t2) ? 'text-white font-semibold' : 'text-slate-300 hover:text-white'}`}>{n2}</NavLink>)}</div>}</div>
           : <NavLink key={to} to={to} className={`block truncate whitespace-nowrap px-3 py-2 rounded-lg text-sm ${act(to) ? 'text-white font-semibold' : 'text-slate-300 hover:text-white'}`}>{n}</NavLink>)}</div>}</div>; })}</div>)}</nav>
   </aside>;
@@ -103,11 +107,15 @@ function PlanSwitch() {
   return <div title="Tạm thời: chuyển gói để xem hệ thống theo từng gói" className="inline-flex shrink-0 bg-slate-100 rounded-lg p-0.5 text-[13px] max-md:text-xs">{PLAN_IDS.map(id => <button key={id} type="button" onClick={() => setPlan(id)} className={`px-3 max-md:px-2 h-8 rounded-md whitespace-nowrap ${cur === id ? 'bg-white text-ink font-semibold shadow-sm' : 'text-slate-500 hover:text-ink'}`}>{PLAN_NAMES[id]}</button>)}</div>;
 }
 
+// Tên mục đang mở theo menu (mục con nếu có) để hiện ở thanh trên cùng
+const act = (pn, p) => pn === p || pn.startsWith(p + '/'),
+  pageName = pn => { if (pn.startsWith('/upgrade/')) return promoName(pn.slice(9)) || ''; for (const [, items] of NAV) for (const [t, , x, m] of items) { if (Array.isArray(x)) { for (const [n, to] of x) if (Array.isArray(to) ? leaves(to).some(l => act(pn, l)) : act(pn, to)) return n; } else if ((m || [x]).some(l => act(pn, l))) return t; } return ''; };
+
 function Header({ onToggle }) {
-  const { db } = useDB(), name = db.account.ho_va_ten || '', ini = (name || 'NN').split(' ').map(w => w[0]).slice(-2).join('').toUpperCase();
+  const { pathname } = useLocation(), { db } = useDB(), name = db.account.ho_va_ten || '', ini = (name || 'NN').split(' ').map(w => w[0]).slice(-2).join('').toUpperCase();
   return <header className="sticky top-0 z-40 h-14 shrink-0 bg-white border-b border-slate-200 px-4 max-md:px-3 flex items-center gap-3 max-md:gap-2">
     <button type="button" title="Đóng/mở menu" onClick={onToggle} className="p-1.5 rounded text-slate-500 hover:text-ink hover:bg-slate-100"><PanelLeft className="w-5 h-5" /></button>
-    <span className="text-sm text-slate-600 hidden lg:block">{new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span><div className="flex-1" />
+    <h1 className="font-semibold text-ink text-base truncate">{pageName(pathname)}</h1><div className="flex-1" />
     <PlanSwitch />
     <HotelPicker />
     <details className="relative shrink-0"><summary title="Thông báo" className="list-none cursor-pointer w-9 h-9 grid place-items-center rounded-full text-slate-500 hover:bg-slate-100"><Bell className="w-5 h-5" /></summary>
@@ -131,7 +139,7 @@ export default function App() {
     <div className="flex min-h-screen"><Sidebar open={open} />{open && <div className="lg:hidden fixed inset-0 z-40 bg-slate-900/40" onClick={() => setOpen(false)} />}
       <div className="flex-1 min-w-0 flex flex-col"><Header onToggle={() => setOpen(o => !o)} /><main className="flex-1 min-w-0 p-3 sm:p-4 lg:p-3"><div key={pathname} className="anim-rise">{locked ? <Navigate to="/plans" replace /> : <Routes>
         <Route path="/" element={<Navigate to="/overview" replace />} />
-        <Route path="/overview" element={<Overview />} /><Route path="/plans" element={<Plans />} /><Route path="/plans/checkout/:id" element={<PlanCheckout />} /><Route path="/roles" element={<SettingsSoon t="Phân quyền" />} />
+        <Route path="/overview" element={<Overview />} /><Route path="/upgrade/:slug" element={<Upgrade min={MIN} />} /><Route path="/plans" element={<Plans />} /><Route path="/plans/checkout/:id" element={<PlanCheckout />} /><Route path="/roles" element={<SettingsSoon t="Phân quyền" />} />
         {PMS_SET.slice(1).map(([t, to]) => <Route key={to} path={to} element={to.endsWith('/gio') ? <SL><HoursSettings /></SL> : to.endsWith('/ty-gia') ? <SL><Rates /></SL> : to.endsWith('/qrcode') ? <SL><QrPay /></SL> : to.endsWith('/import') ? <SL><ImportData /></SL> : to.endsWith('/dich-vu') ? <SL><Services /></SL> : to.endsWith('/may-in') ? <SL><PrintSettings /></SL> : to.endsWith('/thue-phi') ? <SL><TaxSettings /></SL> : <SettingsSoon t={t} />} />)}
         {MAP.map(([, to], i) => <Route key={to} path={to} element={<SL>{[<RoomMap sub="info" />, <Sources />, <Segments />, <Tiers />][i]}</SL>} />)}<Route path="/settings/pms/so-do-phong" element={<Navigate to={MAP[0][1]} replace />} /><Route path="/settings" element={<Navigate to="/hotel" replace />} />
         {PMS_OPS.filter((_, i) => ![0, 1, 2, 3, 4, 5, 6, 7].includes(i)).map(([t, to]) => <Route key={to} path={to} element={<Soon t={t} />} />)}

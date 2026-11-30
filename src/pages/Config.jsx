@@ -113,7 +113,6 @@ export function Hotel() {
 export function Rooms() {
   const [tab, setTab] = useState('type');
   return <div className="cfg"><Title t="Cấu hình Phòng & Giá" sub={<>Danh sách các hạng phòng và cấu hình chi tiết. Mở bán và quản lý phòng trống theo ngày tại <b className="text-ink">Bán phòng</b>.</>} />
-    <div className="md:hidden mb-4"><h1 className="font-serif text-ink">Cấu hình Phòng & Giá</h1><p className="text-slate-500">Hạng phòng, tầng và phòng.</p></div>
     <Tabs items={[['type', 'Hạng phòng'], ['floor', 'Tầng & Phòng']]} value={tab} onChange={setTab} />
     {tab === 'floor' ? <FloorRooms /> : <RoomTypeList />}</div>;
 }
@@ -184,7 +183,7 @@ export function Policies() {
   const list = pc.list.filter(p => (q === 'all' || (q === 'on') === !!p.kich_hoat) && (p.ma_chinh_sach_gia + p.ten_chinh_sach_gia).toLowerCase().includes(s.toLowerCase()));
   const cnt = k => pc.list.filter(p => k === 'all' || (k === 'on') === !!p.kich_hoat).length;
   const mobile = <div className="md:hidden">
-    <div className="flex items-center justify-between gap-3 mb-4"><div className="min-w-0"><h1 className="text-xl font-bold text-ink whitespace-nowrap">Chính sách giá</h1><span className="mt-1 inline-block px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-medium whitespace-nowrap">{pc.list.length} chính sách</span></div>
+    <div className="flex items-center justify-between gap-3 mb-4"><div className="min-w-0"><span className="inline-block px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-medium whitespace-nowrap">{pc.list.length} chính sách</span></div>
       <Btn className="shrink-0 inline-flex items-center gap-1.5" onClick={() => nav('/policies/new')}><Plus className="w-4 h-4" />Thêm mới</Btn></div>
     <div className="relative mb-3"><Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" /><input className="field !pl-10" placeholder="Tìm mã / tên chính sách..." value={s} onChange={e => setS(e.target.value)} /></div>
     <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-1.5 pb-3">{[['all', 'Tất cả'], ['on', 'Hoạt động'], ['off', 'Ngưng']].map(([k, l]) => <button key={k} type="button" onClick={() => setQ(k)} className={`min-w-0 inline-flex items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 text-[13px] font-medium whitespace-nowrap ${q === k ? 'bg-ink text-white border-ink' : 'bg-white text-slate-700 border-slate-200'}`}>{l}<span className={`px-1.5 rounded-full text-xs ${q === k ? 'bg-white/20' : 'bg-indigo-50 text-indigo-700'}`}>{cnt(k)}</span></button>)}</div>
