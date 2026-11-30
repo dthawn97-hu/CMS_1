@@ -100,7 +100,7 @@ export function Sources() {
       : <p className="text-center text-slate-400 py-16">Chọn hoặc thêm một nguồn</p>}</Card></div></>;
 }
 
-const SEGS = ['Gia đình', 'Công tác', 'Nhóm'];
+export const SEGS = ['Gia đình', 'Công tác', 'Nhóm'];
 export function Segments() {
   const [list, setList] = useState([...SEGS.map(n => ({ n, def: true }))]), [sel, setSel] = useState(0), [det, setDet] = useState(false), cur = list[sel];
   const upd = p => setList(list.map((s, i) => i === sel ? { ...s, ...p } : s));
