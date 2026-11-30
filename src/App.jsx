@@ -37,14 +37,14 @@ import Upgrade, { promoName, slugOf } from './pages/Upgrade.jsx';
 import { Account, Hotel, Rooms, RoomForm, Policies, PolicyForm } from './pages/Config.jsx';
 
 const sub = (p, a) => a.map(t => [t, p + '/' + t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z]+/g, '-').replace(/-$/, '')]);
-const PMS_OPS = sub('/pms', ['Front desk', 'Sơ đồ phòng', 'Đặt phòng', 'Quản lý khách', 'Buồng phòng', 'Nhà hàng', 'Quản lý kho', 'Bán tại quầy']),
+const PMS_OPS = sub('/pms', ['Front desk', 'Sơ đồ phòng', 'Đặt phòng', 'Quản lý khách', 'Buồng phòng', 'Nhà hàng', 'Quản lý kho', 'Bán hàng tại quầy']),
   FIN_T = sub('/pms/tai-chinh', ['Hóa đơn', 'Cấu hình Thu/Chi', 'Quản lý dòng tiền', 'Quản lý công nợ']), FIN_A = sub('/pms/phan-tich', ['Thống kê chung', 'Thống kê vận hành', 'Doanh thu', 'Báo cáo']), SHIFT = ['/pms/ban-giao-ca'], STOCK = sub('/pms/quan-ly-kho', ['Cấu hình kho', 'Quản lý kho', 'Quản lý mua hàng']),
   SALES = [['Tạo hóa đơn', '/pms/ban-hang/tao-hoa-don'], ['Tiếp thị Email', [['Chiến dịch Email', '/pms/ban-hang/email/chien-dich'], ['Lịch sử', '/pms/ban-hang/email/lich-su'], ['Cấu hình', '/pms/ban-hang/email/cau-hinh']]]];
 const leaves = x => x.flatMap(k => Array.isArray(k[1]) ? leaves(k[1]) : [k[1]]);
 // Navbar 3 phần: mở (Tổng quan) · thân (PMS + CMS) · kết (Cấu hình)
 const NAV = [
   [null, [['Tổng quan', LayoutDashboard, '/overview']]],
-  ['PMS - VẬN HÀNH', [['Lễ tân', CalendarCheck, PMS_OPS[0][1]], ['Sơ đồ phòng', MapIcon, PMS_OPS[1][1]], ['Đặt phòng', ClipboardList, PMS_OPS[2][1]], ['Quản lý khách', Users, PMS_OPS[3][1]], ['Buồng phòng', BedDouble, PMS_OPS[4][1]], ['Duyệt yêu cầu', ShieldCheck, '/pms/duyet-yeu-cau'], ['Nhà hàng', UtensilsCrossed, PMS_OPS[5][1]], ['Quản lý kho', Package, STOCK], ['Bán tại quầy', ShoppingCart, SALES[0][1]]]],
+  ['PMS - VẬN HÀNH', [['Lễ tân', CalendarCheck, PMS_OPS[0][1]], ['Sơ đồ phòng', MapIcon, PMS_OPS[1][1]], ['Đặt phòng', ClipboardList, PMS_OPS[2][1]], ['Quản lý khách', Users, PMS_OPS[3][1]], ['Buồng phòng', BedDouble, PMS_OPS[4][1]], ['Duyệt yêu cầu', ShieldCheck, '/pms/duyet-yeu-cau'], ['Nhà hàng', UtensilsCrossed, PMS_OPS[5][1]], ['Quản lý kho', Package, STOCK], ['Bán hàng tại quầy', ShoppingCart, SALES[0][1]]]],
   ['TÀI CHÍNH & BÁO CÁO', [['Tài chính', Wallet, FIN_T], ['Quản lý bàn giao ca', Handshake, '/pms/quan-ly-ca'], ['Phân tích', BarChart3, FIN_A]]],
   ['BELLHOP EXTRANET', [['Lịch phòng', CalendarDays, [['Bán phòng', '/sales'], ['Cập nhật hàng loạt', '/bulk']]],
     ['Đặt phòng OTA', Inbox, '/booking'], ['Đồng bộ CMS', Link2, '/sync'],
