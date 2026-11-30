@@ -71,7 +71,7 @@ export function RoomMap({ sub }) {
 const OTA = ['Agoda', 'Booking.com', 'Trip.com'];
 // nguồn mẫu theo nhóm — dùng chung cho Cài đặt > Nhóm nguồn và chọn nguồn trong chi tiết đặt phòng
 export const SRC_TREE = { OTA, Direct: ['Trực tiếp', 'Walk-in', 'Điện thoại', 'Website', 'Facebook / Zalo'], 'Cộng tác viên': ['Khách quen'] };
-export const GROUPS = [['OTA', 'Kênh đặt phòng online qua các nền tảng', 'border-l-blue-500'], ['Công tác', 'Khách công tác, khách đi công tác', 'border-l-orange-400'], ['Travel Agent / Tour', 'Khách đến từ đại lý du lịch, công ty', 'border-l-emerald-500'],
+export const GROUPS = [['OTA', 'Kênh đặt phòng online qua các nền tảng', 'border-l-blue-500'], ['Corporate Sales/B2B', 'Khách công tác, khách đi công tác', 'border-l-orange-400'], ['Travel Agent / Tour', 'Khách đến từ đại lý du lịch, công ty', 'border-l-emerald-500'],
   ['Direct', 'Khách đặt trực tiếp qua website, điện thoại', 'border-l-purple-500'], ['Long Stay / Resident', 'Khách ở dài ngày, khách thuê theo tháng', 'border-l-pink-500'], ['Event / MICE', 'Khách đi theo sự kiện, hội nghị, hội thảo', 'border-l-teal-500'], ['Cộng tác viên', 'Khách được giới thiệu bởi cá nhân/đối tác', 'border-l-amber-500']];
 const code = (g, n) => g.split(' ')[0].toUpperCase() + '-' + n.toUpperCase().replace(/[^A-Z0-9]/g, '');
 const FIELDS = [['Người đại diện', 'rep'], ['Số điện thoại', 'tel', 'Số điện thoại của kênh (nếu có)'], ['Số di động', 'mob'], ['Email', 'mail', 'Email của kênh (nếu có)'], ['Email liên hệ', 'mail2'], ['Chức vụ', 'role'], ['Mã số thuế', 'tax']];

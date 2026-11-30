@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, X, Search, ChevronDown, ChevronRight, Sprout, Compass, Zap, Building2, Lock, ArrowRight, ArrowUp, ArrowLeft, Headset, TrendingUp, LayoutGrid, Wallet, Sparkles, Gift, Rocket, Crown, Link2, BedDouble, UtensilsCrossed, Package, ShoppingCart, Handshake, BarChart3, Globe, RefreshCw, ShieldCheck } from 'lucide-react';
-import { Title, Card, Btn, Seg, toast } from '../ui.jsx';
+import { Card, Btn, toast } from '../ui.jsx';
 import { money } from '../store.jsx';
 import { usePlan } from '../planStore.js';
 
@@ -9,7 +9,7 @@ import { usePlan } from '../planStore.js';
 export const PLANS = [
   { id: 'free', name: 'Miễn phí', tag: 'Dùng thử & cơ sở nhỏ', price: 0, note: 'Miễn phí trọn đời', cta: 'Dùng miễn phí ngay',
     perks: ['Sơ đồ phòng trực quan thời gian thực', 'Check-in, Check-out, Đặt cọc', 'Bàn giao ca & Thu chi tiền mặt', 'Quản lý buồng phòng, dọn phòng', '5 tài khoản để quản lý', 'Mobile App quản lý từ xa', 'Hỗ trợ tài liệu & video hướng dẫn'] },
-  { id: 'pro', name: 'Cơ bản', tag: '1–2 sao & nghỉ giờ', price: 15000, note: '', cta: 'Đăng ký gói Cơ bản', diff: 'Vận hành khách sạn trọn vẹn (PMS): kho, nhà hàng, tài chính, báo cáo. Bán phòng nhập tay hoặc trực tiếp, chưa kết nối OTA.', lack: ['Quản lý kênh OTA (Bellhop CMS)', 'Đồng bộ 2 chiều & chống Overbooking'],
+  { id: 'pro', name: 'Cơ bản', tag: 'Homestay, 1–2 sao & nghỉ giờ', price: 15000, note: '', cta: 'Đăng ký gói Cơ bản', diff: 'Vận hành khách sạn trọn vẹn (PMS): kho, nhà hàng, tài chính, báo cáo. Bán phòng nhập tay hoặc trực tiếp, chưa kết nối OTA.', lack: ['Quản lý kênh OTA (Bellhop CMS)', 'Đồng bộ 2 chiều & chống Overbooking'],
     perks: ['Toàn bộ tính năng gói Miễn phí', 'Không giới hạn người dùng', 'Kho hàng hóa, Nhà hàng, minibar tại phòng', 'Chính sách giá giờ, đêm, ngày, tuần', 'Báo cáo doanh thu & ca trực chuyên sâu', 'Hỗ trợ Hotline & Zalo 24/7', 'Tài chính, Bàn giao ca, Phân tích'] },
   { id: 'max', name: 'Nâng cao', tag: '2–3 sao & đa kênh', price: 39000, note: '', cta: 'Chọn gói Nâng cao', hot: true, diff: 'Thêm bán phòng đa kênh (CMS): kết nối 50+ OTA, đồng bộ tồn phòng & giá tự động, chống trùng phòng.', lack: ['Booking Engine website & thanh toán online', 'Quản trị chuỗi nhiều chi nhánh'],
     perks: ['Toàn bộ tính năng gói Cơ bản', 'Quản lý kênh OTA (Bellhop CMS)', 'Kết nối 50+ OTA: Booking, Agoda, Traveloka...', 'Đồng bộ 2 chiều tự động trong 2s', 'Chống Overbooking (trùng phòng) 100%', 'Giá thông minh theo mùa', 'Chuyên viên đồng hành kết nối OTA'] },
@@ -18,13 +18,13 @@ export const PLANS = [
 ];
 // Giá niêm yết là giá theo NĂM, tính theo phòng/tháng; trả theo tháng cao hơn để năm tiết kiệm 20%
 export const MIN_ROOMS = 10, SAVE = 0.2, perRoom = (p, yearly) => !p.price ? 0 : yearly ? p.price : Math.round(p.price / (1 - SAVE) / 100) * 100;
-const RoomsInput = ({ v, set, cls = '' }) => <label className={`inline-flex items-center gap-2 text-sm text-slate-600 ${cls}`}>Số phòng của cơ sở<input inputMode="numeric" className="field !w-20 !py-1.5 text-center" value={v} onChange={e => set(e.target.value.replace(/D/g, ''))} onBlur={() => set(String(Math.max(MIN_ROOMS, +v || 0)))} /></label>;
-function Cost({ p, yearly, rooms, dk }) {
-  const per = perRoom(p, yearly), mut = dk ? 'text-slate-200' : 'text-slate-600';
+// Ô giá: hiện giá khi trả theo năm kèm giá theo tháng gạch ngang và nhãn giảm giá
+function Cost({ p, dk }) {
+  const per = perRoom(p, true), mon = perRoom(p, false), mut = dk ? 'text-slate-200' : 'text-slate-600';
   return <><div className="flex items-end gap-1.5 flex-wrap"><span className="text-4xl max-md:text-3xl font-bold leading-none">{money(per)}</span><span className={`text-sm ${mut}`}>₫{p.price ? ' / phòng' : ''} / tháng</span></div>
-    <div className="mt-2 text-sm font-medium text-emerald-600">{p.price ? (yearly ? 'Tiết kiệm 20% khi đóng cả năm' : 'Thanh toán theo tháng') : 'Miễn phí trọn đời'}</div>
-    <div className={`text-xs mt-1 ${mut}`}>{p.price ? `Tối thiểu ${MIN_ROOMS} phòng / cơ sở` : 'Tối đa 5 tài khoản'}</div>
-    {p.price > 0 && <div className={`text-xs mt-1 ${mut}`}>Tạm tính {rooms} phòng: <b>{money(per * rooms)} ₫</b> / tháng</div>}</>;
+    {p.price > 0 && <div className="mt-2 flex items-center gap-2 flex-wrap"><span className={`text-sm line-through ${dk ? 'text-slate-300' : 'text-slate-400'}`}>{money(mon)} ₫</span><span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">-{Math.round(SAVE * 100)}%</span></div>}
+    <div className="mt-2 text-sm font-medium text-emerald-600">{p.price ? `Tiết kiệm ${Math.round(SAVE * 100)}% khi thanh toán theo năm` : 'Miễn phí trọn đời'}</div>
+    <div className={`text-xs mt-1 ${mut}`}>{p.price ? `Tối thiểu ${MIN_ROOMS} phòng / cơ sở` : 'Tối đa 5 tài khoản'}</div></>;
 }
 const MOB = { free: { chip: 'Cá nhân', I: Compass, cta: ArrowRight }, pro: { chip: 'Phổ biến', I: null, cta: Lock }, max: { chip: 'Phổ biến nhất', I: Zap, cta: ArrowUp }, ent: { chip: 'Tập đoàn', I: Building2, cta: Headset } };
 const P = PLANS.map(p => p.id);
@@ -73,23 +73,21 @@ function PlanDetail({ id, setId, yearly, rooms, pick, cur, onClose }) {
     <div className="flex items-center justify-between px-6 py-4 border-b"><h3 className="font-semibold text-ink">Chi tiết gói dịch vụ</h3><button type="button" title="Đóng" onClick={onClose}><X className="w-5 h-5 text-slate-500" /></button></div>
     <div className="flex border-b">{PLANS.map(x => <button key={x.id} type="button" onClick={() => setId(x.id)} className={`flex-1 py-3 text-sm border-b-2 ${x.id === id ? 'border-ink text-ink font-semibold' : 'border-transparent text-slate-500'}`}>{x.name}{x.id === cur && <span className="block text-[10px] text-green-700 font-medium">Đang dùng</span>}</button>)}</div>
     <div className="flex-1 overflow-y-auto px-6 max-md:px-4 py-5 space-y-5">
-      <div><h2 className="font-serif text-2xl font-bold text-ink">{p.name}</h2><div className="text-sm text-slate-500">{p.tag}</div><div className="mt-3 text-ink"><Cost p={p} yearly={yearly} rooms={rooms} /></div></div>
+      <div><h2 className="font-serif text-2xl font-bold text-ink">{p.name}</h2><div className="text-sm text-slate-500">{p.tag}</div><div className="mt-3 text-ink"><Cost p={p} /></div></div>
       {i > 0 && <div className="rounded-xl bg-brand/10 border border-brand/30 p-4"><div className="text-sm font-semibold text-brand-dark mb-2">Thêm so với gói {PLANS[i - 1].name} ({added.length} tính năng)</div>{added.length ? <ul className="space-y-1.5 text-sm">{added.map(n => <li key={n} className="flex gap-2"><Check className="w-4 h-4 shrink-0 mt-0.5 text-brand-dark" />{n}</li>)}</ul> : <p className="text-sm text-slate-500">Không có tính năng mới.</p>}</div>}
       {GROUPS.map(([g, rows]) => <div key={g}><div className="font-serif font-bold text-ink mb-1.5">{g}</div><div className="rounded-xl border divide-y">{rows.map(([n, ...v]) => <div key={n} className="flex items-center justify-between gap-4 px-4 py-2.5 text-sm"><span className={v[i] === F ? 'text-slate-400' : 'text-ink'}>{n}</span><Val v={v[i]} /></div>)}</div></div>)}</div>
     <div className="px-5 py-4 border-t">{p.id === cur ? <Btn kind="ghost" className="w-full" disabled>Gói hiện tại</Btn> : PLANS.indexOf(p) < PLANS.findIndex(x => x.id === cur) ? <Btn kind="ghost" className="w-full" disabled>Gói thấp hơn</Btn> : <Btn className="w-full" onClick={() => pick(p)}>{p.cta}</Btn>}</div></div></div>;
 }
-function MobPlans({ yearly, setYearly, rooms, roomsIn, setRoomsIn, pick, cur, onCompare, onDetail }) {
+function MobPlans({ pick, cur, onCompare, onDetail }) {
   const ci = PLANS.findIndex(p => p.id === cur), nx = PLANS.find(p => p.hot && PLANS.indexOf(p) > ci);
   return <div className="md:hidden">
     {nx && <div className="rounded-2xl bg-gradient-to-r from-navy-900 to-navy-700 text-white p-4 mb-4"><div className="font-serif font-bold">Nâng cấp lên {nx.name} để mở khoá Bellhop CMS, kết nối 50+ OTA, đồng bộ 2 chiều, chống Overbooking…</div><button type="button" onClick={() => pick(nx)} className="mt-3 w-full h-11 rounded-xl bg-amber-400 text-navy-900 font-semibold inline-flex items-center justify-center gap-2">Nâng cấp ngay<ArrowUp className="w-4 h-4" /></button></div>}
-    <RoomsInput v={roomsIn} set={setRoomsIn} cls="mb-3 w-full justify-between" />
-    <Seg className="mb-4 w-full" value={yearly ? 'y' : 'm'} onChange={v => setYearly(v === 'y')} items={[['y', 'Theo năm'], ['m', 'Theo tháng']]} />
     <div className="space-y-4">{PLANS.map(p => { const m = MOB[p.id], on = p.id === cur, CI = m.cta, per = p.price ? '/tháng' : '';
       return <Card key={p.id} className={`relative p-5 ${p.hot ? 'border-brand shadow-lg' : ''}`}>
         {on && <span className="absolute top-0 right-0 rounded-bl-xl rounded-tr-xl bg-green-50 text-green-700 text-xs font-medium px-3 py-1">Đang dùng</span>}
         <div className="flex items-start justify-between gap-3"><div><span className={`inline-block rounded px-2 py-0.5 text-[11px] ${p.hot ? 'bg-brand-dark text-white' : 'bg-slate-100 text-slate-500'}`}>{m.chip}</span>
           <h2 className="font-serif text-xl font-bold text-ink mt-2">{p.name}</h2><div className="text-sm text-slate-500">{p.tag}</div></div>{m.I && !on && <span className="w-9 h-9 rounded-full bg-slate-100 grid place-items-center text-ink"><m.I className="w-4 h-4" /></span>}</div>
-        <div className="mt-4 text-ink"><Cost p={p} yearly={yearly} rooms={rooms} /></div>
+        <div className="mt-4 text-ink"><Cost p={p} /></div>
                 <Btn className="mt-4 w-full inline-flex items-center justify-center gap-2" kind={on || !p.hot ? 'ghost' : undefined} disabled={on} onClick={() => pick(p)}>{on ? 'Gói hiện tại' : p.cta}<CI className="w-4 h-4" /></Btn><button type="button" className="mt-2 w-full text-sm font-medium text-brand-dark py-1.5" onClick={() => onDetail(p.id)}>Xem chi tiết gói</button>
         <div className="mt-4 text-[11px] font-semibold tracking-wide text-slate-500">{p.prev ? `MỌI TÍNH NĂNG CỦA ${p.prev.toUpperCase()}, CỘNG THÊM:` : 'TÍNH NĂNG BAO GỒM:'}</div>
         {p.diff && <div className="mt-3 rounded-lg bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-600"><b className="text-ink">Điểm khác biệt: </b>{p.diff}</div>}<ul className="mt-3 space-y-2.5 text-sm">{p.perks.map(x => <li key={x} className="flex gap-2.5"><Check className="w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand-dark p-1" />{x}</li>)}{p.lack?.map(x => <li key={x} className="flex gap-2.5 text-slate-400"><X className="w-5 h-5 shrink-0 rounded-full bg-slate-100 p-1" />Chưa gồm: {x}</li>)}</ul></Card>; })}</div>
@@ -97,14 +95,13 @@ function MobPlans({ yearly, setYearly, rooms, roomsIn, setRoomsIn, pick, cur, on
     <p className="text-center text-xs text-slate-500 mt-4">Giá chưa gồm VAT. Số liệu trên là dữ liệu mẫu.</p></div>;
 }
 export default function Plans() {
-  const [cmp, setCmp] = useState(false), [det, setDet] = useState(null), [yearly, setYearly] = useState(true), [roomsIn, setRoomsIn] = useState(String(MIN_ROOMS)), rooms = Math.max(MIN_ROOMS, +roomsIn || 0), [q, setQ] = useState(''), [shut, setShut] = useState({}), cur = usePlan(), nav = useNavigate();
+  const [cmp, setCmp] = useState(false), [det, setDet] = useState(null), yearly = true, rooms = MIN_ROOMS, [q, setQ] = useState(''), [shut, setShut] = useState({}), cur = usePlan(), nav = useNavigate();
   const curIdx = PLANS.findIndex(p => p.id === cur), curP = PLANS[curIdx], nextP = PLANS.find(p => p.hot && PLANS.indexOf(p) > curIdx) || PLANS[curIdx + 1], missing = nextP ? GROUPS.flatMap(g => g[1]).filter(r => r[1 + curIdx] === F && r[1 + PLANS.indexOf(nextP)] === T).map(r => r[0]) : [];
   const price = p => p.price === 0 ? '0 ₫' : money(perRoom(p, yearly)) + ' ₫';
   const pick = p => nav(`/plans/checkout/${p.id}?y=${yearly ? 1 : 0}&r=${rooms}`);
   return <>
-    {cmp ? <MobCompare onBack={() => setCmp(false)} cur={cur} /> : <MobPlans yearly={yearly} setYearly={setYearly} rooms={rooms} roomsIn={roomsIn} setRoomsIn={setRoomsIn} pick={pick} cur={cur} onCompare={() => setCmp(true)} onDetail={setDet} />}
+    {cmp ? <MobCompare onBack={() => setCmp(false)} cur={cur} /> : <MobPlans pick={pick} cur={cur} onCompare={() => setCmp(true)} onDetail={setDet} />}
     <div className="max-md:hidden">
-    <Title keep t="Gói dịch vụ" sub="Chọn gói phù hợp với quy mô khách sạn. Một gói dùng chung cho cả CMS và PMS." right={<div className="flex items-center gap-3"><RoomsInput v={roomsIn} set={setRoomsIn} /><span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Theo năm tiết kiệm 20%</span><Seg value={yearly ? 'y' : 'm'} onChange={v => setYearly(v === 'y')} items={[['y', 'Theo năm'], ['m', 'Theo tháng']]} /></div>} />
     {nextP && <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-[#0f5c6b] text-white p-7 mb-10 grid grid-cols-[1fr_auto] gap-8 items-center">
       <span className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-amber-400/10" />
       <div className="relative"><span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 text-amber-300 text-xs font-semibold px-3 py-1"><Sparkles className="w-3.5 h-3.5" />Gợi ý dành cho bạn</span>
@@ -118,7 +115,7 @@ export default function Plans() {
         {hot && <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber-400 px-3.5 py-1 text-xs font-bold text-navy-900 shadow">★ Được chọn nhiều nhất</span>}
         <div className="flex items-center justify-between"><span className={`w-12 h-12 rounded-2xl grid place-items-center ${a.tile}`}><I className="w-6 h-6" /></span>{on && <span className="text-xs px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 font-semibold">Đang dùng</span>}</div>
         <h2 className="font-serif text-2xl font-bold mt-4">{p.name}</h2><div className={`text-sm mt-0.5 ${hot ? 'text-slate-200' : 'text-slate-600'}`}>{p.tag}</div>
-        <div className="mt-5"><Cost p={p} yearly={yearly} rooms={rooms} dk={hot} /></div>
+        <div className="mt-5"><Cost p={p} dk={hot} /></div>
         {on ? <button type="button" disabled className="mt-5 h-11 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 font-semibold">Gói hiện tại</button>
           : up ? <button type="button" onClick={() => pick(p)} className={`mt-5 h-11 rounded-xl font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 ${hot ? 'bg-amber-400 text-navy-900 shadow-lg' : 'bg-ink text-white'}`}>{p.cta}<ArrowUp className="w-4 h-4" /></button>
           : <button type="button" disabled className="mt-5 h-11 rounded-xl border border-slate-200 text-slate-500 font-semibold">Gói thấp hơn</button>}
