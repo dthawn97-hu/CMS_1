@@ -4,7 +4,8 @@ import { useSyncExternalStore } from 'react';
 const d = (o, h) => { const x = new Date(); x.setDate(x.getDate() + o); x.setHours(h, 0, 0, 0); const p = n => String(n).padStart(2, '0'); return `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}T${p(h)}:00`; };
 const subs = new Set(), now = () => new Date().toLocaleString('vi-VN'), id = () => Math.random().toString(36).slice(2, 9);
 let s = {
-  blocks: [{ id: 'b1', room: '205', from: d(0, 8), to: d(2, 18), reason: 'Sửa điều hòa', by: 'Lễ tân' }, { id: 'b2', room: '201', from: d(1, 9), to: d(1, 17), reason: 'Thay ga giường, vệ sinh sâu', by: 'Lễ tân', del: true }],
+  blocks: [{ id: 'b1', room: '205', from: d(0, 8), to: d(2, 18), reason: 'Sửa điều hòa', by: 'Lễ tân' }, { id: 'b3', room: '204', from: d(10, 8), to: d(12, 18), reason: 'Sơn lại phòng', by: 'Lễ tân' }, { id: 'b4', room: '304', from: d(20, 8), to: d(21, 18), reason: 'Thay điều hòa', by: 'Lễ tân' }, { id: 'b5', room: '403', from: d(27, 8), to: d(28, 18), reason: 'Sửa phòng tắm', by: 'Lễ tân' },
+    { id: 'b2', room: '201', from: d(1, 9), to: d(1, 17), reason: 'Thay ga giường, vệ sinh sâu', by: 'Lễ tân', del: true }],
   reqs: [{ id: 'q1', blockId: 'b2', room: '201', from: d(1, 9), to: d(1, 17), why: 'Bảo trì', reason: 'Nhập nhầm phòng, cần xóa', by: 'Lễ tân Hoa', at: now(), status: 'Chờ duyệt' }] };
 const set = f => { s = f(s); subs.forEach(x => x()); };
 export const useMaint = () => useSyncExternalStore(f => (subs.add(f), () => subs.delete(f)), () => s);
