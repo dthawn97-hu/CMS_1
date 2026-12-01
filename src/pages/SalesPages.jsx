@@ -3,7 +3,7 @@ import { ArrowLeft, Bold, Cake, DoorOpen, Italic, Link2, List, ListOrdered, LogO
 import { money } from '../store.jsx';
 import { EMPTY_TAX, taxLabel, taxSum, useTaxes } from '../taxStore.js';
 import { Btn, Card, Tabs, Title, VatPick, ask, toast } from '../ui.jsx';
-import { Lbl, Modal, Table, Underline, dmy, vnd } from './FinanceFunds.jsx';
+import { Lbl, Modal, Underline, dmy, vnd } from './FinanceFunds.jsx';
 
 // ponytail: dữ liệu nằm trong state của trang/bộ nhớ trình duyệt (PMS chưa có backend) — nối API khi có PMS
 const uid = () => Math.random().toString(36).slice(2, 8), today = () => new Date().toISOString().slice(0, 10);

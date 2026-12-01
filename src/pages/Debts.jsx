@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { money, ymd } from '../store.jsx';
 import { useFin, uid } from '../finStore.js';
-import { debtOf, uid as sid, useStock } from '../stockStore.js';
+import { uid as sid, useStock } from '../stockStore.js';
 import { otaRecv } from './FrontDesk.jsx';
 import { Btn, Card, Tabs, Title, ask, toast } from '../ui.jsx';
 

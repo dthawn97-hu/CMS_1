@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight, History, Plus, Printer, Search, ShoppingCart, Trash2, Wallet, X } from 'lucide-react';
 import { money, ymd } from '../store.jsx';
-import { debtOf, seqNo, stockOf, total, nextNo, uid, useStock } from '../stockStore.js';
+import { seqNo, stockOf, total, nextNo, uid, useStock } from '../stockStore.js';
 import { Btn, Card, SheetTabs, Title, ask, toast } from '../ui.jsx';
 import { Filters, Lbl, Modal, RangeFields, Table, Underline, dmy, useRange, vnd } from './FinanceFunds.jsx';
 

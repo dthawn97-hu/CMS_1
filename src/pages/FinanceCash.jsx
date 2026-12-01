@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Plus, Trash2, TrendingDown, TrendingUp, Minus, X } from 'lucide-react';
 import { money, ymd } from '../store.jsx';
 import { useFin, uid } from '../finStore.js';
-import { Btn, Card, Tabs, Title, ask, toast } from '../ui.jsx';
+import { Btn, Card, Title, ask, toast } from '../ui.jsx';
 import { Underline } from './FinanceFunds.jsx';
 
 const vnd = n => money(n) + 'đ', dmy = s => s.split('-').reverse().join('/');

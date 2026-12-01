@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BedDouble, CalendarCheck, ClipboardList, Hammer, Globe, Inbox, LayoutGrid, Package, TrendingUp, Wallet } from 'lucide-react';
+import { ArrowRight, CalendarCheck, ClipboardList, Hammer, Globe, LayoutGrid } from 'lucide-react';
 import { addDays, money, useDB, ymd } from '../store.jsx';
 import { debtOf, stockOf, useStock } from '../stockStore.js';
 import { useFin } from '../finStore.js';

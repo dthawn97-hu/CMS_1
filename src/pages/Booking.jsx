@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Copy, Download, Filter, Search, X } from 'lucide-react';
+import { ChevronDown, Copy, Download, Filter, Search, X } from 'lucide-react';
 import { useDB, addDays, money, ymd } from '../store.jsx';
 import { Btn, Title, Card, Tabs, toast } from '../ui.jsx';
 
