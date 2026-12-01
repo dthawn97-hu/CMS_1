@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { CalendarCheck, Map as MapIcon, LayoutGrid, Users, BedDouble, UtensilsCrossed, ShoppingCart, ClipboardList, BarChart3, LayoutDashboard, Briefcase, Wallet, Handshake, Crown, SlidersHorizontal, Package, PanelLeft, Search, Bell, LogOut, UserRound, BellRing, Building2, CalendarDays, ChevronDown, ChevronRight, Inbox, Link2, TrendingUp, Lock, ShieldCheck, Mail } from 'lucide-react';
+import { CalendarCheck, Map as MapIcon, Users, BedDouble, UtensilsCrossed, ShoppingCart, ClipboardList, BarChart3, LayoutDashboard, Wallet, Handshake, Crown, SlidersHorizontal, Package, PanelLeft, Search, Bell, LogOut, UserRound, BellRing, Building2, CalendarDays, ChevronDown, ChevronRight, Inbox, Link2, TrendingUp, Lock, ShieldCheck, Mail } from 'lucide-react';
 import { DBProvider, useDB } from './store.jsx';
+import HelpChat from './HelpChat.jsx';
 import { PLAN_IDS, PLAN_NAMES, setPlan, usePlan } from './planStore.js';
 import { Toaster, MobileDatePicker, MobileSelectSheet, ask, toast } from './ui.jsx';
 import { Sales, Bulk } from './pages/Calendar.jsx';
@@ -152,6 +153,6 @@ export default function App() {
         <Route path="/policies" element={<Policies />} /><Route path="/policies/new" element={<PolicyForm />} /><Route path="/policies/edit/:id" element={<PolicyForm />} />
         <Route path="*" element={<Navigate to="/overview" replace />} />
       </Routes>}</div></main></div></div>
-    <Toaster /><MobileDatePicker /><MobileSelectSheet />
+    <Toaster /><MobileDatePicker /><MobileSelectSheet /><HelpChat />
   </DBProvider>;
 }

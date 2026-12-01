@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, X, Search, ChevronDown, ChevronRight, Sprout, Compass, Zap, Building2, Lock, ArrowRight, ArrowUp, ArrowLeft, Headset, TrendingUp, LayoutGrid, Wallet, Sparkles, Gift, Rocket, Crown, Link2, BedDouble, UtensilsCrossed, Package, ShoppingCart, Handshake, BarChart3, Globe, RefreshCw, ShieldCheck } from 'lucide-react';
-import { Card, Btn, toast } from '../ui.jsx';
+import { Check, X, Search, ChevronDown, ChevronRight, Compass, Zap, Building2, Lock, ArrowRight, ArrowUp, ArrowLeft, Headset, TrendingUp, Wallet, Sparkles, Gift, Rocket, Crown, Link2, Globe, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Card, Btn } from '../ui.jsx';
 import { money } from '../store.jsx';
 import { usePlan } from '../planStore.js';
 
