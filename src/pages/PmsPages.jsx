@@ -67,7 +67,7 @@ export function QrPay() {
 
 /* ---------------- Import dữ liệu ---------------- */
 const IMPORTS = {
-  room: ['Phòng', ['roomNumber', 'floor', 'roomTypeCode'], 'roomNumber,floor,roomTypeCode\n101,1,STD\n102,1,DLX\n201,2,SUITE'],
+  room: ['Phòng', ['roomNumber', 'floor', 'roomTypeCode'], 'roomNumber,floor,roomTypeCode\n101,1,STD\n102,1,DLX\n201,2,SKR'],
   booking: ['Đặt phòng lịch sử', ['guestName', 'guestEmail', 'guestPhone', 'roomNumber', 'checkIn', 'checkOut', 'status', 'adults', 'totalVnd'], 'guestName,guestEmail,roomNumber,checkIn,checkOut,status,totalVnd\nNguyen Van A,a@hotel.com,101,2026-01-01,2026-01-05,checked_out,2000000\nTran Thi B,,102,2026-01-03,2026-01-07,confirmed,3500000'],
 };
 export function ImportData() {
