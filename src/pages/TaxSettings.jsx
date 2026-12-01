@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, Plus, Save, Trash2, X } from 'lucide-react';
 import { useDB } from '../store.jsx';
+import { useTaxes } from '../taxStore.js';
 import { Btn, Card, Select, Title, toast } from '../ui.jsx';
 
 // ponytail: chỉ lưu trong state của trang (PMS chưa có backend) — nối API khi có PMS
@@ -13,7 +14,7 @@ const Fld = ({ l, children }) => <label className="block"><span className="block
 
 export default function TaxSettings() {
   const { db } = useDB();
-  const [taxes, setTaxes] = useState([{ id: 'vat', name: 'VAT', rate: 10 }, { id: 'svc', name: 'Phí dịch vụ', rate: 5 }]), [incl, setIncl] = useState(false), [auto, setAuto] = useState(false),
+  const [taxes, setTaxes] = useTaxes(), [incl, setIncl] = useState(false), [auto, setAuto] = useState(false),
     [zone, setZone] = useState({ room: [{ id: 'vat', after: true }], svc: [{ id: 'svc', after: true }], total: [] }), [nw, setNw] = useState(null),
     [rules, setRules] = useState([{ id: 'r0', tax: 'vat', rate: 8, room: '', ch: '' }]), [rf, setRf] = useState(null), [drag, setDrag] = useState(null);
   const tx = id => taxes.find(t => t.id === id), label = id => tx(id) ? `${tx(id).name} ${tx(id).rate}%` : '—';
