@@ -117,7 +117,7 @@ export const FToggle = ({ f, k, label }) => <Toggle checked={f.v[k]} onChange={x
 export const FCheck = ({ f, k, label }) => <Check checked={f.v[k]} onChange={x => f.set(k, x)} label={label} />;
 export const Radios = ({ f, k, opts }) => <div className="flex gap-5 py-2.5">{opts.map(o =>
   <label key={o} className="inline-flex items-center gap-2 text-sm"><input type="radio" checked={f.v[k] === o} onChange={() => f.set(k, o)} />{o}</label>)}</div>;
-export const Tabs = ({ items, value, onChange }) => <div className="inline-flex max-md:flex max-w-full overflow-x-auto bg-slate-100 rounded-xl p-1 mb-5">{items.map(([id, t]) =>
+export const Tabs = ({ items, value, onChange, equal }) => <div className={`${equal ? 'inline-grid grid-flow-col auto-cols-fr text-center max-md:grid' : 'inline-flex max-md:flex'} max-w-full overflow-x-auto bg-slate-100 rounded-xl p-1 mb-4`}>{items.map(([id, t]) =>
   <button key={id} type="button" onClick={() => onChange(id)} className={`px-4 py-2 rounded-lg max-md:flex-1 max-md:px-2 ${value === id ? 'bg-white text-ink font-semibold shadow-sm' : 'text-slate-500'}`}>{t}</button>)}</div>;
 export const Seg = ({ items, value, onChange, className = '' }) => <div className={`inline-flex bg-white border rounded-xl p-1 ${className}`}>{items.map(([id, t]) =>
   <button key={id} type="button" onClick={() => onChange(id)} className={`px-4 py-1.5 rounded-lg max-md:flex-1 max-md:px-2 max-md:text-[13px] whitespace-nowrap ${value === id ? 'bg-ink text-white' : ''}`}>{t}</button>)}</div>;

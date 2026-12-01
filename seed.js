@@ -3,7 +3,7 @@ const room = (ten, ma, gia, nl, sl) => ({ id: ma.toLowerCase(), ten_phong_vi: te
 const pol = ma => ({ id: ma.toLowerCase(), ten_chinh_sach_gia: ma, ma_chinh_sach_gia: ma, bua_an_bao_gom: 'Không bao gồm', kich_hoat: true });
 const fm = (id, n, s, layers) => ({ id, ten_nhan_dien: n, c: 'Standard', s, d1: 0, k: 1, d2: 0, layers, active: true });
 export const SEED = {
-  rooms: [room('Phòng 2 giường - giường đôi', 'DOUBLE', 1000000, 2, 4), room('Phòng 2 giường đơn', 'TWIN', 1000000, 2, 18), room('Phòng 3 Người', 'TRIPLE', 1200000, 3, 2), room('Phòng Vip khu A', 'VIP', 2000000, 4, 3), room('Phòng 4 người', '4NGUOI', 1500000, 2, 1)],
+  rooms: [room('Phòng Tiêu chuẩn', 'STD', 300000, 2, 6), room('Phòng Deluxe', 'DLX', 450000, 2, 8), room('Superior King Room', 'SKR', 600000, 2, 2), room('Signature', 'SG', 550000, 2, 4)], // khớp 20 phòng ở Lễ tân (FrontDesk ROOMS)
   policies: ['Standard', 'Standard_Agoda', 'Standard_Booking', 'Standard_Expedia', 'Standard_Trip'].map(pol),
   formulas: [fm('f1', 'Booking', 'Standard_Booking', '64,10'), fm('f2', 'Agoda', 'Standard_Agoda', '67'), fm('f3', 'Expedia', 'Standard_Expedia', '67'), fm('f4', 'Trip', 'Standard_Trip', '67')],
   dynamics: [

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Plus, Trash2, TrendingDown, TrendingUp, Minus, X } from 'lucide-react';
 import { money, ymd } from '../store.jsx';
 import { useFin, uid } from '../finStore.js';
-import { Btn, Card, Tabs, Title, ask, toast } from '../ui.jsx';
+import { Btn, Card, Title, ask, toast } from '../ui.jsx';
+import { Underline } from './FinanceFunds.jsx';
 
 const vnd = n => money(n) + 'đ', dmy = s => s.split('-').reverse().join('/');
 const Switch = ({ on, set, title }) => <button type="button" role="switch" aria-checked={on} title={title} onClick={e => { e.stopPropagation(); set(!on); }} className={`relative w-11 h-6 rounded-full shrink-0 ${on ? 'bg-ink' : 'bg-slate-300'}`}><i className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} /></button>;
@@ -58,8 +59,7 @@ function Banks() {
 
 export function CashConfig() {
   const [tab, setTab] = useState('cat');
-  return <><Title keep t="Cấu hình Thu/Chi" sub="Cấu hình nhóm và danh mục thu chi." />
-    <Tabs value={tab} onChange={setTab} items={[['cat', 'Danh mục thu/chi'], ['bank', 'Tài khoản ngân hàng']]} />{tab === 'cat' ? <Categories /> : <Banks />}</>;
+  return <><Underline items={[['cat', 'Danh mục thu/chi'], ['bank', 'Tài khoản ngân hàng']]} value={tab} onChange={setTab} />{tab === 'cat' ? <Categories /> : <Banks />}</>;
 }
 
 /* ---------------- Sổ sách Thu Chi ---------------- */
@@ -73,9 +73,9 @@ export function CashBook() {
   const add = () => { if (!+dlg.amount) return toast('Nhập số tiền', true); set(s => ({ ...s, tx: [...s.tx, { ...dlg, id: uid(), amount: +dlg.amount }] })); setDlg(null); toast('Đã thêm giao dịch'); };
   const Stat = ({ I, l, v, c }) => <Card className="p-5 max-md:p-4"><div className="flex items-center gap-2 text-sm text-slate-500"><I className={`w-4 h-4 ${c}`} />{l}</div><div className={`mt-1 text-2xl max-md:text-xl font-bold ${c}`}>{vnd(v)}</div></Card>;
   const dg = dlg && fin.cfg[dlg.type].find(g => g.id === dlg.g);
-  return <><Title keep t="Báo cáo tài chính" sub="Ghi nhận doanh thu và chi phí khách sạn" right={<Btn onClick={open}><Plus className="w-4 h-4 mr-1 inline" />Thêm giao dịch</Btn>} />
-    <div className="flex items-center gap-3 mb-5 max-md:flex-wrap max-md:gap-2"><div className="inline-flex bg-white border border-slate-200 rounded-lg p-0.5 max-md:w-full">{[['all', 'Tất cả'], ['thu', 'Thu'], ['chi', 'Chi']].map(([k, l]) => <button key={k} type="button" onClick={() => setType(k)} className={`px-4 max-md:flex-1 py-1.5 rounded-md text-sm font-semibold ${type === k ? 'bg-ink text-white' : 'text-slate-600'}`}>{l}</button>)}</div>
-      <input type="date" className="field !w-44 max-md:!w-auto max-md:flex-1 min-w-0" value={from} max={to} onChange={e => e.target.value && setFrom(e.target.value)} /><span className="text-slate-400">→</span><input type="date" className="field !w-44 max-md:!w-auto max-md:flex-1 min-w-0" value={to} min={from} onChange={e => e.target.value && setTo(e.target.value)} /></div>
+  return <><Title keep t="Báo cáo tài chính" sub="Ghi nhận doanh thu và chi phí khách sạn" />
+    <div className="flex items-center gap-3 mb-4 max-md:flex-wrap max-md:gap-2"><div className="inline-flex bg-white border border-slate-200 rounded-lg p-0.5 max-md:w-full">{[['all', 'Tất cả'], ['thu', 'Thu'], ['chi', 'Chi']].map(([k, l]) => <button key={k} type="button" onClick={() => setType(k)} className={`px-4 max-md:flex-1 py-1.5 rounded-md text-sm font-semibold ${type === k ? 'bg-ink text-white' : 'text-slate-600'}`}>{l}</button>)}</div>
+      <input type="date" className="field !w-44 max-md:!w-auto max-md:flex-1 min-w-0" value={from} max={to} onChange={e => e.target.value && setFrom(e.target.value)} /><span className="text-slate-400">→</span><input type="date" className="field !w-44 max-md:!w-auto max-md:flex-1 min-w-0" value={to} min={from} onChange={e => e.target.value && setTo(e.target.value)} /><Btn className="ml-auto max-md:w-full max-md:ml-0" onClick={open}><Plus className="w-4 h-4 mr-1 inline" />Thêm giao dịch</Btn></div>
     <div className="grid grid-cols-3 max-md:!grid-cols-2 gap-5 max-md:gap-3 mb-5"><Stat I={TrendingUp} l="Tổng thu" v={thu} c="text-emerald-700" /><Stat I={TrendingDown} l="Tổng chi" v={chi} c="text-red-700" /><div className="max-md:col-span-2 contents max-md:block"><Stat I={Minus} l="Lợi nhuận" v={profit} c={profit < 0 ? 'text-red-700' : 'text-emerald-700'} /></div></div>
     <div className="md:hidden space-y-3">{rows.map(x => <div key={x.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3"><div className="flex items-center gap-2"><span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${x.type === 'thu' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'}`}>{x.type === 'thu' ? 'Thu' : 'Chi'}</span><span className="text-sm text-slate-500">{dmy(x.date)}</span></div>

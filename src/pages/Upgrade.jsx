@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BarChart3, CalendarDays, Check, Clock, Crown, FileText, Inbox, Link2, Lock, Mail, Package, ShieldCheck, Sparkles, TrendingUp, UtensilsCrossed, Wallet, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BarChart3, Check, Clock, Crown, FileText, Link2, Lock, Package, ShieldCheck, Sparkles, UtensilsCrossed, Wallet, Zap } from 'lucide-react';
 import { PLAN_IDS, PLAN_NAMES, usePlan } from '../planStore.js';
 
 // Trang giới thiệu tính năng đang bị khoá theo gói: bấm mục khoá ở menu sẽ vào đây, nút nâng cấp dẫn sang /plans

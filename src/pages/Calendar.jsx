@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ChevronsRight, Pencil, Copy as CopyIcon, ClipboardPaste, Trash2, Check, Link2, Unlink, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { useDB, fmChans, DAYS, ymd, addDays, wd, num, money, availOf, basePrice, smartPrice, limitOf, isOpen, stdPolicy, dayOf, mutDay, eachDay } from '../store.jsx';
-import { Btn, Card, H2, Tabs, Seg, MultiSelect, toast } from '../ui.jsx';
+import { useDB, fmChans, DAYS, ymd, addDays, wd, num, money, availOf, basePrice, smartPrice, limitOf, isOpen, stdPolicy, mutDay, eachDay } from '../store.jsx';
+import { Btn, Card, Tabs, Seg, MultiSelect, toast } from '../ui.jsx';
 
 const today = ymd(new Date()), fmtD = d => d.split('-').reverse().join('/');
 // "Hiển thị thêm": [key, label, type]; keys other than price/stop map to cal[room][day].l (same keys as the Hạn chế tab)
@@ -93,22 +93,24 @@ export function Sales() {
     await commit('cal', cal); setPend({}); toast(`Đã lưu ${keys.length} thay đổi`);
   };
   const ch = view === 'channel', lead = mob ? 88 : ch ? c1 + c2 : 340; // điện thoại: cột tên chỉ ~1/4 màn, nhường chỗ cho các ngày
+  const rng = <>
+      <div className="md:inline-flex md:items-center md:rounded-lg md:border md:border-slate-200 md:bg-white max-md:contents"><Btn kind="ghost" className="max-md:hidden md:!border-0 md:!shadow-none md:!px-2.5" onClick={() => shift(-1)}><ChevronLeft className="w-4 h-4" /></Btn>
+      <div className="flex items-center gap-0.5 max-md:flex-1 max-md:min-w-0 max-md:order-1 max-md:gap-0 max-md:border max-md:border-slate-200 max-md:bg-white max-md:rounded-lg max-md:px-1"><input type="date" onClick={e => mob && e.currentTarget.showPicker?.()} className="field !w-40 md:!w-[128px] md:!border-0 md:!shadow-none md:!px-1.5 max-md:!w-auto max-md:flex-1 max-md:min-w-[84px] max-md:!px-1.5 max-md:!text-[13px] max-md:[&::-webkit-calendar-picker-indicator]:hidden max-md:!border-0 max-md:!bg-transparent max-md:!shadow-none !py-2" value={from} onChange={e => { if (!e.target.value) return; setFrom(e.target.value); if (to < e.target.value) setTo(addDays(e.target.value, 13)); }} />
+      <span className="text-slate-400">→</span>
+      <input type="date" onClick={e => mob && e.currentTarget.showPicker?.()} className="field !w-40 md:!w-[128px] md:!border-0 md:!shadow-none md:!px-1.5 max-md:!w-auto max-md:flex-1 max-md:min-w-[84px] max-md:!px-1.5 max-md:!text-[13px] max-md:[&::-webkit-calendar-picker-indicator]:hidden max-md:!border-0 max-md:!bg-transparent max-md:!shadow-none !py-2" value={to} min={from} max={addDays(from, 61)} onChange={e => e.target.value && setTo(e.target.value)} /></div>
+      <Btn kind="ghost" className="max-md:hidden md:!border-0 md:!shadow-none md:!px-2.5" onClick={() => shift(1)}><ChevronRight className="w-4 h-4" /></Btn></div>
+      <button type="button" className="font-medium max-md:hidden" onClick={() => { setFrom(today); setTo(addDays(today, 13)); }}>Hôm nay</button></>;
   return <div className="h-[calc(100dvh-80px)] sm:h-[calc(100dvh-96px)] lg:h-[calc(100vh-125px)] flex flex-col min-w-0 max-w-full overflow-x-hidden">
     <div className="flex items-center gap-2 lg:gap-3 mb-3 flex-wrap"><Seg className="max-md:basis-full" value={view} onChange={setView} items={[["channel", "Theo kênh"], ["policy", "Theo chính sách giá"]]} /><span className="w-px h-6 bg-slate-200 mx-1 max-md:hidden" />
-      <Btn kind="ghost" className="max-md:hidden" onClick={() => shift(-1)}><ChevronLeft className="w-4 h-4" /></Btn>
-      <div className="flex items-center gap-2 max-md:flex-1 max-md:min-w-0 max-md:order-1 max-md:gap-0 max-md:border max-md:border-slate-200 max-md:bg-white max-md:rounded-lg max-md:px-1"><input type="date" onClick={e => mob && e.currentTarget.showPicker?.()} className="field !w-40 max-md:!w-auto max-md:flex-1 max-md:min-w-[84px] max-md:!px-1.5 max-md:!text-[13px] max-md:[&::-webkit-calendar-picker-indicator]:hidden max-md:!border-0 max-md:!bg-transparent max-md:!shadow-none !py-2" value={from} onChange={e => { if (!e.target.value) return; setFrom(e.target.value); if (to < e.target.value) setTo(addDays(e.target.value, 13)); }} />
-      <span className="text-slate-400">→</span>
-      <input type="date" onClick={e => mob && e.currentTarget.showPicker?.()} className="field !w-40 max-md:!w-auto max-md:flex-1 max-md:min-w-[84px] max-md:!px-1.5 max-md:!text-[13px] max-md:[&::-webkit-calendar-picker-indicator]:hidden max-md:!border-0 max-md:!bg-transparent max-md:!shadow-none !py-2" value={to} min={from} max={addDays(from, 61)} onChange={e => e.target.value && setTo(e.target.value)} /></div>
-      <Btn kind="ghost" className="max-md:hidden" onClick={() => shift(1)}><ChevronRight className="w-4 h-4" /></Btn>
-      <button type="button" className="font-medium max-md:hidden" onClick={() => { setFrom(today); setTo(addDays(today, 13)); }}>Hôm nay</button>
+      {mob && rng}
       <span className="text-slate-400 max-md:hidden">{to > addDays(from, 61) ? "tối đa 62 ngày" : ""}</span><div className="flex-1 max-md:hidden" />
       <Btn kind="ghost" className="max-md:order-2 max-md:!px-3" onClick={() => setPend({})}>Hoàn tác</Btn><Btn className="max-md:order-2 max-md:!px-4" onClick={save}><span className="md:hidden">Lưu</span><span className="max-md:hidden">Lưu thay đổi</span></Btn></div>
-    <div className={`${''}grid grid-cols-2 lg:grid-cols-4 gap-2 lg:gap-3 mb-3`}>
-      <MultiSelect inline className="min-w-0" label="Loại phòng" opts={roomOpts(db)} value={rf} onChange={setRf} />
-      {ch ? <MultiSelect inline className="min-w-0" label="Kênh bán" opts={db.channels.map(c => [c.id, c.name])} value={cf} onChange={setCf} />
-        : <label className="flex items-center gap-2 text-sm"><span className="text-slate-500 whitespace-nowrap max-md:hidden">Kênh bán</span><select className="field !py-2 max-md:pr-8" value={pch} onChange={e => setPch(e.target.value)}>{db.channels.map(c => <option key={c.id} value={c.id}>{mob ? `Kênh bán: ${c.name}` : c.name}</option>)}</select></label>}
-      <MultiSelect inline className="min-w-0" label="Chính sách giá" opts={db.policies.map(p => [p.id, p.ten_chinh_sach_gia])} value={pf} onChange={setPf} />
-      <MultiSelect inline className="min-w-0" label="Hiển thị thêm" opts={EXTRAS.map(([k, l]) => [k, l])} value={show} onChange={setShow} /></div>
+    <div className="grid grid-cols-2 lg:flex lg:items-center gap-2 lg:gap-3 mb-3">{!mob && <div className="col-span-2 lg:col-auto flex items-center gap-3 lg:shrink-0">{rng}</div>}
+      <MultiSelect inline className="min-w-0 lg:flex-1" label="Loại phòng" opts={roomOpts(db)} value={rf} onChange={setRf} />
+      {ch ? <MultiSelect inline className="min-w-0 lg:flex-1" label="Kênh bán" opts={db.channels.map(c => [c.id, c.name])} value={cf} onChange={setCf} />
+        : <label className="field relative min-w-0 lg:flex-1 flex items-center !py-2 cursor-pointer"><span className="text-slate-400 whitespace-nowrap max-md:hidden">Kênh bán: </span><select className="flex-1 min-w-0 appearance-none !bg-none bg-transparent !border-0 !p-0 !pr-6 !shadow-none !ring-0 focus:!ring-0 outline-none text-sm truncate cursor-pointer" value={pch} onChange={e => setPch(e.target.value)}>{db.channels.map(c => <option key={c.id} value={c.id}>{mob ? `Kênh bán: ${c.name}` : c.name}</option>)}</select><ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400" /></label>}
+      <MultiSelect inline className="min-w-0 lg:flex-1" label="Chính sách giá" opts={db.policies.map(p => [p.id, p.ten_chinh_sach_gia])} value={pf} onChange={setPf} />
+      <MultiSelect inline className="min-w-0 lg:flex-1" label="Hiển thị thêm" opts={EXTRAS.map(([k, l]) => [k, l])} value={show} onChange={setShow} /></div>
     <Card className="flex-1 min-h-0 flex flex-col overflow-hidden"><div className="overscroll-none overflow-auto flex-1 min-h-0"><table className="table-fixed border-collapse" style={{ width: lead + span * dw }}>
       <colgroup>{ch && !mob ? <><col style={{ width: c1 }} /><col style={{ width: c2 }} /></> : <col style={{ width: lead }} />}{days.map(d => <col key={d} style={{ width: dw }} />)}</colgroup>
       <thead><tr className="text-sm text-slate-500">
