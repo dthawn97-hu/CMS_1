@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeftRight, BedDouble, Brush, Calendar, CalendarClock, ClipboardList, Copy, Eye, LogOut, Printer, ShoppingBasket, MessageSquareText, Check, CheckCircle2, Clock, Phone, SprayCan, ChevronDown, ChevronLeft, ChevronRight, CloudUpload, FileText, ImagePlus, Minus, MoreHorizontal, MoreVertical, Plus, RefreshCw, Search, X, LogIn, Wrench, Users } from 'lucide-react';
+import { ArrowLeftRight, BedDouble, Brush, Calendar, CalendarClock, ClipboardList, Copy, Eye, Info, LogOut, Printer, ShoppingBasket, MessageSquareText, Check, CheckCircle2, Clock, Phone, SprayCan, ChevronDown, ChevronLeft, ChevronRight, CloudUpload, FileText, ImagePlus, Minus, MoreHorizontal, MoreVertical, Plus, RefreshCw, Search, X, XCircle, LogIn, Wrench, Users } from 'lucide-react';
 import { addDays, money, useDB, ymd } from '../store.jsx';
 import { Btn, Card, SheetTabs, ask, toast } from '../ui.jsx';
 import Shift from './ShiftPage.jsx';
@@ -14,16 +14,16 @@ import { Lbl, Modal, dmy, vnd } from './FinanceFunds.jsx';
 
 // ponytail: dữ liệu mẫu nằm trong state của trang (PMS chưa có backend) — nối API Front Desk khi có PMS
 const seq = (p, a, b, pad = 0) => Array.from({ length: b - a + 1 }, (_, i) => p + String(a + i).padStart(pad, '0')), R = (zone, type, nos) => nos.map(no => ({ no, zone, type }));
-const ROOMS = [...R('Tầng 1', 'STD', seq('10', 1, 6)), ...R('Tầng 2', 'DLX', seq('20', 1, 4)), ...R('Tầng 2', 'SKR', ['205', '206']), ...R('Tầng 3', 'SG', seq('30', 1, 4)), ...R('Tầng 4', 'DLX', seq('40', 1, 4))]; // 20 phòng
+const ROOMS = [...R('Tầng 1', 'STD', seq('10', 1, 8)), ...R('Tầng 2', 'DLX', seq('20', 1, 5)), ...R('Tầng 2', 'SKR', ['206', '207', '208']), ...R('Tầng 3', 'SG', seq('30', 1, 6)), ...R('Tầng 4', 'DLX', seq('40', 1, 6)), ...R('Tầng 5', 'SKR', seq('50', 1, 4)), ...R('Tầng 6', 'SG', seq('60', 1, 4))]; // 36 phòng
 const ST = { vacant: ['Phòng trống', '#01C656'], reserved: ['Đã đặt', '#0073D1'], unarrived: ['Chưa đến', '#B052C0'], occupied: ['Có khách', '#D9390D'], dueout: ['Chưa đi', '#FCAD6C'], checked: ['Đã trả', '#EC4899'], dirty: ['Bẩn', '#111827'], maint: ['Bảo trì', '#BABABA'] };
 const BKC = { 'Chờ nhận': '#0073D1', 'Đã nhận phòng': '#D9390D', 'Đã trả phòng': '#EC4899' };
 const METRICS = [['TIRN', 'Tổng số đêm phòng theo công suất thiết kế', 'Tổng đêm phòng'], ['NSRN', 'Số đêm phòng không kinh doanh', 'Không kinh doanh'], ['IRN', 'Số đêm phòng có thể kinh doanh', 'Có thể kinh doanh'], ['OOO', 'Số đêm phòng sửa chữa, bảo trì', 'Sửa chữa, bảo trì'], ['ARN', 'Số đêm phòng có thể bán sau khi trừ phòng sửa chữa', 'Có thể bán'], ['RNS', 'Số đêm phòng đã bán', 'Đã bán'], ['URN', 'Số đêm phòng chưa bán', 'Chưa bán']];
 const tms = s => new Date(s).getTime(), NONSELL = []; // ponytail: NONSELL = phòng không kinh doanh (house use...), chưa có cấu hình nên để trống
 const NOW = new Date(), TODAY = ymd(NOW), at = (d, t) => new Date(`${d}T${t}`).getTime(), init = () => {
   const st = Object.fromEntries(ROOMS.map(r => [r.no, 'vacant']));
-  ['101', '104', '106', '202', '203', '301', '401', '403'].forEach(n => { st[n] = 'occupied'; }); st['102'] = 'dueout'; // 102 trả phòng hôm nay
-  ['206', '302', '303', '402'].forEach(n => { st[n] = 'unarrived'; }); ['204', '304'].forEach(n => { st[n] = 'reserved'; });
-  st['105'] = 'checked'; ['103', '404'].forEach(n => { st[n] = 'dirty'; }); return st; };
+  ['101', '104', '106', '107', '202', '203', '301', '305', '401', '403', '501', '601'].forEach(n => { st[n] = 'occupied'; }); st['102'] = 'dueout'; st['502'] = 'dueout'; // trả phòng hôm nay
+  ['206', '207', '302', '303', '402', '503'].forEach(n => { st[n] = 'unarrived'; }); ['204', '304', '405', '602'].forEach(n => { st[n] = 'reserved'; });
+  st['105'] = 'checked'; ['103', '108', '404', '504', '603'].forEach(n => { st[n] = 'dirty'; }); return st; };
 // Trạng thái phòng của một ngày bất kỳ, suy từ đặt phòng + lịch bảo trì (mốc 12:00 trong ngày)
 const statusOn = (d, bks, blocks) => Object.fromEntries(ROOMS.map(({ no }) => {
   const L = bks.filter(b => b.room === no && b.st !== 'No-show'), has = f => L.find(f);
@@ -56,6 +56,7 @@ BK0.push(...GPLAN.map(([room, off, n, k], i) => {
     notes: i % 7 === 0 ? [{ t: 'Khách xin check-in sớm', by: 'Lễ tân A', at: new Date().toLocaleString('vi-VN') }] : [], ad: 1 + i % 2, kid: i % 5 === 0 ? 1 : 0, stays: 0, since: k === 'in' ? Date.now() - (2 + i % 20) * 3600000 : 0, kind: KIND_G[i % KIND_G.length], nat: GNAT[i % GNAT.length], phone: '09' + String(10000000 + i * 3711213).slice(0, 8),
     src: ota ? GSRC[1 + i % 2 === 1 ? 1 : 2] : GSRC[i % 2 ? 3 : 5], deposit: k === 'arr' ? dep : 0, rate: i % 2 ? 'STD · Giá đêm' : 'OFF T2-T6 · Giá ngày', uuid: `${(1e7 + i * 7919).toString(16)}-aa${i}-4b6d-a1c8-3d52e0f7b9${String(10 + i)}`, est }; }));
 export const pendN = b => (b.notes || []).filter(n => !n.done);
+const BroomIcon = ({ className = 'w-3.5 h-3.5' }) => <svg viewBox="0 0 24 24" fill="currentColor" className={className}><path d="M17.2 1.8c.7.3 1 1.1.7 1.8l-2.3 4.8-2.2-1 2.3-4.9c.3-.7 1.1-1 1.5-.7ZM10.4 8.6a2.5 2.5 0 0 1 3.3-1.1l1.2.6a2.5 2.5 0 0 1 1.1 3.2l-.3.6-5.6-2.7.3-.6Zm-.8 1.6L15.3 13l-2.1 7.6c-.2.7-.9 1.1-1.6.9l-2.1-.6.6-2a.7.7 0 1 0-1.3-.4l-.6 2-1.8-.6.7-1.9a.7.7 0 1 0-1.3-.5l-.7 1.9-1.7-.7c-.7-.3-1-1.1-.6-1.8 1.6-2.2 4-4.7 6.9-6.7Zm3.4 7.4c2.2.7 4.2.4 5.2-.9a.8.8 0 0 1 1.3 1c-1.4 1.9-4.1 2.3-7 1.3a.8.8 0 0 1 .5-1.4Z" /><circle cx="19.8" cy="19.2" r="1.1" /><circle cx="16.2" cy="21" r=".9" /><circle cx="18.6" cy="21.5" r="1.2" /></svg>;
 const dur = ms => { const t = Math.max(0, Math.floor((Date.now() - ms) / 1000)), p = n => String(n).padStart(2, '0'); return `${p(Math.floor(t / 3600))}:${p(Math.floor(t / 60) % 60)}:${p(t % 60)}`; };
 
 const Nav =({ d, set }) => <div className="inline-flex items-center gap-1 rounded-lg border bg-white p-0.5"><button type="button" title="Ngày trước" className="w-8 h-8 grid place-items-center" onClick={() => set(addDays(d, -1))}><ChevronLeft className="w-4 h-4" /></button>
@@ -140,7 +141,13 @@ function Today({ bks, st, ops, focus, onFocusEnd, onWalk }) {
 const span2 = (f, t, nOnly) => { const h = Math.max(1, Math.round((t - f) / 36e5)); return nOnly ? `${Math.max(1, Math.round(h / 24))} đêm` : h < 24 ? `${h} giờ` : `${Math.round(h / 24)} đêm · ${h} giờ`; }, dm2 = d => d.slice(8) + '-' + d.slice(5, 7), isOta = b => (b.src || '').startsWith('OTA'), nightsOf = b => Math.max(1, Math.round((at(b.depD, b.depT) - at(b.arrD, b.arrT)) / 864e5));
 const stLbl = b => b.st === 'Chờ nhận' ? 'Chưa đến' : b.st === 'Đã nhận phòng' ? (b.depD === TODAY ? 'Chưa đi' : 'Có khách') : b.st === 'Đã trả phòng' ? 'Đã trả' : b.st;
 const bcol = b => b.st === 'Đã nhận phòng' && b.depD === TODAY ? '#FCAD6C' : BKC[b.st] || '#64748b', paidOf = b => (b.cash || 0) + (b.bank || 0) + (b.ota || 0);
-const SrcIcon = ({ b }) => isOta(b) ? <span className="shrink-0 w-5 h-5 rounded bg-white/90 text-[#003580] text-[9px] font-bold grid place-items-center">{/booking/i.test(b.src) ? 'BK' : /agoda/i.test(b.src) ? 'AG' : (b.src.split('·')[1] || 'OT').trim().slice(0, 2).toUpperCase()}</span> : <Phone className="w-4 h-4 shrink-0" />;
+const OtaLogo = ({ src = '', size = 'w-4 h-4' }) => /booking/i.test(src) ? <svg viewBox="0 0 24 24" className={`${size} shrink-0`}><rect width="24" height="24" rx="5" fill="#003580" /><text x="6" y="17.5" fill="#fff" fontSize="15" fontWeight="800" fontFamily="Arial,sans-serif">B</text><circle cx="17.5" cy="16.5" r="2" fill="#009fe3" /></svg>
+  : /agoda/i.test(src) ? <svg viewBox="0 0 24 24" className={`${size} shrink-0`}><rect width="24" height="24" rx="5" fill="#fff" stroke="#e2e8f0" /><text x="6.5" y="15" fill="#1e293b" fontSize="14" fontWeight="800" fontFamily="Arial,sans-serif">a</text><circle cx="6.5" cy="19" r="1.5" fill="#ed1c24" /><circle cx="10.2" cy="19" r="1.5" fill="#f7941d" /><circle cx="13.8" cy="19" r="1.5" fill="#00a651" /><circle cx="17.5" cy="19" r="1.5" fill="#662d91" /></svg>
+  : /trip|ctrip/i.test(src) ? <svg viewBox="0 0 24 24" className={`${size} shrink-0`}><rect width="24" height="24" rx="5" fill="#287dfa" /><text x="6.5" y="17.5" fill="#fff" fontSize="14" fontWeight="800" fontFamily="Arial,sans-serif">T</text><circle cx="17" cy="7" r="2" fill="#ffd400" /></svg>
+  : /airbnb/i.test(src) ? <svg viewBox="0 0 24 24" className={`${size} shrink-0`}><rect width="24" height="24" rx="5" fill="#ff5a5f" /><text x="6.5" y="17.5" fill="#fff" fontSize="14" fontWeight="800" fontFamily="Arial,sans-serif">A</text></svg>
+  : <Phone className="w-3.5 h-3.5 text-slate-500 shrink-0" />;
+const srcLabel = b => /booking/i.test(b.src) ? 'BookingCom' : /agoda/i.test(b.src) ? 'Agoda' : /trip|ctrip/i.test(b.src) ? 'Trip.com' : (b.src || 'Trực tiếp').replace('OTA · ', '');
+const SrcIcon = ({ b }) => isOta(b) ? <OtaLogo src={b.src} size="w-5 h-5" /> : <Phone className="w-4 h-4 shrink-0" />;
 
 // Drawer chỉnh sửa / gia hạn ngày của một đơn (mở khi kéo dài đơn trên Lịch)
 function ExtendDrawer({ b, co0, bks, onClose, onSave }) {
@@ -158,32 +165,30 @@ function ExtendDrawer({ b, co0, bks, onClose, onSave }) {
     <div className="flex gap-3 px-5 py-4 border-t"><button type="button" className="px-5 h-11 rounded-lg border font-medium" onClick={onClose}>Huỷ</button><button type="button" disabled={bad} className="flex-1 h-11 rounded-lg bg-ink text-white font-semibold disabled:opacity-40" onClick={() => onSave({ arrD: ci.slice(0, 10), arrT: ci.slice(11, 16), depD: co.slice(0, 10), depT: co.slice(11, 16), est, owed: Math.max(0, b.owed + diff) })}>Lưu thay đổi</button></div></div></div>;
 }
 const hit = (q, r, bks) => { const k = q.trim().toLowerCase(); return !k || r.no.toLowerCase().includes(k) || bks.some(b => b.room === r.no && `${b.id} ${b.guest} ${b.ota || ''} ${b.phone || ''}`.toLowerCase().includes(k)); };
-function Timeline({ d, setD, bks, st, setDlg, view, setView, ops, onDetail, q = '' }) {
+function Timeline({ d, setD, bks, st, hk = {}, setDlg, view, setView, ops, onDetail, q = '' }) {
   const { blocks } = useMaint(), paid = usePlan() !== 'free', [gb, setGb] = useState('zone'), [openM, setOpenM] = useState(true), [shut, setShut] = useState({}), a = new Date(d + 'T00:00'), wn = 7;
-  const curDays = view === 'month' ? new Date(a.getFullYear(), a.getMonth() + 1, 0).getDate() : 0, nextDays = view === 'month' ? new Date(a.getFullYear(), a.getMonth() + 2, 0).getDate() : 0;
-  const n = view === 'month' ? curDays + nextDays : view === 'week' ? 28 : 24;
+  const n = view === 'month' ? new Date(a.getFullYear(), a.getMonth() + 1, 0).getDate() : view === 'week' ? 28 : 24;
   const s0 = view === 'month' ? new Date(a.getFullYear(), a.getMonth(), 1) : a, e0 = new Date(s0.getTime() + (view === 'day' ? 1 : n) * 864e5), span = e0 - s0, pct = t => (t - s0) / span * 100;
-  const lw = window.matchMedia('(max-width:767px)').matches ? 96 : 112, colW = view === 'day' ? (lw > 96 ? 0 : 40) : view === 'week' ? (lw > 96 ? 140 : 118) : (lw > 96 ? 48 : 44);
-  const scrRef = useRef(null), adjRef = useRef(null);
+  const lw = window.matchMedia('(max-width:767px)').matches ? 96 : 112, colW = view === 'day' ? (lw > 96 ? 0 : 40) : view === 'week' ? (lw > 96 ? 140 : 118) : (lw > 96 ? 0 : 44);
+  const scrRef = useRef(null);
   useLayoutEffect(() => {
     const el = scrRef.current; if (!el || view !== 'month') return;
-    if (adjRef.current !== null) { el.scrollLeft += adjRef.current; adjRef.current = null; }
-    else el.scrollLeft = d === TODAY && ti >= 0 ? Math.max(0, (ti - 2) * colW) : 0;
+    const dayW = lw > 96 ? (el.clientWidth - lw) / 15 : colW;
+    el.scrollLeft = d === TODAY && ti >= 0 ? Math.max(0, (ti - 2) * dayW) : 0;
   }, [view, d]);
-  const onScr = () => {
-    const el = scrRef.current; if (!el || view !== 'month' || adjRef.current !== null) return;
-    if (el.scrollLeft >= curDays * colW) {
-      adjRef.current = -curDays * colW;
-      setD(ymd(new Date(a.getFullYear(), a.getMonth() + 1, 1)));
-    }
-  };
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(Date.now()), [dayPop, setDayPop] = useState(null), [assignBk, setAssignBk] = useState(null);
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 60000); return () => clearInterval(id); }, []);
   const step = k => setD(view === 'month' ? ymd(new Date(a.getFullYear(), a.getMonth() + k, 1)) : addDays(d, k * (view === 'week' ? wn : 1))), RM = ROOMS.filter(r => hit(q, r, bks)), zones = [...new Set(RM.map(r => r[gb]))], gl = z => gb === 'type' ? rtName(z) : z;
   const ti = view === 'day' ? -1 : Math.floor((new Date(TODAY + 'T00:00') - s0) / 864e5), hl = i => i === ti ? ' bg-brand/15 !text-brand-dark' : ''; // tô màu cột hôm nay (tuần/tháng)
   const grid = { backgroundImage: `repeating-linear-gradient(to right, #e5e7eb 0, #e5e7eb 1px, transparent 1px, transparent calc(100% / ${n}))` };
   const title = view === 'day' ? a.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : view === 'week' ? `${dmy(d)} – ${dmy(addDays(d, 6))}` : `Tháng ${a.getMonth() + 1}/${a.getFullYear()}`,
-    head = i => { if (view === 'day') return String(i).padStart(2, '0'); const x = new Date(s0.getTime() + i * 864e5); return view === 'week' ? <span className="whitespace-nowrap">{['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][x.getDay()]} <span className="font-normal text-slate-500">{String(x.getDate()).padStart(2, '0')}/{String(x.getMonth() + 1).padStart(2, '0')}</span></span> : x.getDate() === 1 ? <span className="text-brand-dark font-bold">{`1/${x.getMonth() + 1}`}</span> : x.getDate(); };
+    head = i => {
+      if (view === 'day') return String(i).padStart(2, '0');
+      const x = new Date(s0.getTime() + i * 864e5), ds = ymd(x), cnt = bks.filter(b => b.arrD === ds && b.st !== 'No-show').length;
+      const badge = cnt > 0 && <button type="button" title={`${cnt} booking ngày ${dmy(ds)} — bấm để xem`} onClick={e => { e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(); setDayPop({ ds, x: r.left, y: r.bottom + 6 }); }} className={`inline-flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold leading-none cursor-pointer ${view === 'month' ? 'absolute top-0.5 right-0.5' : 'ml-1.5'}`}>{cnt}</button>;
+      return view === 'week' ? <span className="whitespace-nowrap inline-flex items-center">{['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][x.getDay()]} <span className="font-normal text-slate-500 ml-1">{String(x.getDate()).padStart(2, '0')}/{String(x.getMonth() + 1).padStart(2, '0')}</span>{badge}</span>
+        : <>{x.getDate() === 1 ? <span className="text-brand-dark font-bold">{`1/${x.getMonth() + 1}`}</span> : x.getDate()}{badge}</>;
+    };
   // mỗi cột: phòng trống = phòng không bảo trì và không có đặt phòng chồng lên cột đó; % = phòng có khách / tổng phòng
   const sum = Array.from({ length: n }, (_, i) => { const x = s0.getTime() + i * span / n, y = x + span / n, busy = new Set(bks.filter(b => b.st !== 'No-show' && at(b.arrD, b.arrT) < y && at(b.depD, b.depT) > x).map(b => b.room)), bl = new Set(blocks.filter(k => tms(k.from) < y && tms(k.to) > x).map(k => k.room)), fr = ROOMS.filter(r => !bl.has(r.no) && !busy.has(r.no)).length; const nd0 = view !== 'day', lo = nd0 ? x + 14 * 36e5 : x, hi = nd0 ? x + 36 * 36e5 : y, ooo = ROOMS.filter(r => blocks.some(k => k.room === r.no && tms(k.from) < hi && tms(k.to) > lo)).length, rns = ROOMS.filter(r => bks.some(b => b.room === r.no && b.st !== 'No-show' && at(b.arrD, b.arrT) < hi && at(b.depD, b.depT) > lo)).length, tirn = ROOMS.length, nsrn = NONSELL.length, irn = tirn - nsrn, arn = irn - ooo;
     return [fr, Math.round(ROOMS.filter(r => busy.has(r.no) && !bl.has(r.no)).length / ROOMS.length * 100), tirn, nsrn, irn, ooo, arn, rns, Math.max(0, arn - rns)]; }); // 2..8 = TIRN NSRN IRN OOO ARN RNS URN (chỉ hiện ở gói Cơ bản trở lên)
@@ -218,11 +223,11 @@ function Timeline({ d, setD, bks, st, setDlg, view, setView, ops, onDetail, q = 
       <div className="inline-flex shrink-0 whitespace-nowrap h-9 bg-slate-100 rounded-lg p-0.5 max-md:basis-full max-md:[&>button]:flex-1">{[['day', 'Ngày'], ['week', 'Tuần'], ['month', 'Tháng']].map(([k, l]) => <button key={k} type="button" onClick={() => { setView(k); setD(TODAY); }} className={`px-3 rounded-md text-sm ${view === k ? 'bg-ink text-white font-semibold' : 'text-slate-600'}`}>{l}</button>)}</div>
       <div className="inline-flex shrink-0 whitespace-nowrap h-9 bg-slate-100 rounded-lg p-0.5 max-md:basis-full max-md:[&>button]:flex-1">{[['zone', 'Theo tầng'], ['type', 'Theo hạng phòng']].map(([k, l]) => <button key={k} type="button" onClick={() => setGb(k)} className={`px-3 rounded-md text-sm ${gb === k ? 'bg-ink text-white font-semibold' : 'text-slate-600'}`}>{l}</button>)}</div><div className="flex-1 max-md:hidden" />
       <Btn className="max-md:flex-1 !h-9 !py-0 shrink-0" onClick={() => setDlg({ walk: false })}><Plus className="w-4 h-4 mr-1.5 inline" />Tạo đặt phòng</Btn><Btn className="max-md:flex-1 !h-9 !py-0 shrink-0" onClick={() => setDlg({ grp: true })}><Users className="w-4 h-4 mr-2 inline" />Đặt phòng đoàn</Btn><Btn kind="ghost" className="max-md:flex-1 !h-9 !py-0 shrink-0" onClick={() => toast('Đã đồng bộ tồn phòng lên OTA')}><CloudUpload className="w-4 h-4 mr-2 inline" />Đồng bộ OTA</Btn></div>
-    <div ref={scrRef} onScroll={onScr} className="overflow-x-auto"><div className="relative" style={{ minWidth: colW ? lw + n * colW : 0 }}>
-      <div className="flex border-y bg-slate-50/60 text-xs font-semibold text-slate-600"><div className="w-[112px] max-md:!w-[96px] shrink-0 px-4 h-7 flex items-center sticky left-0 z-20 bg-slate-50">THỜI GIAN</div><div className="flex-1 relative flex">{Array.from({ length: n }, (_, i) => <div key={i} className={`flex-1 h-7 grid place-items-center border-l${hl(i)}`}>{head(i)}</div>)}</div></div>
+    <div ref={scrRef} className="overflow-x-auto"><div className="relative" style={{ minWidth: view === 'month' && lw > 96 ? `calc(${lw}px + (100% - ${lw}px) * ${n} / 15)` : colW ? lw + n * colW : 0 }}>
+      <div className="flex border-y bg-slate-50/60 text-xs font-semibold text-slate-600"><div className="w-[112px] max-md:!w-[96px] shrink-0 px-4 h-7 flex items-center sticky left-0 z-20 bg-slate-50">THỜI GIAN</div><div className="flex-1 relative flex">{Array.from({ length: n }, (_, i) => <div key={i} className={`relative flex-1 h-7 grid place-items-center border-l${hl(i)}`}>{head(i)}</div>)}</div></div>
       <div className="flex border-b text-xs bg-white"><div className="w-[112px] max-md:!w-[96px] shrink-0 px-4 py-1 flex flex-col justify-center font-semibold text-slate-600 leading-tight sticky left-0 z-20 bg-white">Phòng trống<span className="font-normal text-[11px] text-slate-400">Công suất</span></div><div className="flex-1 flex">{sum.map((v, i) => <div key={i} className={`flex-1 flex flex-col items-center justify-center h-10 border-l leading-tight${hl(i)}`}><b className="text-emerald-700">{v[0]}</b><span className="text-[10px] text-slate-500">{v[1]}%</span></div>)}</div></div>
       {!zones.length && <p className="py-10 text-center text-slate-400">Không tìm thấy phòng phù hợp</p>}{zones.map(z => { const rs = RM.filter(r => r[gb] === z); return <div key={z}><button type="button" className="w-full flex items-center gap-2 px-4 py-1 bg-slate-100 text-sm font-semibold text-ink text-left" onClick={() => setShut({ ...shut, [z]: !shut[z] })}><span className="sticky left-4 inline-flex items-center gap-2">{gl(z)} <span className="font-normal text-slate-500">· {rs.length} phòng</span>{shut[z] ? <ChevronRight className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}</span></button>
-        {!shut[z] && rs.map(r => <div key={r.no} className="flex border-b"><div className="w-[112px] max-md:!w-[96px] shrink-0 px-4 h-7 flex items-center text-xs font-medium sticky left-0 z-10 bg-white">{r.no}</div><div data-track className="flex-1 relative cursor-crosshair" style={grid} onMouseDown={e => down(e, r)}>
+        {!shut[z] && rs.map(r => { const isDirty = hk[r.no] === 'Bẩn' || st[r.no] === 'dirty'; return <div key={r.no} className="flex border-b"><div className="w-[112px] max-md:!w-[96px] shrink-0 px-4 h-7 flex items-center justify-between gap-1 text-xs font-medium sticky left-0 z-10 bg-white"><span>{r.no}</span>{isDirty && <button type="button" title="Phòng bẩn — bấm để đánh dấu sạch" onClick={() => ops.hk(r.no, 'Sạch')} className="text-black hover:text-emerald-600"><BroomIcon className="w-3.5 h-3.5" /></button>}</div><div data-track className="flex-1 relative cursor-crosshair" style={grid} onMouseDown={e => down(e, r)}>
           {selR?.room === r.no && pill(selR, 'bg-blue-100/80 border-blue-300')}{extR?.room === r.no && pill(extR, 'bg-blue-100/80 border-blue-400 border-dashed', '+')}
           {bks.filter(b => b.room === r.no && b.st !== 'No-show').map(b => { const f = Math.max(at(b.arrD, b.arrT), s0), t = Math.min(at(b.depD, b.depT), e0); if (!(t > f)) return null; const canExt = !isOta(b) && b.st !== 'Đã trả phòng' && at(b.depD, b.depT) <= e0;
             return <div key={b.id} data-bk onMouseEnter={e => !drag && setTip({ b, x: e.clientX, y: e.clientY })} onMouseMove={e => !drag && setTip({ b, x: e.clientX, y: e.clientY })} onMouseLeave={() => setTip(null)} onClick={() => { setTip(null); onDetail(b.id); }} onContextMenu={e => { e.preventDefault(); setTip(null); setMenu({ x: e.clientX, y: e.clientY, room: r.no, b }); }}
@@ -230,7 +235,7 @@ function Timeline({ d, setD, bks, st, setDlg, view, setView, ops, onDetail, q = 
               <SrcIcon b={b} />{pendN(b).length > 0 && <span title={`${pendN(b).length} ghi chú cần xử lý`} className="shrink-0 inline-flex items-center gap-0.5 rounded-full bg-white px-1.5 h-4 text-[10px] font-bold text-red-700"><MessageSquareText className="w-3 h-3 animate-pulse" />{pendN(b).length}</span>}<span className="truncate">{b.guest} - {view === 'day' ? `${dm2(b.arrD)} ${b.arrT} → ${dm2(b.depD)} ${b.depT}` : `${dm2(b.arrD)} → ${dm2(b.depD)} · ${nightsOf(b)} đêm`} · {vnd(b.est || 0)} · {b.src || '—'}</span>
               {canExt && <i data-bk title="Kéo để gia hạn" onMouseDown={e => startExt(e, b)} onClick={e => e.stopPropagation()} className="absolute right-0 inset-y-0 w-3 cursor-ew-resize bg-white/30 hover:bg-white/60" />}</div>; })}
           {blocks.filter(k => k.room === r.no).map(k => { const f = Math.max(tms(k.from), s0), t = Math.min(tms(k.to), e0); if (!(t > f)) return null;
-            return <div key={k.id} data-bk title={`${k.reason} (${fdt(k.from)} – ${fdt(k.to)})`} onClick={() => ops.maint({ id: k.id })} className={`absolute top-[3px] bottom-[3px] rounded-md px-2 flex items-center gap-1.5 text-[11px] font-medium whitespace-nowrap overflow-hidden cursor-pointer border ${k.del ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-slate-200 border-slate-300 text-slate-600'}`} style={{ left: `${pct(f)}%`, width: `${pct(t) - pct(f)}%`, backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,.55) 6px 12px)' }}><Wrench className="w-3 h-3 shrink-0" /><span className="truncate">{k.del ? 'Chờ duyệt xóa · ' : 'Bảo trì · '}{k.reason}</span></div>; })}</div></div>)}</div>; })}
+            return <div key={k.id} data-bk title={`${k.reason} (${fdt(k.from)} – ${fdt(k.to)})`} onClick={() => ops.maint({ id: k.id })} className={`absolute top-[3px] bottom-[3px] rounded-md px-2 flex items-center gap-1.5 text-[11px] font-medium whitespace-nowrap overflow-hidden cursor-pointer border ${k.del ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-slate-200 border-slate-300 text-slate-600'}`} style={{ left: `${pct(f)}%`, width: `${pct(t) - pct(f)}%`, backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,.55) 6px 12px)' }}><Wrench className="w-3 h-3 shrink-0" /><span className="truncate">{k.del ? 'Chờ duyệt xóa · ' : 'Bảo trì · '}{k.reason}</span></div>; })}</div></div>; })}</div>; })}
       {now >= s0 && now < e0 && <div className="absolute top-0 bottom-0 z-10 pointer-events-none w-0 border-l-2 border-dashed border-red-500" style={{ left: `calc(${lw}px + (100% - ${lw}px) * ${(now - s0) / span})` }}><span className="absolute top-0 -left-[5px] w-2.5 h-2.5 rounded-full bg-red-500" /><span className="absolute top-[73px] left-1.5 px-1.5 py-0.5 rounded bg-red-500 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow">{new Date(now).toTimeString().slice(0, 5)}</span></div>}</div></div>
     {tip && !drag && (() => { const b = tip.b, n1 = nightsOf(b), per = b.est ? Math.round(b.est / n1) : 0; return <div className="fixed z-[80] pointer-events-none w-[420px] max-w-[92vw] rounded-xl bg-[#13264a] text-white shadow-2xl px-4 py-3 text-sm space-y-1.5" style={{ left: Math.max(8, Math.min(tip.x + 12, window.innerWidth - 440)), top: Math.max(8, tip.y - 190) }}>
       <div><b>{b.guest}</b> <span className="text-slate-300">· Phòng {b.room} ({rtName(ROOMS.find(x => x.no === b.room)?.type)}) · #{b.code}</span></div>
@@ -241,6 +246,41 @@ function Timeline({ d, setD, bks, st, setDlg, view, setView, ops, onDetail, q = 
       {pendN(b).length > 0 && <div className="flex gap-2 rounded-lg bg-white/10 px-3 py-2 text-slate-100"><MessageSquareText className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" /><span className="min-w-0"><b className="text-amber-300">{pendN(b).length} ghi chú cần xử lý</b> · mới nhất: {pendN(b)[pendN(b).length - 1].t}</span></div>}{isOta(b) && <div className="text-slate-400">Đơn OTA tạm chưa kéo đổi ngày được</div>}</div>; })()}
     {menu && <><div className="fixed inset-0 z-[60]" onMouseDown={() => setMenu(null)} /><div className="fixed z-[70] w-64 rounded-xl border bg-white shadow-xl py-1.5 text-sm" style={{ left: Math.max(8, Math.min(menu.x, window.innerWidth - 272)), top: Math.max(8, Math.min(menu.y, window.innerHeight - 60 - items.length * 48)) }}>
       {items.map(([l, I, fn]) => <button key={l} type="button" className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-slate-50 text-left" onClick={() => { setMenu(null); fn(); }}><span className="w-8 h-8 rounded-lg bg-slate-100 grid place-items-center"><I className="w-4 h-4" /></span>{l}</button>)}</div></>}
+    {dayPop && (() => {
+      const dList = bks.filter(b => b.arrD === dayPop.ds && b.st !== 'No-show'), dt = new Date(dayPop.ds + 'T00:00');
+      const hdr = dt.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' });
+      return <><div className="fixed inset-0 z-[65]" onMouseDown={() => setDayPop(null)} />
+        <div className="fixed z-[75] w-[420px] max-w-[94vw] rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden anim-pop" style={{ left: Math.max(8, Math.min(dayPop.x, window.innerWidth - 436)), top: Math.max(8, Math.min(dayPop.y, window.innerHeight - 360)) }}>
+          <div className="flex items-center justify-between px-4 py-3 border-b bg-white"><b className="text-sm text-ink">{hdr} · {dList.length} booking</b><button type="button" title="Đóng" onClick={() => setDayPop(null)} className="text-slate-400 hover:text-ink"><X className="w-4 h-4" /></button></div>
+          <div className="max-h-80 overflow-auto divide-y">{dList.length ? dList.map(b => {
+            const rm = ROOMS.find(r => r.no === b.room);
+            return <div key={b.id} className="px-4 py-3 flex items-start justify-between gap-3 hover:bg-slate-50/60">
+              <div className="flex items-start gap-2.5 min-w-0">
+                <i className="w-2.5 h-2.5 rounded-full shrink-0 mt-1.5" style={{ background: bcol(b) }} />
+                <div className="min-w-0 text-xs space-y-0.5">
+                  <div className="font-semibold text-sm text-ink truncate">{b.guest}</div>
+                  <div className="text-slate-500">{b.room === 'N/A' ? 'Chưa gán phòng' : `${b.room} · ${rtName(rm?.type)}`}</div>
+                  <div className="text-slate-500">{b.arrT} {dm2(b.arrD)} → {b.depT} {dm2(b.depD)}</div>
+                  <div className="flex items-center gap-1.5 flex-wrap pt-0.5 text-slate-500"><span>{stLbl(b)}</span><span>·</span><span className="inline-flex items-center gap-1.5 font-medium text-ink"><OtaLogo src={b.src} size="w-4 h-4" /><span>{srcLabel(b)}</span></span></div>
+                </div>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button type="button" title="Xem chi tiết" onClick={() => { setDayPop(null); onDetail(b.id); }} className="w-8 h-8 rounded-lg border border-slate-200 bg-white grid place-items-center text-slate-600 hover:border-ink hover:text-ink"><Info className="w-4 h-4" /></button>
+                <button type="button" title="Đổi ngày ở" onClick={() => { if (isOta(b)) return toast('Đơn OTA tạm chưa đổi ngày được', true); setDayPop(null); setDlg({ ext: b.id, co: `${b.depD}T${b.depT}` }); }} className="w-8 h-8 rounded-lg border border-slate-200 bg-white grid place-items-center text-slate-600 hover:border-ink hover:text-ink"><CalendarClock className="w-4 h-4" /></button>
+                <button type="button" title="Gán phòng" onClick={() => { setDayPop(null); setAssignBk(b); }} className="w-8 h-8 rounded-lg border border-slate-200 bg-white grid place-items-center text-slate-600 hover:border-ink hover:text-ink"><BedDouble className="w-4 h-4" /></button>
+                <button type="button" title="Huỷ đặt phòng" onClick={async () => { if (await ask(`Huỷ đặt phòng #${b.code} (${b.guest})?`, { title: 'Huỷ đặt phòng', ok: 'Huỷ đặt phòng', danger: true })) { ops.noShow(b); } }} className="w-8 h-8 rounded-lg border border-red-200 bg-white grid place-items-center text-red-500 hover:bg-red-50"><XCircle className="w-4 h-4" /></button>
+              </div>
+            </div>;
+          }) : <p className="py-8 text-center text-xs text-slate-400">Không có booking nào trong ngày này.</p>}</div>
+        </div></>;
+    })()}
+    {assignBk && (() => {
+      const avail = ROOMS.filter(r => r.no !== assignBk.room && !busy(r.no, at(assignBk.arrD, assignBk.arrT), at(assignBk.depD, assignBk.depT), assignBk.id));
+      return <Modal title={`Gán / đổi phòng — ${assignBk.guest}`} onClose={() => setAssignBk(null)}>
+        {avail.length ? <div className="grid grid-cols-2 gap-2 max-h-80 overflow-auto">{avail.map(r => <button key={r.no} type="button" className="text-left rounded-lg border px-3 py-2.5 hover:bg-slate-50" onClick={() => { ops.move(assignBk, r.no); setAssignBk(null); }}><b className="text-ink">{r.no}</b><div className="text-xs text-slate-500">{rtName(r.type)} · {r.zone}</div></button>)}</div>
+          : <p className="text-sm text-slate-500">Hiện không còn phòng trống phù hợp trong khoảng ngày này.</p>}
+      </Modal>;
+    })()}
     </Card>;
 }
 
@@ -251,7 +291,7 @@ function RoomCard({ r, s, b, hk = 'Sạch', onHk, sub, onClick }) {
   const [hkOpen, setHkOpen] = useState(false);
   const rich = b && ['occupied', 'dueout'].includes(s), col = s === 'dirty' ? ST.vacant[1] : ST[s][1], Icon = s === 'occupied' ? BedDouble : s === 'dueout' ? Clock : CheckCircle2;
   const hkVal = s === 'dirty' ? 'Bẩn' : hk, dirty = hkVal === 'Bẩn';
-  const block = <div className="w-[88px] shrink-0 text-white grid place-items-center text-center px-1" style={{ background: col }}><div><div className="flex justify-center gap-1.5 mb-1"><Icon className="w-4 h-4" />{dirty && <SprayCan className="w-4 h-4" />}</div><div className="text-[10px] font-semibold">{r.type}</div><div className="font-bold leading-tight break-all">{r.no.length > 5 ? r.no.slice(0, 3) + '…' : r.no}</div></div></div>;
+  const block = <div className="w-[88px] shrink-0 text-white grid place-items-center text-center px-1" style={{ background: col }}><div><div className="flex justify-center gap-1.5 mb-1"><Icon className="w-4 h-4" />{dirty && <BroomIcon className="w-4 h-4 text-black" />}</div><div className="text-[10px] font-semibold">{r.type}</div><div className="font-bold leading-tight break-all">{r.no.length > 5 ? r.no.slice(0, 3) + '…' : r.no}</div></div></div>;
   const hkPill = s !== 'maint' && <div className="relative shrink-0" onClick={e => e.stopPropagation()}>
     <button type="button" onClick={() => setHkOpen(!hkOpen)} className={`inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[11px] font-medium hover:opacity-80 ${HK_CLS[hkVal] || HK_CLS['Sạch']}`}>{hkVal}<MoreVertical className="w-3 h-3" /></button>
     {hkOpen && <><div className="fixed inset-0 z-30" onClick={() => setHkOpen(false)} /><div className="absolute right-0 top-7 z-40 w-28 rounded-lg border bg-white shadow-lg py-1 text-xs text-ink">{['Sạch', 'Bẩn', 'Đang dọn'].map(v => <button key={v} type="button" onClick={() => { setHkOpen(false); onHk?.(v); }} className={`w-full text-left px-3 py-1.5 hover:bg-slate-50 ${v === hkVal ? 'font-semibold text-brand-dark' : ''}`}>{v}</button>)}</div></>}
@@ -260,7 +300,7 @@ function RoomCard({ r, s, b, hk = 'Sạch', onHk, sub, onClick }) {
   const chip = s === 'occupied' ? ['Có khách', 'bg-red-50 text-red-600'] : ['Chưa đi', 'bg-orange-50 text-orange-500'], ota = (b.src || '').startsWith('OTA'), nights = Math.max(1, Math.round((at(b.depD, b.depT) - at(b.arrD, b.arrT)) / 864e5));
   const otaBg = /agoda/i.test(b.src) ? 'bg-purple-800' : /booking/i.test(b.src) ? 'bg-[#003580]' : 'bg-slate-700', srcName = ota ? b.src.replace('OTA · ', '') : (b.src || 'Trực tiếp');
   return <div role="button" tabIndex={0} onClick={onClick} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && onClick()} className="flex text-left rounded-lg border border-[#9fb0c6] bg-white hover:shadow-md transition h-[140px] cursor-pointer"><div className="rounded-l-[7px] overflow-hidden flex">{block}</div><div className="flex-1 min-w-0 p-2.5 flex flex-col text-xs">
-    <div className="flex items-center gap-1.5 text-slate-500 min-w-0">{ota ? <><span className={`w-5 h-5 shrink-0 rounded ${otaBg} text-white text-[9px] font-bold grid place-items-center`}>{srcName.slice(0, 2).toUpperCase()}</span><span className="truncate">{b.src}</span></> : <><Phone className="w-3.5 h-3.5 shrink-0" /><span className="truncate">{b.phone || '—'}</span></>}<span className={`ml-auto shrink-0 px-2 py-0.5 rounded-full text-[11px] font-medium ${chip[1]}`}>{chip[0]}</span>{hkPill}</div>
+    <div className="flex items-center gap-1.5 text-slate-500 min-w-0">{ota ? <><OtaLogo src={b.src} size="w-5 h-5" /><span className="truncate font-medium text-ink">{srcName}</span></> : <><Phone className="w-3.5 h-3.5 shrink-0" /><span className="truncate">{b.phone || '—'}</span></>}<span className={`ml-auto shrink-0 px-2 py-0.5 rounded-full text-[11px] font-medium ${chip[1]}`}>{chip[0]}</span>{hkPill}</div>
     <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink min-w-0"><span>{FLAGS[b.nat] ?? '🏳'}</span><span className="truncate">{b.guest}{b.kind ? ` - ${b.kind}` : ''}</span></div>
     <div className="mt-1 text-slate-500">{shortDT(b.arrD, b.arrT)} → {shortDT(b.depD, b.depT)}</div><div className="mt-1 text-slate-500 truncate">{r.type} · {nights} ngày · {srcName}</div>
     <div className="mt-auto flex items-end justify-between"><span className="text-slate-500">{b.deposit ? `Đã cọc ${vnd(b.deposit)}` : ''}</span><b className="text-sm text-ink">{vnd(b.est || 0)}</b></div></div></div>;
@@ -377,7 +417,7 @@ export default function FrontDesk({ start = 'today', rooms }) {
     <div className="flex items-center gap-4 mb-5 max-md:mb-4"><div className="flex-1" />
       {tab !== 'today' && tab !== 'shift' && rooms && <div className="max-md:hidden"><Legend st={stView} cls="justify-end" /></div>}</div>
     {tab === 'today' && <Today bks={bks} st={st} ops={ops} onWalk={() => setDlg({ walk: true })} />}
-    {tab === 'cal' && <><div className="md:hidden"><Legend st={st} /></div><Timeline onDetail={setFocus} ops={ops} q={q} d={d} setD={setD} bks={bks} st={st} setDlg={setDlg} view={view} setView={setView} /></>}
+    {tab === 'cal' && <><div className="md:hidden"><Legend st={st} /></div><Timeline onDetail={setFocus} ops={ops} q={q} d={d} setD={setD} bks={bks} st={st} hk={hk} setDlg={setDlg} view={view} setView={setView} /></>}
     {tab === 'map' && <Map q={q} d={d} setD={setD} bks={bks} st={stView} hk={hk} ro={d !== TODAY} setSt={setSt} ops={ops} setDlg={setDlg} />}
     {tab === 'avail' && <Avail d={d} setD={setD} />}
     {tab === 'shift' && <Shift />}
