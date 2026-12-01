@@ -10,7 +10,7 @@ export const PRESETS = [['today', 'Hôm nay'], ['yesterday', 'Hôm qua'], ['7d',
 const calc = p => { const t = ymd(new Date()), d = new Date(); return { today: [t, t], yesterday: [addDays(t, -1), addDays(t, -1)], '7d': [addDays(t, -6), t], month: [t.slice(0, 8) + '01', t],
   lastmonth: [ymd(new Date(d.getFullYear(), d.getMonth() - 1, 1)), ymd(new Date(d.getFullYear(), d.getMonth(), 0))] }[p] ?? [t, t]; };
 
-export const Underline = ({ items, value, onChange }) => <div className="flex gap-7 max-md:gap-0 border-b border-slate-200 mb-6">{items.map(([k, l]) => <button key={k} type="button" onClick={() => onChange(k)}
+export const Underline = ({ items, value, onChange }) => <div className="flex gap-7 max-md:gap-0 border-b border-slate-200 mb-4">{items.map(([k, l]) => <button key={k} type="button" onClick={() => onChange(k)}
   className={`pb-3 -mb-px max-md:flex-1 max-md:px-1 max-md:text-[13px] max-md:leading-tight border-b-2 text-sm ${value === k ? 'border-brand text-brand-dark font-semibold' : 'border-transparent text-slate-500 hover:text-ink'}`}>{l}</button>)}</div>;
 export const Lbl = ({ l, children, className = '' }) => <label className={`block ${className}`}><span className="block text-sm font-medium text-ink mb-1.5">{l}</span>{children}</label>;
 export const Modal = ({ title, onClose, children, w = 500 }) => <div className="fixed inset-0 z-50 grid place-items-center max-md:place-items-end bg-black/50 anim-fade" onMouseDown={e => e.target === e.currentTarget && onClose()}>

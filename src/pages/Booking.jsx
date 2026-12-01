@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Copy, Download, Filter, Search, X } from 'lucide-react';
-import { useDB, addDays, money } from '../store.jsx';
+import { useDB, addDays, money, ymd } from '../store.jsx';
 import { Btn, Title, Card, Tabs, toast } from '../ui.jsx';
 
 /* Dữ liệu giả để xem giao diện — chưa nối kênh bán / PMS thật */
-const TODAY = '2026-11-19';
+const TODAY = ymd(new Date());
 const CH = { CTrip: { name: 'Trip.com', pkg: 'STD - TRIP', mail: 'guest.trip.com' }, BookingCom: { name: 'Booking.com', pkg: 'STD - BOOKING', mail: 'guest.booking.com' }, Agoda: { name: 'Agoda', pkg: 'STD - AGODA', mail: 'guest.agoda.com' } };
 export const RAW = [ // mã, kênh, khách, nhận, trả, trạng thái, số phòng, tổng, đặt lúc, đồng bộ
   ['CTP-1688902984982093', 'CTrip', 'Jenny Quach', '2026-12-30', '2027-01-05', 'Mới', 1, 11545794, '2026-11-19 06:57', 'Đã nhận'],

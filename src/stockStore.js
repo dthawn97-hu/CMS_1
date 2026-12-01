@@ -6,17 +6,17 @@ let state = {
   whs: [{ id: 'k1', name: 'Kho tổng', addr: '', desc: '', roles: [], on: true }, { id: 'k2', name: 'Kho phụ', addr: '', desc: '', roles: [], on: true }],
   sups: [{ id: 's1', code: 'NCC001', name: 'Nhà cung cấp Kiểm Thử', desc: '', phone: '', mobile: '', email: '', fax: '', rep: '', vat: '', bank: '', acc: '', holder: '', qr: '', on: true },
     { id: 's2', code: 'ABC_01', name: 'Công ty ABC', desc: '', phone: '', mobile: '', email: '', fax: '', rep: '', vat: '', bank: '', acc: '', holder: '', qr: '', on: true }],
-  mats: [{ id: 'm1', name: 'Chăn', unit: 'cái', min: 5, sup: 's2', grp: 'Vải' }, { id: 'm2', name: 'Khăn tắm', unit: 'cái', min: 0, sup: 's1', grp: 'Vải' }, { id: 'm3', name: 'Nước suối 500ml', unit: 'chai', min: 0, sup: '', grp: 'Đồ uống' }],
+  mats: [{ id: 'm1', name: 'Chăn', unit: 'cái', min: 5, sup: 's2', grp: 'Vải' }, { id: 'm2', name: 'Khăn tắm', unit: 'cái', min: 0, sup: 's1', grp: 'Vải' }, { id: 'm3', name: 'Nước suối 500ml', unit: 'chai', min: 0, sup: 's2', grp: 'Đồ uống' }],
   // docs: in = nhập, out = xuất, move = điều chuyển, adj = chênh lệch kiểm kê, ret = trả lại hàng mua
   docs: [
     { id: 'd5', kind: 'in', no: 'PN-000005', date: '2026-10-20', wh: 'k1', sup: 's2', note: '', po: '', inv: '', lines: [L('m3', 10, 4000)] },
     { id: 'd4', kind: 'in', no: 'PN-000004', date: '2026-10-19', wh: 'k2', sup: 's2', note: '', po: 'PO-20261019-1556', inv: '', lines: [L('m1', 60, 25000)] },
     { id: 'd1', kind: 'in', no: 'PN-000001', date: '2026-09-09', wh: 'k1', sup: 's1', note: '', po: 'PO-SMK-001', inv: '', lines: [L('m2', 12, 75000)] },
-    { id: 'r1', kind: 'ret', no: 'TH-000001', date: '2026-10-25', wh: 'k1', sup: 's2', note: 'Trả chăn lỗi', po: '', inv: '', lines: [L('m1', 10, 50000)] }],
-  counts: [{ id: 'c1', no: 'KK00001', date: '2026-10-20', wh: 'k2', note: '', st: 'Chưa xử lý', lines: [{ m: 'm1', sys: 50, real: 48 }] }],
+    { id: 'r1', kind: 'ret', no: 'TH-000001', date: '2026-10-25', wh: 'k2', sup: 's2', note: 'Trả chăn lỗi', po: '', inv: '', lines: [L('m1', 10, 25000)] }],
+  counts: [{ id: 'c1', no: 'KK00001', date: '2026-10-26', wh: 'k2', note: '', st: 'Chưa xử lý', lines: [{ m: 'm1', sys: 50, real: 48 }] }],
   reports: [{ id: 'b1', no: 'BH00001', date: '2026-10-19', note: 'Cần 50 khăn tắm', st: 'Chưa tạo đặt hàng', lines: [{ m: 'm2', q: 50 }] }],
   pos: [{ id: 'p1', no: 'PO-20261019-1556', date: '2026-10-19', sup: 's2', wh: 'k2', eta: '2026-10-19', note: '', st: 'Đã thực hiện', lines: [L('m1', 60, 25000)] },
-    { id: 'p2', no: 'PO-SMK-001', date: '2026-09-05', sup: 's1', wh: 'k1', eta: '', note: '', st: 'Đã thực hiện', lines: [] }],
+    { id: 'p2', no: 'PO-SMK-001', date: '2026-09-05', sup: 's1', wh: 'k1', eta: '', note: '', st: 'Đã thực hiện', lines: [L('m2', 12, 75000)] }],
   pays: [],
 };
 const subs = new Set();
