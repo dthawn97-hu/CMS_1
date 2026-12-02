@@ -115,7 +115,8 @@ function Returns() {
 function Debts() {
   const [s, set] = useStock(), [f, setF] = useState('all'), [q, setQ] = useState(''), [open, setOpen] = useState(null), [pay, setPay] = useState(null), [hist, setHist] = useState(null);
   const rows = s.sups.map(x => ({ x, ...debtOf(s, x.id) })).filter(d => (f === 'all' || (f === 'debt') === (d.left > 0)) && (d.x.name + d.x.code).toLowerCase().includes(q.toLowerCase()));
-  const save = () => { const amt = +pay.amt; if (!(amt > 0)) return toast('Nhập số tiền thanh toán', true); if (amt > pay.left) return toast('Số tiền vượt quá công nợ còn lại', true);
+  const save = async () => { const amt = +pay.amt; if (!(amt > 0)) return toast('Nhập số tiền thanh toán', true); if (amt > pay.left) return toast('Số tiền vượt quá công nợ còn lại', true);
+    if (!(await ask(`Thanh toán ${vnd(amt)} cho ${pay.name}?`, { title: 'Xác nhận thanh toán', ok: 'Thanh toán' }))) return;
     set(st => ({ ...st, pays: [...st.pays, { id: uid(), sup: pay.sup, date: pay.date, amt, method: pay.method, note: pay.note }] })); setPay(null); toast(`Đã thanh toán ${vnd(amt)}`); };
   const detail = id => [...s.docs.filter(d => d.sup === id && (d.kind === 'in' || d.kind === 'ret')).map(d => ({ date: d.date, t: d.kind === 'in' ? 'Nhập hàng' : 'Trả lại hàng', no: d.no, amt: d.kind === 'in' ? total(d) : -total(d) })), ...s.pays.filter(p => p.sup === id).map(p => ({ date: p.date, t: 'Thanh toán', no: p.method, amt: -p.amt }))].sort((a, b) => b.date.localeCompare(a.date));
   return <><Title keep t="Trả nợ" sub="Theo dõi công nợ nhà cung cấp và lập phiếu thanh toán" />
