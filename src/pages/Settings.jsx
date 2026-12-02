@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Navigate, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { usePlan } from '../planStore.js';
-import { Building2, BedDouble, LayoutGrid, Clock, Percent, Printer, Coins, QrCode, FileUp, ConciergeBell, ShieldCheck, SlidersHorizontal, ChevronDown, Check, Palette, Network, Users, Workflow, Lock } from 'lucide-react';
+import { Building2, BedDouble, LayoutGrid, Clock, Percent, Printer, Coins, QrCode, FileUp, ConciergeBell, ShieldCheck, SlidersHorizontal, ChevronDown, Check, Palette, Network, Users, Workflow, Lock, Wallet } from 'lucide-react';
 import { Soon } from './Overview.jsx';
 
-export const PMS_SET = [['Sơ đồ phòng', 'so-do-phong'], ['Cấu hình giờ', 'gio'], ['Thuế / Phí', 'thue-phi'], ['Máy in & Mẫu in', 'may-in'], ['Tỷ giá', 'ty-gia'], ['Thanh toán QRcode', 'qrcode'], ['Import dữ liệu', 'import'], ['Cấu hình dịch vụ', 'dich-vu']].map(([t, s]) => [t, '/settings/pms/' + s]);
+export const PMS_SET = [['Sơ đồ phòng', 'so-do-phong'], ['Cấu hình giờ', 'gio'], ['Thuế / Phí', 'thue-phi'], ['Máy in & Mẫu in', 'may-in'], ['Tỷ giá', 'ty-gia'], ['Thanh toán QRcode', 'qrcode'], ['Import dữ liệu', 'import'], ['Cấu hình dịch vụ', 'dich-vu'], ['Cấu hình thu chi', 'thu-chi']].map(([t, s]) => [t, '/settings/pms/' + s]);
 export const MAP = [['Thông tin hiển thị', 'thong-tin'], ['Nhóm nguồn', 'nhom-nguon'], ['Phân khúc khách hàng', 'phan-khuc'], ['Phân loại khách hàng', 'hang-khach']].map(([t, s]) => [t, '/settings/pms/so-do-phong/' + s]);
 const ALL_GROUPS = [['CHUNG', [['Hồ sơ khách sạn', '/hotel'], ['Cấu hình phòng', '/rooms']]], ['SƠ ĐỒ PHÒNG', MAP], ['PMS', PMS_SET.slice(1)], ['HỆ THỐNG', [['Phân quyền', '/roles']]]];
 const HIDE_FREE = '/settings/pms/so-do-phong/hang-khach'; // gói Miễn phí không có phân loại khách hàng
-const ICON = { '/hotel': Building2, '/rooms': BedDouble, 'thong-tin': LayoutGrid, mau: Palette, 'nhom-nguon': Network, 'phan-khuc': Users, 'hang-khach': Workflow, gio: Clock, 'thue-phi': Percent, 'may-in': Printer, 'ty-gia': Coins, qrcode: QrCode, import: FileUp, 'dich-vu': ConciergeBell, '/roles': ShieldCheck };
+const ICON = { '/hotel': Building2, '/rooms': BedDouble, 'thong-tin': LayoutGrid, mau: Palette, 'nhom-nguon': Network, 'phan-khuc': Users, 'hang-khach': Workflow, gio: Clock, 'thue-phi': Percent, 'may-in': Printer, 'ty-gia': Coins, qrcode: QrCode, import: FileUp, 'dich-vu': ConciergeBell, 'thu-chi': Wallet, '/roles': ShieldCheck };
 const iconOf = to => ICON[to] || ICON[to.split('/').pop()] || LayoutGrid;
 export const SETTINGS_PATHS = ['/hotel', '/rooms', '/settings', '/roles'];
 

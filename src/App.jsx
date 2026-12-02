@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { CalendarCheck, Map as MapIcon, Users, BedDouble, UtensilsCrossed, ShoppingCart, ClipboardList, BarChart3, LayoutDashboard, Wallet, Handshake, Crown, SlidersHorizontal, Package, PanelLeft, Search, Bell, LogOut, UserRound, BellRing, Building2, CalendarDays, ChevronDown, ChevronRight, Inbox, Link2, TrendingUp, Lock, ShieldCheck, Mail } from 'lucide-react';
+import { CalendarCheck, Map as MapIcon, Users, BedDouble, UtensilsCrossed, ShoppingCart, ClipboardList, BarChart3, LayoutDashboard, Wallet, Receipt, HandCoins, Handshake, Crown, SlidersHorizontal, Package, PanelLeft, Search, Bell, LogOut, UserRound, BellRing, Building2, CalendarDays, ChevronDown, ChevronRight, Inbox, Link2, TrendingUp, Lock, ShieldCheck, Mail } from 'lucide-react';
 import { DBProvider, useDB } from './store.jsx';
 import HelpChat from './HelpChat.jsx';
 import { PLAN_IDS, PLAN_NAMES, setPlan, usePlan } from './planStore.js';
@@ -17,6 +17,7 @@ import { RoomMap, Sources, Segments, Tiers } from './pages/RoomMapSettings.jsx';
 import { SettingsLayout as SL, SettingsSoon, PMS_SET, MAP, SETTINGS_PATHS } from './pages/Settings.jsx';
 import { Invoices } from './pages/FinancePages.jsx';
 import CashFlow from './pages/CashFlow.jsx';
+import { CashConfig } from './pages/FinanceCash.jsx';
 import Debts from './pages/Debts.jsx';
 import ShiftManage from './pages/ShiftManage.jsx';
 import Approvals from './pages/RoomMaint.jsx';
@@ -45,7 +46,8 @@ const leaves = x => x.flatMap(k => Array.isArray(k[1]) ? leaves(k[1]) : [k[1]]);
 const NAV = [
   [null, [['Tổng quan', LayoutDashboard, '/overview']]],
   ['PMS - VẬN HÀNH', [['Lễ tân', CalendarCheck, PMS_OPS[0][1]], ['Sơ đồ phòng', MapIcon, PMS_OPS[1][1]], ['Đặt phòng', ClipboardList, PMS_OPS[2][1]], ['Quản lý khách', Users, PMS_OPS[3][1]], ['Buồng phòng', BedDouble, PMS_OPS[4][1]], ['Duyệt yêu cầu', ShieldCheck, '/pms/duyet-yeu-cau'], ['Nhà hàng', UtensilsCrossed, PMS_OPS[5][1]], ['Quản lý kho', Package, STOCK], ['Bán hàng tại quầy', ShoppingCart, SALES[0][1]]]],
-  ['TÀI CHÍNH & BÁO CÁO', [['Tài chính', Wallet, FIN_T], ['Quản lý bàn giao ca', Handshake, '/pms/quan-ly-ca'], ['Phân tích', BarChart3, FIN_A]]],
+  ['TÀI CHÍNH', [['Hóa đơn', Receipt, FIN_T[0][1]], ['Quản lý dòng tiền', Wallet, FIN_T[1][1]], ['Quản lý công nợ', HandCoins, FIN_T[2][1]], ['Quản lý bàn giao ca', Handshake, '/pms/quan-ly-ca']]],
+  ['PHÂN TÍCH', [['Phân tích', BarChart3, FIN_A]]],
   ['BELLHOP EXTRANET', [['Lịch phòng', CalendarDays, [['Bán phòng', '/sales'], ['Cập nhật hàng loạt', '/bulk']]],
     ['Đặt phòng OTA', Inbox, '/booking'], ['Đồng bộ CMS', Link2, '/sync'],
     ['Công cụ tối ưu doanh thu', TrendingUp, [['Chính sách giá OTA', '/policies'], ['Giá Liên Kết', '/smart'], ['Giá thông minh', '/dynamic']]], ['Tiếp thị Email', Mail, SALES[1][1]]]],
@@ -66,7 +68,7 @@ function Sidebar({ open }) {
   return <aside className={`${open ? 'w-[264px]' : 'lg:w-[68px]'} max-lg:w-[264px] max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:transition-transform ${open ? '' : 'max-lg:-translate-x-full'} shrink-0 bg-navy-900 text-slate-300 flex flex-col sticky top-0 h-screen overflow-y-auto overflow-x-hidden no-sb`}>
     <div className={`py-4 whitespace-nowrap text-white text-xl font-bold flex items-center gap-2.5 ${open ? "px-5" : "lg:justify-center lg:px-0 px-5"}`}><span className="w-8 h-8 rounded-lg bg-white grid place-items-center text-navy-900"><BellRing className="w-5 h-5" strokeWidth={2.2} /></span>{open && ' bellhop'}</div>
     <nav className={`${open ? "px-2.5" : "lg:px-2"} flex-1 flex flex-col`}>{NAV.map(([l0, it0, end]) => [l0, l0 === 'BELLHOP EXTRANET' && it0.every(i => lk(i[0])) ? [['BELLHOP EXTRANET', Link2, '/upgrade/bellhop-extranet']] : it0, end]).map(([lbl, items, end]) => <div key={lbl || 'top'} className={`space-y-0.5 ${end ? 'mt-auto pt-3 pb-3 border-t border-white/10' : 'mb-3'}`}>
-      {open && lbl && !end && lbl !== items[0][0] && <div className="px-3 pt-1 pb-1 text-[11px] font-semibold tracking-widest text-slate-300">{lbl}</div>}
+      {open && lbl && !end && lbl.toLowerCase() !== items[0][0].toLowerCase() && <div className="px-3 pt-1 pb-1 text-[11px] font-semibold tracking-widest text-slate-300">{lbl}</div>}
       {[...items].sort((a, b) => lk(a[0]) - lk(b[0])).map(([t, Icon, x, m]) => { // mục dùng được (sáng) lên trước, mục bị khoá theo gói xuống sau
       const kids = Array.isArray(x), on = kids ? leaves(x).some(act) : (m || [x]).some(act), exp = kids && isO(t, on);
       if (x === '/plans') return <NavLink key={t} title="Gói dịch vụ — mở khoá thêm tính năng" to={x} className={`relative flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm overflow-hidden ${open ? '' : 'lg:justify-center lg:px-0 lg:py-3'} ${on ? 'bg-amber-400 text-navy-900 shadow-lg' : 'bg-gradient-to-r from-amber-400/25 via-orange-400/10 to-transparent text-amber-100 ring-1 ring-amber-300/40 hover:from-amber-400/40'}`}>
@@ -140,7 +142,7 @@ export default function App() {
       <div className="flex-1 min-w-0 flex flex-col"><Header onToggle={() => setOpen(o => !o)} /><main className="flex-1 min-w-0 p-3 sm:p-4 lg:p-3"><div key={pathname} className="anim-rise">{locked ? <Navigate to="/plans" replace /> : <Routes>
         <Route path="/" element={<Navigate to="/overview" replace />} />
         <Route path="/overview" element={<Overview />} /><Route path="/upgrade/:slug" element={<Upgrade min={MIN} />} /><Route path="/plans" element={<Plans />} /><Route path="/plans/checkout/:id" element={<PlanCheckout />} /><Route path="/roles" element={<SettingsSoon t="Phân quyền" />} />
-        {PMS_SET.slice(1).map(([t, to]) => <Route key={to} path={to} element={to.endsWith('/gio') ? <SL><HoursSettings /></SL> : to.endsWith('/ty-gia') ? <SL><Rates /></SL> : to.endsWith('/qrcode') ? <SL><QrPay /></SL> : to.endsWith('/import') ? <SL><ImportData /></SL> : to.endsWith('/dich-vu') ? <SL><Services /></SL> : to.endsWith('/may-in') ? <SL><PrintSettings /></SL> : to.endsWith('/thue-phi') ? <SL><TaxSettings /></SL> : <SettingsSoon t={t} />} />)}
+        {PMS_SET.slice(1).map(([t, to]) => <Route key={to} path={to} element={to.endsWith('/gio') ? <SL><HoursSettings /></SL> : to.endsWith('/ty-gia') ? <SL><Rates /></SL> : to.endsWith('/qrcode') ? <SL><QrPay /></SL> : to.endsWith('/import') ? <SL><ImportData /></SL> : to.endsWith('/dich-vu') ? <SL><Services /></SL> : to.endsWith('/thu-chi') ? <SL><CashConfig /></SL> : to.endsWith('/may-in') ? <SL><PrintSettings /></SL> : to.endsWith('/thue-phi') ? <SL><TaxSettings /></SL> : <SettingsSoon t={t} />} />)}
         {MAP.map(([, to], i) => <Route key={to} path={to} element={<SL>{[<RoomMap sub="info" />, <Sources />, <Segments />, <Tiers />][i]}</SL>} />)}<Route path="/settings/pms/so-do-phong" element={<Navigate to={MAP[0][1]} replace />} /><Route path="/settings" element={<Navigate to="/hotel" replace />} />
         {PMS_OPS.filter((_, i) => ![0, 1, 2, 3, 4, 5, 6, 7].includes(i)).map(([t, to]) => <Route key={to} path={to} element={<Soon t={t} />} />)}
         <Route path={FIN_T[0][1]} element={<Invoices />} /><Route path={FIN_T[1][1]} element={<CashFlow />} /><Route path={FIN_T[2][1]} element={<Debts />} /><Route path="/pms/quan-ly-ca" element={<ShiftManage />} /><Route path="/pms/duyet-yeu-cau" element={<Approvals />} /><Route path={PMS_OPS[0][1]} element={<FrontDesk />} /><Route path={PMS_OPS[1][1]} element={<FrontDesk start="cal" rooms />} /><Route path={PMS_OPS[2][1]} element={<Bookings />} /><Route path={PMS_OPS[4][1]} element={<Housekeeping />} /><Route path={PMS_OPS[5][1]} element={<FnB />} /><Route path={PMS_OPS[6][1]} element={<Navigate to={STOCK[0][1]} replace />} /><Route path={PMS_OPS[7][1]} element={<Navigate to={SALES[0][1]} replace />} /><Route path={SALES[0][1]} element={<PosInvoice />} /><Route path={SALES[1][1][0][1]} element={<Campaigns />} /><Route path={SALES[1][1][1][1]} element={<EmailHistory />} /><Route path={SALES[1][1][2][1]} element={<SmtpConfig />} /><Route path={STOCK[0][1]} element={<StockConfig />} /><Route path={STOCK[1][1]} element={<StockOps />} /><Route path={STOCK[2][1]} element={<Purchasing />} /><Route path={PMS_OPS[3][1]} element={<Guests />} /><Route path={SHIFT[0]} element={<FrontDesk start="shift" />} /><Route path={FIN_A[0][1]} element={<GeneralStats />} /><Route path={FIN_A[1][1]} element={<OpsStats />} /><Route path={FIN_A[2][1]} element={<Revenue />} /><Route path={FIN_A[3][1]} element={<Reports />} />

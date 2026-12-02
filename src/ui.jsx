@@ -191,20 +191,25 @@ export function MobileDatePicker() {
       <div className="flex gap-2 mt-4 [&>button]:flex-1"><Btn kind="ghost" onClick={() => setSt(null)}>Huỷ</Btn><Btn disabled={bad(today)} onClick={() => set(today)}>Hôm nay</Btn></div></div></>, document.body);
 }
 
-/* Mọi <select> thường trên điện thoại: chặn danh sách mặc định của trình duyệt, mở bảng trượt từ đáy (đồng bộ với Select/MultiSelect) */
+/* Mọi <select> thường: chặn danh sách mặc định của trình duyệt. Điện thoại → bảng trượt từ đáy; máy tính → danh sách bo tròn ngay dưới ô (đồng bộ với Select/MultiSelect) */
 export function MobileSelectSheet() {
   const [st, setSt] = useState(null);
   useEffect(() => {
-    const h = e => { const el = e.target; if (!(el instanceof HTMLSelectElement) || el.multiple || el.disabled || !window.matchMedia('(max-width:767px)').matches) return;
+    const h = e => { const el = e.target; if (!(el instanceof HTMLSelectElement) || el.multiple || el.disabled) return;
       e.preventDefault(); e.stopPropagation(); el.blur();
       if (e.type === 'click') return;
       const lbl = el.closest('label, div')?.querySelector('.lbl, span.block, span');
-      setSt({ el, title: (lbl?.textContent || '').replace(/\s*\*\s*$/, '').trim().slice(0, 60), opts: [...el.options].map(o => ({ v: o.value, t: o.textContent, d: o.disabled })), v: el.value }); };
+      setSt({ el, rect: el.getBoundingClientRect(), mobile: window.matchMedia('(max-width:767px)').matches, title: (lbl?.textContent || '').replace(/\s*\*\s*$/, '').trim().slice(0, 60), opts: [...el.options].map(o => ({ v: o.value, t: o.textContent, d: o.disabled })), v: el.value }); };
     document.addEventListener('mousedown', h, true); document.addEventListener('click', h, true);
     return () => { document.removeEventListener('mousedown', h, true); document.removeEventListener('click', h, true); };
   }, []);
+  useEffect(() => { if (!st) return; const c = () => setSt(null), k = e => e.key === 'Escape' && c(); window.addEventListener('resize', c); window.addEventListener('keydown', k); return () => { window.removeEventListener('resize', c); window.removeEventListener('keydown', k); }; }, [st]);
   if (!st) return null;
   const pick = v => { Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(st.el, v); st.el.dispatchEvent(new Event('change', { bubbles: true })); setSt(null); };
+  if (!st.mobile) { const r = st.rect, below = window.innerHeight - r.bottom - 12, up = below < 200 && r.top > below, mh = Math.min(288, up ? r.top - 12 : below);
+    return createPortal(<><div className="fixed inset-0 z-[60]" onMouseDown={() => setSt(null)} onWheel={() => setSt(null)} />
+      <div className="fixed z-[61] overflow-y-auto rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl anim-drop" style={{ left: r.left, minWidth: r.width, maxHeight: mh, ...(up ? { bottom: window.innerHeight - r.top + 4 } : { top: r.bottom + 4 }) }}>
+        {st.opts.map(o => { const on = o.v === st.v; return <button key={o.v} type="button" disabled={o.d} onClick={() => pick(o.v)} className={`w-full flex items-center justify-between gap-4 px-4 py-2.5 text-[15px] text-left whitespace-nowrap hover:bg-slate-50 disabled:opacity-40 ${on ? 'text-brand-dark font-semibold bg-brand/5' : 'text-slate-700'}`}><span>{o.t}</span>{on && <span>✓</span>}</button>; })}</div></>, document.body); }
   return createPortal(<><div className="fixed inset-0 bg-black/40 z-[60] anim-fade" onClick={() => setSt(null)} />
     <div className="fixed inset-x-0 bottom-0 z-[61] max-h-[70vh] overflow-y-auto rounded-t-2xl bg-white p-3 pb-6 shadow-2xl anim-rise"><div className="mx-auto mb-2 h-1 w-10 rounded-full bg-slate-200" />{st.title && <div className="px-3 pb-2 text-sm font-semibold text-ink">{st.title}</div>}
       {st.opts.map(o => { const on = o.v === st.v; return <button key={o.v} type="button" disabled={o.d} onClick={() => pick(o.v)} className={`w-full flex items-center justify-between gap-3 px-3 py-3 rounded-xl text-[15px] text-left disabled:opacity-40 ${on ? 'bg-brand/10 text-brand-dark font-semibold' : 'text-slate-700'}`}><span>{o.t}</span>{on && <span>✓</span>}</button>; })}</div></>, document.body);
