@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Clock, ChevronDown, ChevronLeft, ChevronRight, Plus, Search, X } from 'lucide-react';
+import { ArrowLeft, Clock, Hammer, ChevronDown, ChevronLeft, ChevronRight, Plus, Search, X } from 'lucide-react';
 
 /* ---------- toast ---------- */
 let pushToast = () => {};
@@ -186,3 +186,5 @@ export function SheetTabs({ items, value, onChange }) {
       <div className="fixed inset-x-0 bottom-0 z-[61] max-h-[70vh] overflow-y-auto rounded-t-2xl bg-white p-3 pb-6 shadow-2xl anim-rise"><div className="mx-auto mb-2 h-1 w-10 rounded-full bg-slate-200" />
         {items.map(([k, l]) => { const on = k === value; return <button key={k} type="button" onClick={() => { onChange(k); setOpen(false); }} className={`w-full flex items-center justify-between gap-3 px-3 py-3.5 rounded-xl text-[15px] text-left ${on ? 'bg-brand/10 text-brand-dark font-semibold' : 'text-slate-700'}`}><span>{l}</span>{on && <span>✓</span>}</button>; })}</div></>, document.body)}</div>;
 }
+
+export const Soon = ({ t, bare }) => <>{!bare && <Title keep t={t} sub="Tính năng đang phát triển" />}<Card className="py-20 text-center"><div className="w-14 h-14 mx-auto rounded-2xl bg-brand/10 text-brand-dark grid place-items-center"><Hammer className="w-6 h-6" /></div><div className="mt-4 font-semibold text-ink">{bare ? t : 'Sắp ra mắt'}</div><div className="text-sm text-slate-400 mt-1">Tính năng đang được phát triển</div></Card></>;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarCheck, ClipboardList, Hammer, Globe, LayoutGrid, Wallet, BedDouble, TrendingUp } from 'lucide-react';
+import { ArrowRight, CalendarCheck, ClipboardList, Globe, LayoutGrid, Wallet, BedDouble, TrendingUp } from 'lucide-react';
 import { addDays, money, useDB, ymd } from '../store.jsx';
 import { debtOf, stockOf, useStock } from '../stockStore.js';
 import { useFin } from '../finStore.js';
@@ -108,4 +108,3 @@ export default function Overview() {
   </>;
 }
 
-export const Soon = ({ t, bare }) => <>{!bare && <Title keep t={t} sub="Tính năng đang phát triển" />}<Card className="py-20 text-center"><div className="w-14 h-14 mx-auto rounded-2xl bg-brand/10 text-brand-dark grid place-items-center"><Hammer className="w-6 h-6" /></div><div className="mt-4 font-semibold text-ink">{bare ? t : 'Sắp ra mắt'}</div><div className="text-sm text-slate-400 mt-1">Tính năng đang được phát triển</div></Card></>;
