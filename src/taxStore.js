@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 const KEY = 'bellhop_taxes_v1';
 const DEFAULT_TAXES = [
-  { id: 'vat', name: 'VAT', rate: 10 },
+  { id: 'vat', name: 'VAT', rate: 8 },
   { id: 'svc', name: 'Phí dịch vụ', rate: 5 },
 ];
 
@@ -43,3 +43,6 @@ export const activeTaxes = (list, sel) => {
 export const taxSum = (list, sel) => activeTaxes(list, sel).reduce((a, t) => a + (+t.rate || 0), 0);
 
 export const taxLabel = (list, sel) => activeTaxes(list, sel).map(t => `${t.name} ${t.rate}%`).join(' + ');
+
+// VAT mặc định cho mọi màn, không cho chỉnh tại chỗ — chỉ đổi ở Cấu hình → Thuế/Phí. Đơn từ OTA đã gồm thuế trong giá nên không cộng thêm.
+export const vatOf = list => +(list.find(t => t.id === 'vat')?.rate ?? 8);

@@ -139,7 +139,7 @@ export default function App() {
   useEffect(() => { if (window.innerWidth < 1024) setOpen(false); }, [pathname]);
   return <DBProvider>
     <div className="flex min-h-screen"><Sidebar open={open} />{open && <div className="lg:hidden fixed inset-0 z-40 bg-slate-900/40" onClick={() => setOpen(false)} />}
-      <div className="flex-1 min-w-0 flex flex-col"><Header onToggle={() => setOpen(o => !o)} /><main className="flex-1 min-w-0 p-3 sm:p-4 lg:p-3"><div key={pathname} className="anim-rise">{locked ? <Navigate to="/plans" replace /> : <Routes>
+      <div className="flex-1 min-w-0 flex flex-col"><Header onToggle={() => setOpen(o => !o)} /><main className="flex-1 min-w-0 p-3 sm:p-4 lg:p-3 pb-24 sm:pb-24 lg:pb-24"><div key={pathname} className="anim-rise">{locked ? <Navigate to="/plans" replace /> : <Routes>
         <Route path="/" element={<Navigate to="/overview" replace />} />
         <Route path="/overview" element={<Overview />} /><Route path="/upgrade/:slug" element={<Upgrade min={MIN} />} /><Route path="/plans" element={<Plans />} /><Route path="/plans/checkout/:id" element={<PlanCheckout />} /><Route path="/roles" element={<SettingsSoon t="Phân quyền" />} />
         {PMS_SET.slice(1).map(([t, to]) => <Route key={to} path={to} element={to.endsWith('/gio') ? <SL><HoursSettings /></SL> : to.endsWith('/ty-gia') ? <SL><Rates /></SL> : to.endsWith('/qrcode') ? <SL><QrPay /></SL> : to.endsWith('/import') ? <SL><ImportData /></SL> : to.endsWith('/dich-vu') ? <SL><Services /></SL> : to.endsWith('/thu-chi') ? <SL><CashConfig /></SL> : to.endsWith('/may-in') ? <SL><PrintSettings /></SL> : to.endsWith('/thue-phi') ? <SL><TaxSettings /></SL> : <SettingsSoon t={t} />} />)}
