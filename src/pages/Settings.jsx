@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Navigate, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { usePlan } from '../planStore.js';
 import { Building2, BedDouble, LayoutGrid, Clock, Percent, Printer, Coins, QrCode, FileUp, ConciergeBell, ShieldCheck, SlidersHorizontal, ChevronDown, Check, Palette, Network, Users, Workflow, Lock, Wallet } from 'lucide-react';
-import { Soon } from './Overview.jsx';
+import { Soon } from '../ui.jsx';
 
 export const PMS_SET = [['Sơ đồ phòng', 'so-do-phong'], ['Cấu hình giờ', 'gio'], ['Thuế / Phí', 'thue-phi'], ['Máy in & Mẫu in', 'may-in'], ['Tỷ giá', 'ty-gia'], ['Thanh toán QRcode', 'qrcode'], ['Import dữ liệu', 'import'], ['Cấu hình dịch vụ', 'dich-vu'], ['Cấu hình thu chi', 'thu-chi']].map(([t, s]) => [t, '/settings/pms/' + s]);
 export const MAP = [['Thông tin hiển thị', 'thong-tin'], ['Nhóm nguồn', 'nhom-nguon'], ['Phân khúc khách hàng', 'phan-khuc'], ['Phân loại khách hàng', 'hang-khach']].map(([t, s]) => [t, '/settings/pms/so-do-phong/' + s]);

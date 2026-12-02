@@ -1,41 +1,64 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { Link, NavLink, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import { CalendarCheck, Map as MapIcon, Users, BedDouble, UtensilsCrossed, ShoppingCart, ClipboardList, BarChart3, LayoutDashboard, Wallet, Receipt, HandCoins, Handshake, Crown, SlidersHorizontal, Package, PanelLeft, Search, Bell, LogOut, UserRound, BellRing, Building2, CalendarDays, ChevronDown, ChevronRight, Inbox, Link2, TrendingUp, Lock, ShieldCheck, Mail } from 'lucide-react';
 import { DBProvider, useDB } from './store.jsx';
 import HelpChat from './HelpChat.jsx';
 import { PLAN_IDS, PLAN_NAMES, setPlan, usePlan } from './planStore.js';
-import { Toaster, MobileDatePicker, MobileSelectSheet, ask, toast } from './ui.jsx';
-import { Sales, Bulk } from './pages/Calendar.jsx';
-import Sync from './pages/Sync.jsx';
-import Booking from './pages/Booking.jsx';
-import Plans from './pages/Plans.jsx';
-import HoursSettings from './pages/HoursSettings.jsx';
-import { Rates, QrPay, ImportData, Services } from './pages/PmsPages.jsx';
-import PrintSettings from './pages/PrintSettings.jsx';
-import TaxSettings from './pages/TaxSettings.jsx';
-import { RoomMap, Sources, Segments, Tiers } from './pages/RoomMapSettings.jsx';
+import { Toaster, MobileDatePicker, MobileSelectSheet, Soon, ask, toast } from './ui.jsx';
 import { SettingsLayout as SL, SettingsSoon, PMS_SET, MAP, SETTINGS_PATHS } from './pages/Settings.jsx';
-import { Invoices } from './pages/FinancePages.jsx';
-import CashFlow from './pages/CashFlow.jsx';
-import { CashConfig } from './pages/FinanceCash.jsx';
-import Debts from './pages/Debts.jsx';
-import ShiftManage from './pages/ShiftManage.jsx';
-import Approvals from './pages/RoomMaint.jsx';
-import PlanCheckout from './pages/PlanCheckout.jsx';
-import { GeneralStats, OpsStats } from './pages/StatsPages.jsx';
-import { Revenue, Reports } from './pages/RevenuePages.jsx';
-import { Bookings, Guests } from './pages/PmsLists.jsx';
-import Housekeeping from './pages/Housekeeping.jsx';
-import FrontDesk from './pages/FrontDesk.jsx';
-import FnB from './pages/FnB.jsx';
-import { StockConfig, StockOps } from './pages/Warehouse.jsx';
-import Purchasing from './pages/Purchasing.jsx';
-import { PosInvoice, Campaigns, SmtpConfig } from './pages/SalesPages.jsx';
-import EmailHistory from './pages/EmailHistory.jsx';
-import Overview, { Soon } from './pages/Overview.jsx';
-import { Smart, Dynamic, DynamicForm } from './pages/Revenue.jsx';
 import Upgrade, { promoName, slugOf } from './pages/Upgrade.jsx';
-import { Account, Hotel, Rooms, RoomForm, Policies, PolicyForm } from './pages/Config.jsx';
+
+// tách code theo trang: chỉ tải trang khi mở, bundle đầu nhỏ hơn nên vào hệ thống nhanh
+const L = (load, name) => lazy(() => load().then(m => ({ default: m[name] })));
+const Overview = lazy(() => import('./pages/Overview.jsx'));
+const HoursSettings = lazy(() => import('./pages/HoursSettings.jsx'));
+const PrintSettings = lazy(() => import('./pages/PrintSettings.jsx'));
+const TaxSettings = lazy(() => import('./pages/TaxSettings.jsx'));
+const RoomMap = L(() => import('./pages/RoomMapSettings.jsx'), 'RoomMap');
+const Sources = L(() => import('./pages/RoomMapSettings.jsx'), 'Sources');
+const Segments = L(() => import('./pages/RoomMapSettings.jsx'), 'Segments');
+const Tiers = L(() => import('./pages/RoomMapSettings.jsx'), 'Tiers');
+const Sales = L(() => import('./pages/Calendar.jsx'), 'Sales');
+const Bulk = L(() => import('./pages/Calendar.jsx'), 'Bulk');
+const Sync = lazy(() => import('./pages/Sync.jsx'));
+const Booking = lazy(() => import('./pages/Booking.jsx'));
+const Plans = lazy(() => import('./pages/Plans.jsx'));
+const Rates = L(() => import('./pages/PmsPages.jsx'), 'Rates');
+const QrPay = L(() => import('./pages/PmsPages.jsx'), 'QrPay');
+const ImportData = L(() => import('./pages/PmsPages.jsx'), 'ImportData');
+const Services = L(() => import('./pages/PmsPages.jsx'), 'Services');
+const Invoices = L(() => import('./pages/FinancePages.jsx'), 'Invoices');
+const CashFlow = lazy(() => import('./pages/CashFlow.jsx'));
+const CashConfig = L(() => import('./pages/FinanceCash.jsx'), 'CashConfig');
+const Debts = lazy(() => import('./pages/Debts.jsx'));
+const ShiftManage = lazy(() => import('./pages/ShiftManage.jsx'));
+const Approvals = lazy(() => import('./pages/RoomMaint.jsx'));
+const PlanCheckout = lazy(() => import('./pages/PlanCheckout.jsx'));
+const GeneralStats = L(() => import('./pages/StatsPages.jsx'), 'GeneralStats');
+const OpsStats = L(() => import('./pages/StatsPages.jsx'), 'OpsStats');
+const Revenue = L(() => import('./pages/RevenuePages.jsx'), 'Revenue');
+const Reports = L(() => import('./pages/RevenuePages.jsx'), 'Reports');
+const Bookings = L(() => import('./pages/PmsLists.jsx'), 'Bookings');
+const Guests = L(() => import('./pages/PmsLists.jsx'), 'Guests');
+const Housekeeping = lazy(() => import('./pages/Housekeeping.jsx'));
+const FrontDesk = lazy(() => import('./pages/FrontDesk.jsx'));
+const FnB = lazy(() => import('./pages/FnB.jsx'));
+const StockConfig = L(() => import('./pages/Warehouse.jsx'), 'StockConfig');
+const StockOps = L(() => import('./pages/Warehouse.jsx'), 'StockOps');
+const Purchasing = lazy(() => import('./pages/Purchasing.jsx'));
+const PosInvoice = L(() => import('./pages/SalesPages.jsx'), 'PosInvoice');
+const Campaigns = L(() => import('./pages/SalesPages.jsx'), 'Campaigns');
+const SmtpConfig = L(() => import('./pages/SalesPages.jsx'), 'SmtpConfig');
+const EmailHistory = lazy(() => import('./pages/EmailHistory.jsx'));
+const Smart = L(() => import('./pages/Revenue.jsx'), 'Smart');
+const Dynamic = L(() => import('./pages/Revenue.jsx'), 'Dynamic');
+const DynamicForm = L(() => import('./pages/Revenue.jsx'), 'DynamicForm');
+const Account = L(() => import('./pages/Config.jsx'), 'Account');
+const Hotel = L(() => import('./pages/Config.jsx'), 'Hotel');
+const Rooms = L(() => import('./pages/Config.jsx'), 'Rooms');
+const RoomForm = L(() => import('./pages/Config.jsx'), 'RoomForm');
+const Policies = L(() => import('./pages/Config.jsx'), 'Policies');
+const PolicyForm = L(() => import('./pages/Config.jsx'), 'PolicyForm');
 
 const sub = (p, a) => a.map(t => [t, p + '/' + t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z]+/g, '-').replace(/-$/, '')]);
 const PMS_OPS = sub('/pms', ['Front desk', 'Sơ đồ phòng', 'Đặt phòng', 'Quản lý khách', 'Buồng phòng', 'Nhà hàng', 'Quản lý kho', 'Bán hàng tại quầy']),
@@ -139,7 +162,7 @@ export default function App() {
   useEffect(() => { if (window.innerWidth < 1024) setOpen(false); }, [pathname]);
   return <DBProvider>
     <div className="flex min-h-screen"><Sidebar open={open} />{open && <div className="lg:hidden fixed inset-0 z-40 bg-slate-900/40" onClick={() => setOpen(false)} />}
-      <div className="flex-1 min-w-0 flex flex-col"><Header onToggle={() => setOpen(o => !o)} /><main className="flex-1 min-w-0 p-3 sm:p-4 lg:p-3 pb-24 sm:pb-24 lg:pb-24"><div key={pathname} className="anim-rise">{locked ? <Navigate to="/plans" replace /> : <Routes>
+      <div className="flex-1 min-w-0 flex flex-col"><Header onToggle={() => setOpen(o => !o)} /><main className="flex-1 min-w-0 p-3 sm:p-4 lg:p-3 pb-24 sm:pb-24 lg:pb-24"><div key={pathname} className="anim-rise">{locked ? <Navigate to="/plans" replace /> : <Suspense fallback={null}><Routes>
         <Route path="/" element={<Navigate to="/overview" replace />} />
         <Route path="/overview" element={<Overview />} /><Route path="/upgrade/:slug" element={<Upgrade min={MIN} />} /><Route path="/plans" element={<Plans />} /><Route path="/plans/checkout/:id" element={<PlanCheckout />} /><Route path="/roles" element={<SettingsSoon t="Phân quyền" />} />
         {PMS_SET.slice(1).map(([t, to]) => <Route key={to} path={to} element={to.endsWith('/gio') ? <SL><HoursSettings /></SL> : to.endsWith('/ty-gia') ? <SL><Rates /></SL> : to.endsWith('/qrcode') ? <SL><QrPay /></SL> : to.endsWith('/import') ? <SL><ImportData /></SL> : to.endsWith('/dich-vu') ? <SL><Services /></SL> : to.endsWith('/thu-chi') ? <SL><CashConfig /></SL> : to.endsWith('/may-in') ? <SL><PrintSettings /></SL> : to.endsWith('/thue-phi') ? <SL><TaxSettings /></SL> : <SettingsSoon t={t} />} />)}
@@ -154,7 +177,7 @@ export default function App() {
         <Route path="/rooms" element={<SL><Rooms /></SL>} /><Route path="/rooms/new" element={<RoomForm />} /><Route path="/rooms/edit/:id" element={<RoomForm />} />
         <Route path="/policies" element={<Policies />} /><Route path="/policies/new" element={<PolicyForm />} /><Route path="/policies/edit/:id" element={<PolicyForm />} />
         <Route path="*" element={<Navigate to="/overview" replace />} />
-      </Routes>}</div></main></div></div>
+      </Routes></Suspense>}</div></main></div></div>
     <Toaster /><MobileDatePicker /><MobileSelectSheet /><HelpChat />
   </DBProvider>;
 }
