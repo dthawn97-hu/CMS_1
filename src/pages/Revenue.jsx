@@ -9,7 +9,7 @@ const layersText = f => String(f.layers).split(',').filter(Boolean).map(l => `(1
 export function Smart() {
   const fm = useCrud('formulas'), { db } = useDB(), [edit, setEdit] = useState(null); // null | 'new' | id
   return <>
-    <Title t="Giá Liên Kết" sub="Cấu hình công thức BAR đẩy lên OTA: Booking.com, Agoda, Expedia…" right={<Btn onClick={() => setEdit('new')}>+ Thêm công thức</Btn>} />
+    <div className="flex items-center justify-between gap-3 mb-4 max-md:flex-col max-md:items-stretch"><p className="text-sm text-slate-500">Cấu hình công thức BAR đẩy lên OTA: Booking.com, Agoda, Expedia…</p><Btn onClick={() => setEdit('new')}>+ Thêm công thức</Btn></div>
     <div className="md:hidden space-y-3">{fm.list.map((f, i) => <div key={f.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex items-start gap-3"><span className="w-8 h-8 shrink-0 rounded-lg bg-slate-100 grid place-items-center text-sm font-semibold text-slate-600">{i + 1}</span>
         <div className="min-w-0 flex-1"><b className="text-base text-ink">{f.ten_nhan_dien}</b><div className="mt-1 text-xs text-slate-500">{f.c} → <b className="text-slate-700">{f.s}</b></div></div><Toggle checked={f.active} onChange={v => fm.patch(f.id, { active: v })} /></div>
