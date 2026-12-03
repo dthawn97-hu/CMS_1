@@ -198,7 +198,7 @@ export function Policies() {
         <div className="flex items-center gap-1"><button type="button" title="Sửa" onClick={() => nav(`/policies/edit/${p.id}`)} className="w-10 h-10 grid place-items-center text-slate-500"><Pencil className="w-4 h-4" /></button><button type="button" title="Xoá" onClick={() => pc.remove(p.id)} className="w-10 h-10 grid place-items-center text-red-500"><Trash2 className="w-4 h-4" /></button></div></div></div>)}
       {!list.length && <p className="text-center text-slate-400 py-10">Không có chính sách phù hợp</p>}</div>
     <p className="text-sm text-slate-500 mt-4">Hiển thị {list.length} / {pc.list.length} chính sách</p></div>;
-  return <div className="cfg">{mobile}<div className="max-md:hidden"><Title t="Chính sách giá OTA" sub="Định nghĩa chính sách giá theo bữa ăn, thời gian áp dụng, đại lý và phân khúc thị trường; gắn cho từng hạng phòng." />
+  return <div className="cfg">{mobile}<div className="max-md:hidden"><Title t="Chính sách giá" sub="Định nghĩa chính sách giá theo bữa ăn, thời gian áp dụng, đại lý và phân khúc thị trường; gắn cho từng hạng phòng." />
     <div className="flex items-center gap-3 mb-4"><SearchBox value={s} onChange={setS} ph="Tìm mã/tên chính sách..." /><Seg value={q} onChange={setQ} items={[['all', 'Tất cả'], ['on', 'Đang hoạt động'], ['off', 'Ngưng hoạt động']]} /><div className="flex-1" />
       <Btn onClick={() => nav('/policies/new')}>+ Thêm mới chính sách giá</Btn></div>
     <Card><Table head={['STT', 'Mã chính sách giá', 'Tên chính sách giá', 'Bữa ăn', 'Thời gian áp dụng', 'Trạng thái', 'Thao tác']} rows={list.map((p, i) => ({ key: p.id, cells: [i + 1, <span>{p.ma_chinh_sach_gia}</span>, <b>{p.ten_chinh_sach_gia}</b>,
