@@ -72,13 +72,13 @@ const NAV = [
   ['TÀI CHÍNH', [['Hóa đơn', Receipt, FIN_T[0][1]], ['Quản lý dòng tiền', Wallet, FIN_T[1][1]], ['Quản lý công nợ', HandCoins, FIN_T[2][1]], ['Quản lý bàn giao ca', Handshake, '/pms/quan-ly-ca']]],
   ['PHÂN TÍCH', [['Phân tích', BarChart3, FIN_A]]],
   ['BELLHOP EXTRANET', [['Lịch phòng', CalendarDays, [['Bán phòng', '/sales'], ['Cập nhật hàng loạt', '/bulk']]],
-    ['Đặt phòng OTA', Inbox, '/booking'], ['Đồng bộ CMS', Link2, '/sync'],
-    ['Công cụ tối ưu doanh thu', TrendingUp, [['Chính sách giá OTA', '/policies'], ['Giá Liên Kết', '/smart'], ['Giá thông minh', '/dynamic']]], ['Tiếp thị Email', Mail, SALES[1][1]]]],
+    ['Đặt phòng OTA', Inbox, '/booking'], ['Đồng bộ', Link2, '/sync'],
+    ['Công cụ tối ưu doanh thu', TrendingUp, [['Chính sách giá', '/policies'], ['Giá Liên Kết', '/smart'], ['Giá thông minh', '/dynamic']]], ['Tiếp thị Email', Mail, SALES[1][1]]]],
   ['CẤU HÌNH', [['Cấu hình chung', SlidersHorizontal, '/hotel', SETTINGS_PATHS], ["Gói dịch vụ", Package, "/plans"]], true]
 ];
 
 // gói tối thiểu (0 Miễn phí · 1 Cơ bản · 2 Nâng cao) để dùng từng mục; mục không có tên ở đây dùng được ở mọi gói
-const MIN = { 'BELLHOP EXTRANET': 2, 'Nhà hàng': 1, 'Quản lý kho': 1, 'Phân tích': 1, 'Hóa đơn': 1, 'Quản lý công nợ': 1, 'Tiếp thị Email': 2, 'Lịch phòng': 2, 'Đặt phòng OTA': 2, 'Đồng bộ CMS': 2, 'Công cụ tối ưu doanh thu': 2 };
+const MIN = { 'BELLHOP EXTRANET': 2, 'Nhà hàng': 1, 'Quản lý kho': 1, 'Phân tích': 1, 'Hóa đơn': 1, 'Quản lý công nợ': 1, 'Tiếp thị Email': 2, 'Lịch phòng': 2, 'Đặt phòng OTA': 2, 'Đồng bộ': 2, 'Công cụ tối ưu doanh thu': 2 };
 // mọi mục thuộc BELLHOP EXTRANET (bị khoá) dùng chung một trang giới thiệu
 const EXTRANET = NAV.find(g => g[0] === 'BELLHOP EXTRANET')[1].map(i => i[0]), upg = n => `/upgrade/${slugOf(EXTRANET.includes(n) ? 'BELLHOP EXTRANET' : n)}`;
 // MIN áp dụng cho cả mục lớn lẫn mục con (vd. Tài chính → Hóa đơn)
