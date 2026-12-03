@@ -1,6 +1,6 @@
 // Dữ liệu mẫu dùng chung cho server.js (local) và api/ (Vercel)
 const room = (ten, ma, gia, nl, sl) => ({ id: ma.toLowerCase(), ten_phong_vi: ten, ma_hang_phong: ma, gia_ngay_thuong: gia, suc_chua_nguoi_lon: nl, suc_chua_tre_em: 0, so_luong_phong: sl, dang_hoat_dong: true });
-const pol = ma => ({ id: ma.toLowerCase(), ten_chinh_sach_gia: ma, ma_chinh_sach_gia: ma, bua_an_bao_gom: 'Không bao gồm', kich_hoat: true });
+const pol = ma => ({ id: ma.toLowerCase(), ten_chinh_sach_gia: ma, ma_chinh_sach_gia: ma, bua_an_bao_gom: 'Không bao gồm', kich_hoat: true, ...(ma === 'Standard_BookingEngine' && { booking_engine: true, don_vi_gia: 'ngay' }) });
 const fm = (id, n, s, layers) => ({ id, ten_nhan_dien: n, c: 'Standard', s, d1: 0, k: 1, d2: 0, layers, active: true });
 export const SEED = {
   rooms: [room('Phòng Tiêu chuẩn', 'STD', 300000, 2, 6), room('Phòng Deluxe', 'DLX', 450000, 2, 8), room('Superior King Room', 'SKR', 600000, 2, 2), room('Signature', 'SG', 550000, 2, 4)], // khớp 20 phòng ở Lễ tân (FrontDesk ROOMS)

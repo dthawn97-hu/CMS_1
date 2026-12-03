@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Plus, Search, Trash2, Upload, X, ChevronRight, ChevronLeft, ChevronsRight, ChevronsLeft, ChevronDown, Pencil, UtensilsCrossed, Infinity as InfIcon, Banknote } from 'lucide-react';
 import { useCrud, useDB, money, DAYS } from '../store.jsx';
 import { FloorRooms } from './RoomsConfig.jsx';
+import { CancelPolicy, ValueAdded } from './PolicyExtras.jsx';
 import { Btn, Title, Card, H2, Table, Pager, Toggle, Seg, SearchBox, RowActions, Input, Select, Area, FToggle, FCheck, Radios, Tabs, Back, Footer, useForm, toast } from '../ui.jsx';
 
 /* ---------- Tài khoản & khách sạn (một bản ghi) ---------- */
@@ -189,7 +190,7 @@ export function Policies() {
     <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-1.5 pb-3">{[['all', 'Tất cả'], ['on', 'Hoạt động'], ['off', 'Ngưng']].map(([k, l]) => <button key={k} type="button" onClick={() => setQ(k)} className={`min-w-0 inline-flex items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 text-[13px] font-medium whitespace-nowrap ${q === k ? 'bg-ink text-white border-ink' : 'bg-white text-slate-700 border-slate-200'}`}>{l}<span className={`px-1.5 rounded-full text-xs ${q === k ? 'bg-white/20' : 'bg-indigo-50 text-indigo-700'}`}>{cnt(k)}</span></button>)}</div>
     <div className="space-y-3">{list.map((p, i) => <div key={p.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex items-start gap-3"><span className="w-8 h-8 shrink-0 rounded-lg bg-slate-100 grid place-items-center text-sm font-semibold text-slate-600">{i + 1}</span>
-        <div className="min-w-0 flex-1"><div className="flex items-center gap-2 flex-wrap"><b className="text-base text-ink">{p.ten_chinh_sach_gia}</b></div>
+        <div className="min-w-0 flex-1"><div className="flex items-center gap-2 flex-wrap"><b className="text-base text-ink">{p.ten_chinh_sach_gia}</b>{p.booking_engine && <span className="px-2 py-0.5 rounded bg-brand/10 text-brand-dark text-xs" title="Không áp dụng OTA">Booking Engine · Không áp dụng OTA</span>}</div>
           <div className="mt-1 text-xs text-slate-500">Mã: <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600">{p.ma_chinh_sach_gia}</span></div></div>
         <Toggle checked={p.kich_hoat} onChange={v => pc.patch(p.id, { kich_hoat: v })} /></div>
       <div className="mt-3 rounded-xl bg-slate-50 p-3 grid grid-cols-2 gap-3">
@@ -198,10 +199,10 @@ export function Policies() {
         <div className="flex items-center gap-1"><button type="button" title="Sửa" onClick={() => nav(`/policies/edit/${p.id}`)} className="w-10 h-10 grid place-items-center text-slate-500"><Pencil className="w-4 h-4" /></button><button type="button" title="Xoá" onClick={() => pc.remove(p.id)} className="w-10 h-10 grid place-items-center text-red-500"><Trash2 className="w-4 h-4" /></button></div></div></div>)}
       {!list.length && <p className="text-center text-slate-400 py-10">Không có chính sách phù hợp</p>}</div>
     <p className="text-sm text-slate-500 mt-4">Hiển thị {list.length} / {pc.list.length} chính sách</p></div>;
-  return <div className="cfg">{mobile}<div className="max-md:hidden"><Title t="Chính sách giá" sub="Định nghĩa chính sách giá theo bữa ăn, thời gian áp dụng, đại lý và phân khúc thị trường; gắn cho từng hạng phòng." />
+  return <div className="cfg">{mobile}<div className="max-md:hidden"><Title t="Chính sách giá" sub="Định nghĩa chính sách giá theo bữa ăn, thời gian áp dụng và dịch vụ giá trị gia tăng; gắn cho từng hạng phòng." />
     <div className="flex items-center gap-3 mb-4"><SearchBox value={s} onChange={setS} ph="Tìm mã/tên chính sách..." /><Seg value={q} onChange={setQ} items={[['all', 'Tất cả'], ['on', 'Đang hoạt động'], ['off', 'Ngưng hoạt động']]} /><div className="flex-1" />
       <Btn onClick={() => nav('/policies/new')}>+ Thêm mới chính sách giá</Btn></div>
-    <Card><Table head={['STT', 'Mã chính sách giá', 'Tên chính sách giá', 'Bữa ăn', 'Thời gian áp dụng', 'Trạng thái', 'Thao tác']} rows={list.map((p, i) => ({ key: p.id, cells: [i + 1, <span>{p.ma_chinh_sach_gia}</span>, <b>{p.ten_chinh_sach_gia}</b>,
+    <Card><Table head={['STT', 'Mã chính sách giá', 'Tên chính sách giá', 'Bữa ăn', 'Thời gian áp dụng', 'Trạng thái', 'Thao tác']} rows={list.map((p, i) => ({ key: p.id, cells: [i + 1, <span>{p.ma_chinh_sach_gia}</span>, <><b>{p.ten_chinh_sach_gia}</b>{p.booking_engine && <span className="ml-2 px-2 py-0.5 rounded bg-brand/10 text-brand-dark text-xs" title="Không áp dụng OTA">Booking Engine · Không áp dụng OTA</span>}</>,
       p.bua_an_bao_gom || '—', p.t || 'Luôn luôn', <Toggle checked={p.kich_hoat} onChange={v => pc.patch(p.id, { kich_hoat: v })} />, <RowActions extra={['Cập nhật giá', () => nav('/bulk', { state: { pid: p.id, tab: 'price' } })]} onEdit={() => nav(`/policies/edit/${p.id}`)} onDel={() => pc.remove(p.id)} />] }))} /></Card>
     <Pager n={`${list.length} chính sách · Trang 1/1`} label="Số chính sách giá mỗi trang" /></div></div>;
 }
@@ -235,33 +236,46 @@ function GanPhong({ f, rooms, chans }) {
     <Panel on={true} id="R" title="Đã gán" /></div>;
 }
 
+const UNITS = [['ngay', 'Ngày'], ['dem', 'Đêm'], ['gio', 'Giờ']];
 const AGES = [['', 'Không giới hạn'], ...Array.from({ length: 18 }, (_, i) => [String(i), i + ' tuổi'])];
 export function PolicyForm() {
   const { id } = useParams(), { db } = useDB(), pc = useCrud('policies');
-  const f = useForm(id ? pc.get(id) : { kich_hoat: true, bua_an_bao_gom: 'Không bao gồm', t: 'Luôn luôn', dat_coc: 0 });
+  const f = useForm(id ? pc.get(id) : { kich_hoat: true, bua_an_bao_gom: 'Không bao gồm', t: 'Luôn luôn', dat_coc: 0, don_vi_gia: 'ngay', dvgt: [] }), unit = f.v.booking_engine ? UNITS.find(u => u[0] === f.v.don_vi_gia)?.[1].toLowerCase() : 'ngày';
   return <form className="cfg" onSubmit={e => { e.preventDefault(); pc.save(id, f.v, '/policies'); }}>
     <Back to="/policies">Quay lại</Back><Title keep t={`${id ? 'Sửa' : 'Thêm mới'} chính sách giá`} sub="" />
     <div className="space-y-5">
-      <Card><div className="p-6 space-y-4"><H2>Thông tin chính sách giá</H2><Input label="Tên chính sách giá *" req ph="VD: Giá BAR tiêu chuẩn" f={f} k="ten_chinh_sach_gia" />
-        <Input label="Mô tả mặc định ngắn (tối đa 20 ký tự)" maxLength={20} ph="Tóm tắt hiển thị" f={f} k="mo_ta_ngan" /><Area label="Mô tả chi tiết (hiển thị cho khách)" rows={5} ph="Mô tả chính sách giá..." f={f} k="mo_ta" /></div></Card>
-      <Card><div className="p-6 space-y-4"><H2>Thông tin chính sách giá chi tiết</H2><div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"><Input label="Mã chính sách giá *" req ph="BAR-001" f={f} k="ma_chinh_sach_gia" />
+      <Card><div className="p-6 space-y-4"><H2>Thông tin chính sách giá</H2><div className="grid grid-cols-1 md:grid-cols-3 gap-4"><Input className="md:col-span-2" label="Tên chính sách giá *" req ph="VD: Giá BAR tiêu chuẩn" f={f} k="ten_chinh_sach_gia" />
+        <Input label="Mô tả ngắn (tối đa 20 ký tự)" maxLength={20} ph="Tóm tắt hiển thị" f={f} k="mo_ta_ngan" /><div className="md:col-span-3"><Area label="Mô tả chi tiết (hiển thị cho khách)" rows={3} ph="Mô tả chính sách giá..." f={f} k="mo_ta" /></div></div>
+      <div className="border-t border-slate-100 pt-5"><H2>Dịch vụ giá trị gia tăng</H2><ValueAdded list={f.v.dvgt} onChange={x => f.set('dvgt', x)} unit={unit} /></div>
+        <div className="border-t border-slate-100 pt-5 space-y-4"><H2>Thông tin chính sách giá chi tiết</H2><div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4"><Input label="Mã chính sách giá *" req ph="BAR-001" f={f} k="ma_chinh_sach_gia" />
         <Select label="Bữa ăn bao gồm" f={f} k="bua_an_bao_gom" opts={['Không bao gồm', 'Bữa sáng', 'Nửa pension', 'Full pension']} />
         <Select label="Tuổi trẻ em lớn nhất" f={f} k="tuoi_tre_em" opts={AGES} /><Select label="Tuổi sơ sinh lớn nhất" f={f} k="tuoi_so_sinh" opts={AGES} />
-        <Input label="Đại lý du lịch" ph="Tất cả" f={f} k="dai_ly" /><Input label="Phân khúc thị trường" ph="Tất cả" f={f} k="phan_khuc" /><Input label="Thời hạn hủy" ph="Ví dụ: Miễn phí hủy trước 24 giờ" f={f} k="thoi_han_huy" /><Input label="Đặt cọc (%)" type="number" f={f} k="dat_coc" />
+        <Input label="Đặt cọc (%)" type="number" f={f} k="dat_coc" />
         <Select label="Danh mục giá" f={f} k="danh_muc_gia" opts={[['', 'Không thuộc danh mục'], ['BAR', 'BAR'], ['Công ty', 'Công ty'], ['Khuyến mãi', 'Khuyến mãi']]} /></div>
-        <div className="flex gap-6"><FToggle f={f} k="kich_hoat" label="Kích hoạt" /><FToggle f={f} k="bao_gom_thue" label="Đã bao gồm thuế" /></div></div></Card>
+        <div className="flex flex-wrap items-end gap-x-10 gap-y-2 pt-4 border-t border-slate-100"><div className="flex gap-6 py-2.5"><FToggle f={f} k="kich_hoat" label="Kích hoạt" /><FToggle f={f} k="bao_gom_thue" label="Đã bao gồm thuế" /></div></div></div>
+      <div className="border-t border-slate-100 pt-5 space-y-4"><H2>Booking Engine</H2><FCheck f={f} k="booking_engine" label="Giá áp dụng cho Booking Engine" />
+        <p className={'rounded-lg px-3 py-2 text-sm ' + (f.v.booking_engine ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-slate-50 text-slate-500')}>{f.v.booking_engine ? <><b>Không áp dụng OTA.</b> Chính sách giá này chỉ áp dụng cho Booking Engine (đặt phòng trực tiếp), không áp dụng cho các kênh OTA như Booking.com, Agoda, Expedia...</> : 'Không tick: chính sách giá áp dụng cho các kênh OTA. Tick để dùng riêng cho Booking Engine.'}</p>
+        {f.v.booking_engine && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4"><Select label="Tính giá theo" f={f} k="don_vi_gia" opts={UNITS} /><Input label={'Thời gian tối thiểu (' + unit + ')'} type="number" min="0" ph="Không giới hạn" f={f} k="tg_toi_thieu" /><Input label={'Thời gian tối đa (' + unit + ')'} type="number" min="0" ph="Không giới hạn" f={f} k="tg_toi_da" /></div>}
+        {f.v.booking_engine && <CancelPolicy value={f.v.huy} onChange={x => f.set('huy', x)} />}
+      </div></div></Card>
       <Card><div className="p-6"><H2>Ngày áp dụng</H2><div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-5">
         <div><span className="lbl">Thời gian ở</span><Radios f={f} k="t" opts={['Luôn luôn', 'Trong khoảng']} />
           {f.v.t === 'Trong khoảng' && <div className="flex items-center gap-2"><input type="date" className="field" value={f.v.tu || ''} onChange={e => f.set('tu', e.target.value)} /><span className="text-slate-400">→</span><input type="date" className="field" min={f.v.tu} value={f.v.den || ''} onChange={e => f.set('den', e.target.value)} /></div>}</div>
         <div><span className="lbl">Ngày áp dụng trong tuần</span><div className="flex flex-wrap gap-1.5 pt-1">{DAYS.map((d, i) => { const on = (f.v.thu || [0, 1, 2, 3, 4, 5, 6]).includes(i);
           return <button key={d} type="button" onClick={() => f.set('thu', on ? (f.v.thu || [0, 1, 2, 3, 4, 5, 6]).filter(x => x !== i) : [...(f.v.thu || [0, 1, 2, 3, 4, 5, 6]), i])} className={'px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ' + (on ? 'bg-ink text-white border-ink' : 'bg-white text-slate-400 border-slate-200 hover:border-slate-300')}>{d}</button>; })}</div></div>
-        <div className="lg:col-span-2"><div className="flex items-center justify-between mb-2"><span className="lbl !mb-0">Khoảng ngày không áp dụng</span>
-          <Btn kind="ghost" onClick={() => f.set('khong_ap_dung', [...(f.v.khong_ap_dung || []), { tu: '', den: '' }])}>+ Thêm khoảng ngày không áp dụng</Btn></div>
+        <div className="lg:col-span-2"><div className="flex items-center gap-3 mb-2"><span className="lbl !mb-0">Khoảng ngày không áp dụng</span>
+          <Btn kind="ghost" className="!py-1.5 !text-xs" onClick={() => f.set('khong_ap_dung', [...(f.v.khong_ap_dung || []), { tu: '', den: '' }])}>+ Thêm khoảng ngày không áp dụng</Btn></div>
           {(f.v.khong_ap_dung || []).length ? <div className="space-y-2">{f.v.khong_ap_dung.map((r, i) => { const up = p => f.set('khong_ap_dung', f.v.khong_ap_dung.map((x, j) => j === i ? { ...x, ...p } : x));
             return <div key={i} className="flex items-center gap-2"><input type="date" className="field !w-auto" value={r.tu} onChange={e => up({ tu: e.target.value })} /><span className="text-slate-400">→</span><input type="date" className="field !w-auto" min={r.tu} value={r.den} onChange={e => up({ den: e.target.value })} />
               <button type="button" className="p-2 text-slate-400 hover:text-red-500" onClick={() => f.set('khong_ap_dung', f.v.khong_ap_dung.filter((_, j) => j !== i))}><Trash2 size={16} /></button></div>; })}</div>
             : <p className="text-sm text-slate-400">Chưa có khoảng ngày không áp dụng</p>}</div>
-        <div className="lg:col-span-2"><FCheck f={f} k="ngay_le" label="Thiết lập ngày lễ" /></div></div></div></Card>
-      <Card><div className="p-6"><H2>Gắn loại phòng</H2><div className="font-serif font-bold text-sm mb-3">Gắn loại phòng theo kênh OTA</div><GanPhong f={f} rooms={db.rooms} chans={db.channels} /></div></Card></div>
+        <div className="lg:col-span-2"><FCheck f={f} k="ngay_le" label="Thiết lập ngày lễ" />
+          {f.v.ngay_le && (() => { const ls = f.v.khoang_le || [], up = (i, p) => f.set('khoang_le', ls.map((x, j) => j === i ? { ...x, ...p } : x));
+            return <div className="mt-3 rounded-lg border border-slate-200 p-4"><div className="flex items-center gap-3 mb-2"><span className="lbl !mb-0">Các khoảng ngày lễ chính sách giá được chạy</span>
+              <Btn kind="ghost" className="!py-1.5 !text-xs" onClick={() => f.set('khoang_le', [...ls, { ten: '', tu: '', den: '' }])}>+ Thêm khoảng ngày lễ</Btn></div>
+              {ls.length ? <div className="space-y-2">{ls.map((r, i) => <div key={i} className="flex items-center gap-2 flex-wrap"><input className="field !w-48" placeholder="Tên (VD: Tết Nguyên Đán)" value={r.ten} onChange={e => up(i, { ten: e.target.value })} /><input type="date" className="field !w-auto" value={r.tu} onChange={e => up(i, { tu: e.target.value })} /><span className="text-slate-400">→</span><input type="date" className="field !w-auto" min={r.tu} value={r.den} onChange={e => up(i, { den: e.target.value })} />
+                <button type="button" title="Xoá" className="p-2 text-slate-400 hover:text-red-500" onClick={() => f.set('khoang_le', ls.filter((_, j) => j !== i))}><Trash2 size={16} /></button></div>)}</div>
+                : <p className="text-sm text-slate-400">Chưa có khoảng ngày lễ. Thêm một hoặc nhiều khoảng để chính sách giá chạy trong các khoảng đó.</p>}</div>; })()}</div></div>
+      <div className="border-t border-slate-100 mt-6 pt-5"><H2>Gắn loại phòng</H2><div className="font-serif font-bold text-sm mb-3">Gắn loại phòng theo kênh OTA</div><GanPhong f={f} rooms={db.rooms} chans={db.channels} /></div></div></Card></div>
     <Footer ok={id ? 'Lưu chính sách' : 'Tạo chính sách giá'} /></form>;
 }
