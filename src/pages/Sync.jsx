@@ -10,7 +10,7 @@ export default function Sync() {
   const list = db.channels.filter(c => !!c.be === (tab === 'be')), pick = t => { setTab(t); setCid(db.channels.find(c => !!c.be === (t === 'be')).id); };
   // Giá Liên Kết (S) chỉ hiện ở các kênh được gắn; giá gốc (B) hiện ở mọi kênh
   const mine = p => { const fs = db.formulas.filter(f => f.active && f.s === p.ten_chinh_sach_gia); return !fs.length || fs.some(f => fmChans(db, f).includes(cid)); };
-  const pairs = db.policies.filter(mine).flatMap(p => db.rooms.map(r => [r, p]));
+  const pairs = db.policies.filter(p => !!p.booking_engine === (tab === 'be') && mine(p)).flatMap(p => db.rooms.map(r => [r, p]));
   const setMap = (k, v) => chs.patch(cid, { map: { ...ch.map, [k]: v } });
   const setAll = v => chs.patch(cid, { map: { ...ch.map, ...Object.fromEntries(pairs.map(([r, p]) => [r.id + '|' + p.id, v])) } });
   const isOn = (r, p) => ch.map[r.id + '|' + p.id] !== false, onN = pairs.filter(([r, p]) => isOn(r, p)).length;
