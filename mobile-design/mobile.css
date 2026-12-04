@@ -1,0 +1,512 @@
+/* =====================================================================
+   mobile.css — chỉnh sửa giao diện cho bản Mobile (áp dụng lên các trang trong pages/)
+   Không đụng tới mã nguồn bản Web. Muốn đổi giao diện: sửa file này rồi tải lại trang.
+   ===================================================================== */
+*{animation:none!important;transition:none!important}
+html,body{margin:0;background:#f6f9fb;-webkit-font-smoothing:antialiased}
+/* ẩn thanh cuộn như trên điện thoại */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+
+/* trang chỉ chứa bảng trượt/lớp phủ: nền trong suốt để đặt chồng lên màn hình */
+html.ov,html.ov body{background:transparent!important}
+
+/* ---------- Tab: dạng gạch chân ---------- */
+div.-mb-5:has(>div.bg-slate-100.rounded-xl.p-1.mb-4){margin-bottom:0!important}   /* bỏ lề âm làm tab dính vào thẻ bên dưới */
+div.bg-slate-100.rounded-xl.p-1:has(>button){overflow-y:hidden!important;background:transparent!important;border-bottom:1px solid #e2e8f0;border-radius:0!important;padding:0!important}
+div.bg-slate-100.rounded-xl.p-1>button{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:11px 4px!important;border-bottom:2px solid transparent;margin-bottom:-1px;color:#64748b!important;font-weight:600;white-space:nowrap;font-size:13px}   /* mỗi tab đúng 1 hàng */
+div.bg-slate-100.rounded-xl.p-1>button.bg-white{color:#0f7c8c!important;border-bottom-color:#2bb3c6!important;font-weight:800}
+
+/* ---------- Hồ sơ khách sạn › Hình ảnh: tiêu đề, mô tả, nút xếp dọc; dòng trống gọn 1 hàng ---------- */
+#hs-photos>div>div:first-child{flex-direction:column;align-items:stretch}
+#hs-photos>div>div:first-child>label{align-self:flex-start}
+#hs-photos p.text-center{white-space:nowrap;font-size:11px;padding-left:0;padding-right:0}
+
+/* ---------- Máy in & Mẫu in: 3 ô chọn loại, nhãn đúng 1 hàng ---------- */
+button>span.md\:hidden{white-space:nowrap;font-size:11.5px;letter-spacing:-.01em}
+div[class*="grid-cols-[repeat(3,minmax(0,1fr))]"]>button{padding-left:4px!important;padding-right:4px!important}
+
+/* ---------- Nút “Lưu đơn giá” nằm ở góc phải thẻ ---------- */
+.m-save-right{display:flex!important;width:fit-content!important;margin-left:auto!important}
+
+/* ---------- Tài khoản: thẻ hồ sơ gọn, 2 nhãn (Chủ khách sạn / Chưa phân loại) trên 1 hàng ---------- */
+div.flex.flex-wrap.items-center.gap-5:has(>div.rounded-full){padding:16px!important;gap:14px!important;flex-wrap:nowrap!important}
+div.flex.flex-wrap.items-center.gap-5>div.rounded-full{width:64px!important;height:64px!important;font-size:22px!important}
+div.flex.flex-wrap.items-center.gap-5:has(>div.rounded-full) div.flex.flex-wrap.gap-2.mt-2{flex-wrap:nowrap!important;gap:6px!important}
+div.flex.flex-wrap.items-center.gap-5:has(>div.rounded-full) div.flex.flex-wrap.gap-2.mt-2>span{white-space:nowrap;padding-left:9px;padding-right:9px;font-size:11.5px}
+
+/* ---------- Lịch phòng › Theo chính sách giá: hiện đủ tên chính sách và tên kênh ---------- */
+table.m-pol-table>colgroup>col:first-child{width:128px!important}                                                   /* cột nhãn rộng hơn */
+table.m-pol-table tr.bg-mist-100>td.border-l-4:first-child{overflow:visible!important;text-overflow:clip!important}   /* tên chính sách tràn sang các ô trống bên phải */
+table.m-pol-table tr.bg-mist-100>td.border-l-4:first-child>span[class*="max-w-[78px]"]{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap}
+table.m-pol-table tr.border-t.border-slate-100>td.border-l-4.pl-6{padding-left:14px!important;padding-right:8px!important;white-space:normal!important;overflow:visible!important;line-height:1.2}   /* tên kênh xuống dòng ở khoảng trắng */
+table.m-pol-table tr.border-t.border-slate-100>td.border-l-4.pl-6>b{font-size:11.5px}
+
+/* ---------- Chi tiết đặt phòng OTA: mã đặt phòng + nhãn kênh + trạng thái nằm trên 1 hàng ---------- */
+div[class*="gap-2.5"]:has(>b.break-all){flex-wrap:nowrap!important;gap:8px!important}
+div[class*="gap-2.5"]>b.break-all{font-size:14px!important;white-space:nowrap;word-break:normal}
+div[class*="gap-2.5"]:has(>b.break-all)>span{white-space:nowrap}
+
+/* ---------- Chính sách giá › Tạo/Sửa: các nội dung gọn trên 1 hàng ---------- */
+div.flex.flex-wrap[class*="gap-1.5"][class*="pt-1"]:has(>button){flex-wrap:nowrap!important;gap:5px!important}                 /* 7 nút T2…CN chia đều 1 hàng */
+div.flex.flex-wrap[class*="gap-1.5"][class*="pt-1"]>button{flex:1 1 0;min-width:0;padding-left:0!important;padding-right:0!important;text-align:center}
+div.flex.items-center.justify-between.mb-2:has(>span.lbl){flex-direction:column;align-items:stretch!important;gap:8px}              /* nhãn 1 hàng, nút thêm nằm dưới */
+div.flex.items-center.justify-between.mb-2:has(>span.lbl)>span.lbl{white-space:nowrap}
+
+/* =====================================================================
+   Gọn 1 hàng: mỗi nhãn / giá trị nằm trên một dòng (các màn lấy từ bản Web)
+   ===================================================================== */
+
+/* ---------- Tab: 3 tab ngang đủ chỗ, chữ nhỏ hơn một chút ---------- */
+div.bg-slate-100.rounded-xl.p-1:has(>button:nth-child(3))>button{font-size:12px}
+
+/* ---------- Lễ tân: thẻ khách — tên + trạng thái / thời gian ở / thanh toán + nút ---------- */
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.flex.items-center.gap-3:first-child{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:3px;align-items:center}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.flex.items-center.gap-3:first-child>div.flex-1{display:contents}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.flex.items-center.gap-3:first-child>div.flex-1>div.truncate{min-width:0}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.flex.items-center.gap-3:first-child>div.flex-1>div.text-xs{grid-column:1/-1;white-space:nowrap}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.flex.items-center.gap-3:first-child>b{grid-row:1;grid-column:1}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.flex.items-center.gap-3:first-child>div.flex-1>div.truncate{grid-row:1;grid-column:2}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.flex.items-center.gap-3:first-child>div.flex-1>div.text-xs{grid-row:2}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.flex.items-center.gap-3:first-child>span{grid-row:1;grid-column:3;white-space:nowrap}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.mt-2.flex.items-center.justify-between>div.flex.justify-end{gap:4px!important}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.mt-2.flex.items-center.justify-between>div.flex.justify-end>button.w-9{width:32px!important}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.mt-2.flex.items-center.justify-between>div.flex.justify-end>button.px-4{padding-left:12px!important;padding-right:12px!important}
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.mt-2.flex.items-center.justify-between>span,
+div[class*="space-y-2"]>div.rounded-xl.border.bg-white.p-3>div.mt-2.flex.items-center.justify-between>b{white-space:nowrap;flex:none}
+
+/* ---------- Tổng quan: phụ đề biểu đồ nằm dòng riêng ---------- */
+h3>span.m-sub{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#94a3b8;white-space:nowrap}
+
+/* ---------- Thẻ chỉ số (Thống kê, Doanh thu): biểu tượng trên, nhãn 1 dòng bên dưới ---------- */
+div.bg-white.border.rounded-xl[class*="p-3.5"].flex.items-center:has(>svg+div.min-w-0){flex-direction:column;align-items:flex-start!important;gap:8px!important}
+div.bg-white.border.rounded-xl[class*="p-3.5"].flex.items-center:has(>svg+div.min-w-0)>div.min-w-0{width:100%}
+div.bg-white.border.rounded-xl[class*="p-3.5"].flex.items-center:has(>svg+div.min-w-0) div.text-xs{white-space:nowrap}
+
+/* ---------- Biểu đồ cột: nhãn ngày (11-02…) không bị bẻ ở dấu gạch ---------- */
+div.flex-1.flex.justify-between[class*="text-[11px]"][class*="pt-2"]>span{width:0;display:flex;justify-content:center;white-space:nowrap;overflow:visible}
+
+/* ---------- Bàn giao ca: tab 1 dòng, bảng cuộn ngang thay vì xuống dòng ---------- */
+div.flex.border-b.border-slate-200.mb-4>button{white-space:nowrap;font-size:11.5px!important;padding-left:2px!important;padding-right:2px!important}
+div.overflow-x-auto>table.w-full th,div.overflow-x-auto>table.w-full td{white-space:nowrap}
+
+/* ---------- Chính sách giá OTA: mỗi thông tin một dòng ---------- */
+div.mt-3.rounded-xl.bg-slate-50.p-3.grid.grid-cols-2.gap-3{grid-template-columns:minmax(0,1fr)!important}
+
+/* ---------- Phòng và Gói bán: 2 cột chia lại để chữ nằm 1 dòng ---------- */
+div.rounded-xl.border.bg-white.overflow-hidden>div.grid.grid-cols-2{grid-template-columns:minmax(0,1fr) minmax(0,.95fr)!important}
+div.rounded-xl.border.bg-white.overflow-hidden>div.grid.grid-cols-2>div{white-space:nowrap}
+div.rounded-xl.border.bg-white.overflow-hidden>div.grid.grid-cols-2>div.px-4{padding-left:12px!important;padding-right:8px!important;font-size:13px}
+div.rounded-xl.border.bg-white.overflow-hidden>div.grid.grid-cols-2>div.pl-8{padding-left:14px!important;padding-right:6px!important;flex-wrap:wrap;row-gap:3px;align-content:center}
+div.rounded-xl.border.bg-white.overflow-hidden>div.grid.grid-cols-2 span.italic{font-size:11px}
+div.rounded-xl.border.bg-white.overflow-hidden>div.grid.grid-cols-2 button{width:32px!important;height:32px!important;flex:none}
+
+/* ---------- Hồ sơ khách sạn: nhãn trong lưới 2 cột nằm 1 dòng ---------- */
+div.grid.grid-cols-2:has(>label.block>span.lbl) span.lbl{white-space:nowrap;font-size:11px;letter-spacing:-.01em}
+
+/* ---------- Màn khoá theo gói: tiêu đề thẻ nâng cấp 1 dòng ---------- */
+div.rounded-2xl[class*="from-navy-900"] div.text-lg{font-size:16px;white-space:nowrap}
+
+/* ---------- Sơ đồ phòng: ô nhãn cột đầu ---------- */
+div.flex.border-b.text-xs.bg-white>div[class*="w-[112px]"]{padding-left:8px!important;padding-right:4px!important;white-space:nowrap}
+
+/* ---------- Sơ đồ phòng › Thông tin hiển thị: tiêu đề thẻ xem trước và ô chọn kênh xếp dọc ---------- */
+div.flex.items-center.justify-between.gap-2.mb-4:has(>b.inline-flex){flex-direction:column;align-items:stretch!important}
+div.flex.items-center.justify-between.gap-2.mb-4:has(>b.inline-flex)>div{width:100%!important}
+div.flex.items-center.justify-between.gap-2.mb-4:has(>b.inline-flex)>b{white-space:nowrap}
+
+/* ---------- Thuế / Phí: dòng gợi ý trong ô kéo-thả ---------- */
+div.border-dashed>p.italic{font-size:11px;white-space:nowrap}
+
+/* ---------- Chi tiết đặt phòng OTA: nhãn – giá trị trên 1 dòng ---------- */
+div[class*="grid-cols-[200px_minmax(0,1fr)]"]{font-size:13px;column-gap:10px!important}
+div[class*="grid-cols-[200px_minmax(0,1fr)]"]>span:first-child{white-space:nowrap}
+
+/* ---------- Lịch phòng (bản Web): cột nhãn rộng hơn, tên kênh 1 dòng ---------- */
+table.m-cal-table>colgroup>col:first-child{width:128px!important}
+table.m-cal-table thead th:first-child{white-space:nowrap;font-size:11px}
+table.m-cal-table td.sticky{white-space:nowrap!important}
+table.m-pol-table thead th:first-child{white-space:nowrap;font-size:11px}
+
+/* ---------- Nâng cấp gói: thanh 3 bước, nhãn mỗi bước đúng 1 hàng ---------- */
+div.flex.items-center:has(>div.flex-1>span.rounded-full){gap:4px!important}
+div.flex.items-center:has(>div.flex-1>span.rounded-full)>div.flex-1{flex:0 1 auto!important;gap:5px!important}
+div.flex.items-center:has(>div.flex-1>span.rounded-full)>div.flex-1:not(:last-child){flex:1 1 auto!important}
+div.flex.items-center:has(>div.flex-1>span.rounded-full)>div.flex-1>span:not(.rounded-full):not(.flex-1){white-space:nowrap;font-size:11.5px}
+div.flex.items-center:has(>div.flex-1>span.rounded-full)>div.flex-1>span.flex-1{min-width:6px}
+
+/* Nâng cấp gói › Thanh toán: mô tả phương thức 1 dòng */
+button.text-left.rounded-xl.border-2>span:last-child>span.text-sm{display:block;font-size:12px;white-space:nowrap}
+
+/* ---------- Buồng phòng: chú giải trạng thái (Sạch / Đang dọn / Cần dọn / Ngưng sử dụng) nằm 1 hàng ---------- */
+div.flex.items-center[class*="gap-y-1"][class*="flex-wrap"]:has(>span.inline-flex>i.rounded-full){flex-wrap:nowrap!important;gap:10px!important;font-size:12px}
+div.flex.items-center[class*="gap-y-1"][class*="flex-wrap"]:has(>span.inline-flex>i.rounded-full)>span{white-space:nowrap}
+
+/* ---------- Nhóm chip / nút lọc: luôn 1 hàng, vuốt ngang khi dài ---------- */
+div.flex.flex-wrap.gap-2:has(>button.rounded-full.border.text-xs),                      /* Cấu hình phòng: chú giải hạng phòng */
+div.flex.flex-wrap.items-center.gap-2.mb-3:has(>button.h-9.rounded-full),               /* Duyệt yêu cầu */
+div.mt-3.flex.flex-wrap.gap-2:has(>span.rounded-full.bg-slate-100),                     /* Màn khoá theo gói */
+div.flex.flex-wrap.items-center.gap-2:has(>label.rounded-lg.border){                    /* Tạo hóa đơn: thuế/phí */
+  flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+div.flex.flex-wrap.gap-2:has(>button.rounded-full.border.text-xs)>*,
+div.flex.flex-wrap.items-center.gap-2.mb-3:has(>button.h-9.rounded-full)>*,
+div.mt-3.flex.flex-wrap.gap-2:has(>span.rounded-full.bg-slate-100)>*,
+div.flex.flex-wrap.items-center.gap-2:has(>label.rounded-lg.border)>*{flex:none;white-space:nowrap}
+
+/* Buồng phòng: các chip trạng thái / vị trí được bọc vào .m-chips khi chụp */
+.m-chips{display:flex;gap:8px;flex:1 1 100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+.m-chips>*{flex:none;white-space:nowrap}
+
+/* ---------- Màn khoá theo gói: 2 nút kêu gọi xếp dọc, mỗi nút 1 dòng ---------- */
+div.flex.flex-wrap.gap-3:has(>a.h-12.rounded-xl){flex-direction:column}
+div.flex.flex-wrap.gap-3:has(>a.h-12.rounded-xl)>a{justify-content:center;white-space:nowrap}
+
+/* ---------- Tổng quan: tiêu đề khối + liên kết "Xem chi tiết" cùng 1 hàng ---------- */
+div.flex.items-end.justify-between.flex-wrap.gap-2.mb-3:has(>h2){flex-wrap:nowrap!important}
+div.flex.items-end.justify-between.flex-wrap.gap-2.mb-3:has(>h2)>div.ml-auto{width:auto!important;white-space:nowrap}
+
+/* ---------- Bàn giao ca: Tổng thu / Tổng chi / Chênh chia 3 cột, nhãn trên – số dưới ---------- */
+div.flex.items-center.flex-wrap.text-xs:has(>span>b.ml-1){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;width:100%}
+div.flex.items-center.flex-wrap.text-xs:has(>span>b.ml-1)>span{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+div.flex.items-center.flex-wrap.text-xs:has(>span>b.ml-1)>span>b{margin-left:0!important}
+
+/* ---------- Sơ đồ phòng: thanh công cụ 1 hàng, vuốt ngang ---------- */
+div[class*="gap-2.5"][class*="max-md:flex-wrap"]:has(>div.inline-flex.h-9){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+div[class*="gap-2.5"][class*="max-md:flex-wrap"]:has(>div.inline-flex.h-9)>*{flex:none}
+
+/* =====================================================================
+   Biểu mẫu in — thiết kế riêng cho mobile
+   ===================================================================== */
+/* Danh sách biểu mẫu */
+.bm-h{margin:6px 2px 12px}.bm-h b{display:block;font-size:17px;font-weight:800;color:#14213d}.bm-h span{display:block;font-size:12.5px;color:#64748b;margin-top:3px;line-height:1.45}
+.bm-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-bottom:10px}
+.bm-row.empty{border-style:dashed;background:transparent}
+.bm-ic{width:44px;height:44px;border-radius:13px;background:#e6f6f9;color:#0f7c8c;display:grid;place-items:center;flex:none}
+.bm-row.empty .bm-ic{background:#eef2f7;color:#94a3b8}
+.bm-ic svg{width:22px;height:22px}
+.bm-m{flex:1;min-width:0}.bm-m b{display:block;font-size:14.5px;color:#14213d;line-height:1.3}.bm-m small{display:block;font-size:12px;color:#64748b;margin-top:2px}
+.bm-lg{display:flex;gap:6px;margin-top:8px}.bm-lg i{font-style:normal;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#eef2f7;color:#94a3b8}.bm-lg i.on{background:#dcfce7;color:#15803d}
+.bm-go{color:#94a3b8;flex:none;display:grid;place-items:center}.bm-go svg{width:20px;height:20px}
+.bm-add{flex:none;height:36px;padding:0 14px;border-radius:10px;background:#14213d;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:5px}.bm-add svg{width:15px;height:15px}
+
+/* Màn soạn thảo toàn màn hình */
+html.bm-html,body.bm-page{height:100%}
+body.bm-page{display:flex;flex-direction:column;overflow:hidden;background:#f6f9fb;position:relative;font-family:"Manrope Variable",Manrope,sans-serif}
+.bm-top{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid #e2e8f0;flex:none}
+.bm-top .back{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;color:#14213d;flex:none}.bm-top .back svg{width:22px;height:22px}
+.bm-ttl{flex:1;min-width:0}.bm-ttl b{display:block;font-size:15px;font-weight:800;color:#14213d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bm-ttl small{display:block;font-size:11.5px;color:#64748b}
+.bm-lang{display:flex;background:#eef2f7;border-radius:10px;padding:3px;flex:none}.bm-lang span{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;color:#64748b}.bm-lang .on{background:#fff;color:#14213d;box-shadow:0 1px 2px #0002}
+.bm-save{height:36px;padding:0 16px;border-radius:10px;background:#2bb3c6;color:#fff;font-weight:800;font-size:13px;border:0;flex:none}
+.bm-tabs{display:flex;background:#fff;border-bottom:1px solid #e2e8f0;padding:0 12px;flex:none}
+.bm-tabs span{flex:1;text-align:center;padding:11px 0;font-size:13.5px;font-weight:600;color:#64748b;border-bottom:2px solid transparent;margin-bottom:-1px}
+.bm-tabs .on{color:#0f7c8c;font-weight:800;border-bottom-color:#2bb3c6}
+.bm-canvas{flex:1;min-height:0;overflow:auto;padding:12px;background:#e8edf3}
+.bm-hint{display:flex;align-items:center;gap:6px;font-size:11.5px;white-space:nowrap;color:#64748b;margin:0 2px 8px}.bm-hint svg{width:14px;height:14px}
+.bm-paper{background:#fff;border-radius:4px;box-shadow:0 2px 10px #14213d26;padding:18px 14px 22px;font-size:10px;line-height:1.7;color:#111;position:relative}
+.bm-paper h4{text-align:center;font-size:12.5px;font-weight:800;margin:0 0 10px;letter-spacing:.02em}
+.bm-paper p{margin:8px 0 2px}.bm-paper ul{margin:2px 0 0;padding-left:14px}
+.bm-tbl{width:100%;border-collapse:collapse;font-size:9.5px;line-height:1.5}.bm-tbl td{border:1px solid #333;padding:4px 6px;vertical-align:top;width:50%}
+.tk{background:#d8f3f7;color:#0b6b78;border-radius:4px;padding:0 3px;font-weight:700;white-space:nowrap}
+.sel{outline:2px solid #2bb3c6;outline-offset:2px;border-radius:2px}
+.caret{display:inline-block;width:2px;height:12px;background:#2bb3c6;vertical-align:-2px;margin-left:1px}
+.bm-dock{background:#fff;border-top:1px solid #e2e8f0;padding:8px 10px 24px;display:flex;flex-direction:column;gap:8px;flex:none}
+.bm-quick{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:8px}
+.bm-quick button{height:44px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:800;color:#14213d;padding:0}
+.bm-quick button svg{width:17px;height:17px}.bm-quick .pri{background:#14213d;color:#fff;border-color:#14213d}
+.bm-tools{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.bm-tools>*{flex:none}
+.bm-tools .t{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;color:#334155}.bm-tools .t svg{width:20px;height:20px}.bm-tools .t.on{background:#e6f6f9;color:#0f7c8c}
+.bm-tools .dd{height:38px;padding:0 10px;border-radius:10px;background:#f1f5f9;display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#334155;margin:0 2px}.bm-tools .dd svg{width:14px;height:14px}
+.bm-tools .sp{width:1px;height:24px;background:#e2e8f0;margin:0 6px}
+
+/* Bảng chọn trường dữ liệu */
+.bm-scrim{position:absolute;inset:0;background:rgba(15,23,42,.45)}
+.bm-sheet{position:absolute;left:0;right:0;bottom:0;height:80%;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 30px #0004}
+.bm-sheet .grab{width:40px;height:4px;border-radius:9px;background:#cbd5e1;margin:8px auto 2px}
+.bm-sh-h{display:flex;align-items:center;gap:8px;padding:8px 16px 10px}.bm-sh-h b{flex:1;font-size:16px;font-weight:800;color:#14213d}.bm-sh-h .x{width:34px;height:34px;border-radius:10px;background:#f1f5f9;display:grid;place-items:center}.bm-sh-h .x svg{width:18px;height:18px}
+.bm-sh-s{margin:0 16px 4px;height:44px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;gap:8px;padding:0 12px;color:#94a3b8;font-size:14px}.bm-sh-s svg{width:18px;height:18px}
+.bm-sh-body{flex:1;min-height:0;overflow:auto;padding:0 16px 18px}
+.bm-g{font-size:11px;font-weight:800;letter-spacing:.08em;color:#64748b;margin:14px 0 8px}
+.bm-tk{display:grid;grid-template-columns:1fr;gap:6px}
+.bm-tk div{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #e2e8f0;border-radius:12px;min-width:0}
+.bm-tk b{font-size:13.5px;color:#14213d;line-height:1.25;white-space:nowrap}.bm-tk small{font-size:10.5px;color:#0f7c8c;font-weight:700;font-family:ui-monospace,Consolas,monospace;white-space:nowrap;line-height:1.3}
+.bm-tk .used{background:#f0fdf4;border-color:#bbf7d0}
+
+/* =====================================================================
+   Lịch phòng — bản gọn cho mobile (đề xuất): thấy nhiều ngày hơn, gom bộ lọc vào 1 nút
+   ===================================================================== */
+html.cal-html,body.cal{height:100%}
+body.cal{display:flex;flex-direction:column;overflow:hidden;background:#fff;position:relative;font-family:"Manrope Variable",Manrope,sans-serif}
+.cal-top{background:#fff;border-bottom:1px solid #e2e8f0;flex:none}
+.cal-tabs{display:flex;padding:0 12px}
+.cal-tabs span{flex:1;text-align:center;padding:11px 0;font-size:13.5px;font-weight:600;color:#64748b;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.cal-tabs .on{color:#0f7c8c;font-weight:800;border-bottom-color:#2bb3c6}
+.cal-bar{display:flex;gap:8px;padding:8px 12px 10px}
+.cal-range{flex:1;min-width:0;height:40px;border:1px solid #e2e8f0;border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13.5px;font-weight:700;color:#14213d;background:#fff;white-space:nowrap}
+.cal-range svg{width:16px;height:16px;color:#64748b;flex:none}.cal-range .ch{margin-left:auto}
+.cal-filter{height:40px;padding:0 14px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#14213d;flex:none;position:relative}
+.cal-filter svg{width:17px;height:17px;color:#0f7c8c}
+.cal-filter .dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:99px;background:#2bb3c6;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
+.cal-note{display:flex;align-items:center;gap:10px;padding:6px 14px;font-size:10.5px;color:#64748b;background:#f8fafc;border-bottom:1px solid #eef2f7;flex:none}
+.cal-note b{color:#14213d;font-weight:800}.cal-note i{font-style:normal;color:#94a3b8}
+.cal-scroll{flex:1;min-height:0;overflow:auto;background:#fff}
+table.cal-t{display:table!important;max-width:none!important;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:12px}
+.cal-t th,.cal-t td{padding:0;text-align:center;border-bottom:1px solid #f1f5f9}
+.cal-t col.l{width:76px}.cal-t col.d{width:40px}
+.cal-t thead th{position:sticky;top:0;z-index:3;background:#fff;height:48px;line-height:1.15;border-bottom:1px solid #e2e8f0;font-size:10px;font-weight:600;color:#94a3b8}
+.cal-t thead th b{display:block;font-size:14px;font-weight:800;color:#14213d;margin-top:1px}
+.cal-t thead th.td{background:#cffafe;color:#0e7490}.cal-t thead th.td b{color:#0e7490}
+.cal-t thead th.we{background:#fef3c7;color:#b45309}.cal-t thead th.we b{color:#b45309}
+.cal-t .lead{position:sticky;left:0;z-index:2;background:#fff;border-right:1px solid #e8edf3;text-align:left;padding:0 5px}
+.cal-t thead .lead{z-index:4;font-size:11px;font-weight:800;color:#14213d;vertical-align:middle}
+.cal-t tbody td{height:46px}
+.cal-t tbody td.we{background:#fffbeb}
+.cal-t tbody td b{display:block;font-size:12px;font-weight:700;color:#14213d;line-height:1.2}
+.cal-t tbody td i{display:block;font-style:normal;font-size:10px;font-weight:600;color:#94a3b8;line-height:1.2;margin-top:2px}
+.cal-t tbody .lead b{font-size:10.5px;letter-spacing:-.02em;font-weight:800;color:#14213d;line-height:1.15;word-break:normal;white-space:normal}
+.cal-t tbody .lead small{display:block;font-size:9.5px;color:#94a3b8;font-weight:600;margin-top:1px}
+.cal-t tr.rt td{height:34px;background:#f1f5f9;font-size:11px;font-weight:700;color:#475569;border-bottom:1px solid #e2e8f0}
+.cal-t tr.rt .lead{background:#f1f5f9;font-size:10px;font-weight:800;color:#14213d;line-height:1.15;border-right-color:#e2e8f0}
+.cal-t tr.one td{height:38px}
+.cal-t td.ed{background:#e6f6f9!important;box-shadow:inset 0 0 0 2px #2bb3c6;position:relative}
+.cal-t td.ed b{color:#0f7c8c}
+.cal-t td.ed:after{content:'';position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#f59e0b}
+.cal-save{display:flex;align-items:center;gap:10px;padding:10px 12px 22px;background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -4px 14px #14213d14;flex:none}
+.cal-save small{flex:1;font-size:12px;font-weight:700;color:#b45309}
+.cal-save button{height:40px;border-radius:11px;font-weight:800;font-size:13.5px;padding:0 16px;border:1px solid #e2e8f0;background:#fff;color:#14213d}
+.cal-save button.pri{background:#14213d;color:#fff;border-color:#14213d;padding:0 22px}
+/* bảng bộ lọc (lớp phủ) */
+.cal-scrim{position:absolute;inset:0;background:rgba(15,23,42,.45)}
+.fs{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 30px #0004}
+.fs .grab{width:40px;height:4px;border-radius:9px;background:#cbd5e1;margin:8px auto 2px}
+.fs-h{display:flex;align-items:center;padding:6px 18px 8px}.fs-h b{flex:1;font-size:17px;font-weight:800;color:#14213d}.fs-h span{font-size:13.5px;font-weight:700;color:#0f7c8c}
+.fs-body{flex:1;min-height:0;overflow:auto;padding:0 18px 6px}
+.fs-s{padding:12px 0 6px;border-top:1px solid #f1f5f9}.fs-s:first-child{border-top:0}
+.fs-t{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.fs-t b{font-size:14px;font-weight:800;color:#14213d}.fs-t em{font-style:normal;font-size:11.5px;color:#94a3b8;flex:1}.fs-t a{font-size:12px;font-weight:700;color:#64748b}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs span{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:99px;border:1px solid #e2e8f0;background:#fff;font-size:13px;font-weight:600;color:#475569}
+.chs span.on{background:#e6f6f9;border-color:#2bb3c6;color:#0f7c8c;font-weight:800}
+.chs span svg{width:14px;height:14px}
+.fs-f{padding:10px 18px 24px;border-top:1px solid #eef2f7;flex:none}
+.fs-f button{width:100%;height:48px;border-radius:13px;background:#14213d;color:#fff;font-weight:800;font-size:15px;border:0}
+
+/* bộ lọc dạng danh sách: mỗi mục một dòng; hộp vuông = chọn nhiều, nút tròn = chọn 1 */
+.acc{border-top:1px solid #eef2f7}.acc:first-child{border-top:0}
+.acc-h{display:flex;align-items:center;gap:8px;min-height:56px}
+.acc-h b{font-size:15px;font-weight:800;color:#14213d;white-space:nowrap}
+.acc-h .mode{font-size:10.5px;font-weight:800;color:#0f7c8c;background:#e6f6f9;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.acc-h .mode.one{color:#b45309;background:#fef3c7}
+.acc-h em{font-style:normal;font-size:12.5px;color:#64748b;flex:1;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-h svg{width:20px;height:20px;color:#94a3b8;flex:none}
+.acc.open .acc-h svg{transform:rotate(180deg)}
+.acc-tools{display:flex;gap:10px;font-size:13px;font-weight:700;padding:0 0 8px}.acc-tools a{color:#0f7c8c}.acc-tools a.m{color:#64748b}.acc-tools i{color:#cbd5e1;font-style:normal}
+.opts{padding-bottom:8px}
+.opt{display:flex;align-items:center;gap:14px;min-height:48px;border-top:1px solid #f1f5f9;font-size:15px;color:#14213d}
+.opt:first-child{border-top:0}
+.cbx{width:22px;height:22px;border-radius:7px;border:2px solid #cbd5e1;display:grid;place-items:center;flex:none;background:#fff}
+.cbx.on{background:#14213d;border-color:#14213d}.cbx svg{width:14px;height:14px;color:#fff}
+.rdb{width:22px;height:22px;border-radius:50%;border:2px solid #cbd5e1;flex:none;position:relative;background:#fff}
+.rdb.on{border-color:#14213d}.rdb.on:after{content:'';position:absolute;inset:4px;border-radius:50%;background:#14213d}
+
+/* Lịch phòng gọn: dòng tên hạng phòng đầy đủ, dính trái khi cuộn ngang */
+.cal-t tr.rn td{height:30px;background:#e8eef5;text-align:left;padding:0;border-bottom:0}
+.cal-t tr.rn .rnm{position:sticky;left:10px;display:inline-block;font-size:12px;font-weight:800;color:#14213d;white-space:nowrap}
+.cal-t tr.rn .rnm small{font-size:11px;font-weight:600;color:#64748b}
+.cal-t tr.rt .lead{font-size:10px;font-weight:700;color:#64748b;white-space:nowrap}
+.cal-t tbody .lead small{white-space:nowrap}
+.cal-t tbody .lead b{white-space:nowrap}
+
+/* =====================================================================
+   Tài chính › Dòng tiền (Cấu hình · Quỹ tiền mặt · Quỹ tiền gửi · Báo cáo)
+   ===================================================================== */
+/* tab con không thụt lề: bản Web thụt 20px để thẳng chữ với tab dạng bo; ở mobile hai hàng tab gạch chân cùng căn lề */
+div[class*="pl-5"]>div.flex.border-b.border-slate-200.mb-4{padding-left:0!important}
+
+/* bộ lọc: lưới 2 cột — ô ngắn (Loại phiếu | Tìm kiếm, Trạng thái | Tìm kiếm) cạnh nhau, 2 nút chung 1 hàng chia đều */
+.m-flt{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;align-items:end}
+.m-flt>*{grid-column:1/-1;width:auto!important;min-width:0!important}
+.m-flt>div.w-36,.m-flt>div.w-48,.m-flt>div.flex-1:not(:empty){grid-column:auto}
+.m-flt>div.flex-1:empty{display:none}
+.m-btns{grid-column:1/-1;display:flex;gap:10px}
+.m-btns>button{flex:1 1 0;width:auto!important;min-width:0;white-space:nowrap;padding-left:8px!important;padding-right:8px!important}
+
+/* bảng nhập (modal): nút chọn loại chia đôi đầy hàng; Bỏ qua / Lưu chia đều */
+div.fixed.inset-0 div.inline-flex.bg-slate-100.rounded-lg{display:flex!important;width:100%}
+div.fixed.inset-0 div.inline-flex.bg-slate-100.rounded-lg>button{flex:1}
+div.fixed.inset-0 div.flex.justify-end.gap-2>button{flex:1 1 0}
+
+/* Nâng cấp gói › Hoàn tất: tiêu đề thẻ thành công nằm 1 hàng */
+div.text-center>h2.font-serif.text-2xl{font-size:18px;white-space:nowrap}
+
+/* =====================================================================
+   Kho › Cấu hình (Kho · Nhà cung cấp · Nguyên vật liệu)
+   ===================================================================== */
+/* 3 tab dạng gạch chân (bản Web: ô bo viền trắng, tab đang chọn nền xanh nhạt) */
+div.inline-flex.bg-white.border.rounded-xl.p-1.mb-6:has(>button>svg[class*="max-md:hidden"]){display:flex!important;background:transparent!important;border:0!important;border-bottom:1px solid #e2e8f0!important;border-radius:0!important;padding:0!important;margin-bottom:16px!important}
+div.inline-flex.bg-white.border.rounded-xl.p-1.mb-6:has(>button>svg[class*="max-md:hidden"])>button{background:transparent!important;border-radius:0!important;border-bottom:2px solid transparent;margin-bottom:-1px;padding:11px 4px!important;color:#64748b!important;font-weight:600;font-size:13px!important;white-space:nowrap}
+div.inline-flex.bg-white.border.rounded-xl.p-1.mb-6:has(>button>svg[class*="max-md:hidden"])>button[class*="bg-brand/10"]{color:#0f7c8c!important;border-bottom-color:#2bb3c6;font-weight:800}
+
+/* Nhà cung cấp: ô Mã hẹp lại, ô Tên rộng hơn để đọc đủ tên */
+.m-ncc-id{grid-template-columns:118px minmax(0,1fr)!important;gap:12px!important}
+
+/* =====================================================================
+   Lễ tân › Chi tiết đặt phòng (bản Web mới)
+   ===================================================================== */
+/* thanh đầu: Đóng · Phòng · Thanh toán · Giao việc · 4 biểu tượng nằm 1 hàng */
+div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"]{gap:10px!important;padding-left:12px!important;padding-right:6px!important}
+div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"]>button.h-14{white-space:nowrap;font-size:13.5px!important}
+div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"] div.border-l{padding-left:4px!important}
+div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"] div.border-l>button{width:30px!important;min-width:0!important;padding:0!important}
+/* Chi tiết đặt phòng › Thanh toán: Thu tiền / Hoàn tiền / QR Code đủ 3 cột trên 1 hàng (CSS Web thu về 2 cột) */
+div.grid.grid-cols-3.rounded-lg.border{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+
+/* Bán hàng tại quầy: nhóm dịch vụ (F&B / Giặt ủi / Dịch vụ khác) nằm 1 hàng, chia đều, vuốt ngang nếu nhiều */
+div[class*="md:hidden"].grid.grid-cols-4:has(>button.rounded-xl){display:flex!important;overflow-x:auto}
+div[class*="md:hidden"].grid.grid-cols-4:has(>button.rounded-xl)>button{flex:1 0 auto;white-space:nowrap;padding-left:14px!important;padding-right:14px!important}
+
+/* Tổng quan › Làm việc nhanh: tên liên kết hiện đủ trên 1 hàng */
+span.block.truncate[class*="text-[13px]"][class*="font-semibold"][class*="leading-snug"]{font-size:11.5px;letter-spacing:-.015em;text-overflow:clip}
+/* Buồng phòng: tên hạng phòng trong thẻ phòng hiện đủ */
+div.min-w-0>div.text-sm.text-slate-500.truncate{font-size:12px;text-overflow:clip}
+
+/* Bộ lọc: 2 nút chung 1 hàng, rộng theo chữ rồi chia đều phần dư (không tràn khi nhãn dài) */
+.m-btns>button{flex:1 1 auto!important;font-size:13.5px!important;padding-left:12px!important;padding-right:12px!important}
+.m-btns>button svg{flex:none}
+
+/* Thuế / Phí: dòng công thức tính (… − Chiết khấu) × (1 − VAT) nằm 1 hàng */
+div:has(>div>button.px-2.py-0\.5.rounded.border)>div.text-slate-500{font-size:11px;white-space:nowrap;letter-spacing:-.01em}
+
+/* =====================================================================
+   Chi tiết đặt phòng — phương án B (gọn hơn): hàng 1 = Đóng + biểu tượng, hàng 2 = 3 tab chia đều;
+   tab Thanh toán: tóm tắt & ô thu tiền lên trước, bảng chi tiết hoá đơn xuống sau, bỏ khối Nguồn tiền
+   ===================================================================== */
+.m-alt div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"]{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0!important;padding:0 8px 0 12px!important}
+.m-alt div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"]>button[title="Đóng"]{grid-row:1;grid-column:1;justify-self:start;height:52px}
+.m-alt div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"]>div.flex-1{display:none}
+.m-alt div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"]>div.border-l{grid-row:1;grid-column:2/4;justify-self:end;border:0!important;padding:0!important;height:52px;gap:4px}
+.m-alt div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"] div.border-l>button{width:38px!important}
+.m-alt div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"]>button.h-14{grid-row:2;height:46px;text-align:center;font-size:14px!important;margin:0 -12px;padding:0 12px}
+.m-alt div.flex.items-center.border-b.shrink-0[class*="max-md:gap-3"]>button.h-14:first-of-type{margin-left:-12px}
+.m-alt div:has(>div.p-6.border-l){display:flex!important;flex-direction:column}
+.m-alt div:has(>div.p-6.border-l)>div.border-l{order:-1;border-top:0!important;padding-bottom:8px!important}
+.m-alt div:has(>div.p-6.border-l)>div:not(.border-l){order:2;border-top:8px solid #f1f5f9}
+
+/* Chi tiết đặt phòng (gọn) › tab Phòng: nguồn khách xếp 2 cột, bỏ dòng chính sách giá lặp, mã đặt phòng 1 hàng */
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px 14px!important;padding:12px 14px!important}
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]>div:last-child{grid-column:1/-1}
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]>div>div:first-child{margin-bottom:0!important}
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]>div>div.h-9{height:30px}
+.m-alt div.flex.items-start.gap-3.text-sm>div.min-w-0>div.text-xs:nth-child(2){display:none}
+.m-alt div.text-xs.text-slate-400.break-all{font-size:11px;word-break:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Buồng phòng: bộ lọc xếp lại — tìm kiếm trên cùng; mỗi nhóm = nhãn + "Chọn tất cả" bên phải, chip 1 hàng vuốt ngang */
+.m-hk{display:block!important}
+.m-hk>label{display:block;width:100%!important;margin:0 0 14px!important}
+.m-hk-g+.m-hk-g{margin-top:14px}
+.m-hk-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.m-hk-h>span{margin:0!important;width:auto!important}
+.m-hk-all{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:#0f7c8c!important;font-weight:700;font-size:12.5px!important}
+.m-hk-s{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.m-hk-s>label{flex:1;min-width:0;margin:0!important;width:auto!important}
+.m-hk-rf{flex:none;width:44px;height:44px;padding:0!important;font-size:0!important;display:grid!important;place-items:center}
+.m-hk-rf svg{margin:0!important;width:18px;height:18px}
+.m-hk-s>*{order:0!important;margin-left:0!important}
+.m-hk-s>.m-hk-rf{order:1!important;height:44px!important;min-height:0!important;line-height:0;align-self:center}
+
+/* =====================================================================
+   Quẹt trái để hiện tác vụ (Sửa / Xoá / In …): thẻ gọn, không còn nút trên màn
+   ===================================================================== */
+.sw{position:relative;overflow:hidden;border-radius:16px;touch-action:pan-y}
+.sw-a{position:absolute;top:0;right:0;bottom:0;display:flex;gap:8px;padding-left:8px;box-sizing:border-box}
+.sw-t{flex:1 1 0;min-width:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11.5px;font-weight:800;line-height:1.1}
+.sw-t svg{width:20px!important;height:20px!important;flex:none}
+.sw-t.k-d{background:#fee2e2;color:#b91c1c}.sw-t.k-p{background:#e2e8f0;color:#334155}.sw-t.k-e{background:#dbeafe;color:#1d4ed8}.sw-t.k-c{background:#ccfbf1;color:#0f766e}
+.sw-c{position:relative;margin:0!important}
+.sw.open>.sw-c{transform:translateX(calc(var(--w)*-1))}
+.sw:not(.sw-row)>.sw-c:after{content:"";position:absolute;right:6px;top:50%;width:4px;height:30px;margin-top:-15px;border-radius:4px;background:#e2e8f0}
+.sw.sw-row{border-radius:0}.sw-row>.sw-c{border-bottom:1px solid #f1f5f9!important}.sw-row .sw-a{padding:6px 0 6px 8px}
+.sw:not(.open)>.sw-a{visibility:hidden}
+.sw-row>.sw-c{background-color:#fff}
+.sw-row>.sw-c[class*="bg-brand"]{background-color:#e6f6f9}
+
+/* Thẻ danh sách gọn (theo mẫu): tiêu đề + trạng thái, bên dưới 1 hàng chip "nhãn: giá trị" (bỏ ô trống) */
+.cp-card{padding:12px 14px!important}
+.cp-row{display:flex;gap:6px;margin-top:9px;overflow-x:auto;scrollbar-width:none}
+.cp-chip{flex:none;white-space:nowrap;background:#e6f6f9;color:#0f7c8c;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700}
+.cp-chip.cp-more{background:#f1f5f9;color:#64748b}
+/* Ô ghi chú: 1 dòng, tự cao thêm khi nhập */
+textarea.field[placeholder^="Ghi chú /"]{min-height:44px;height:44px;resize:none}
+
+/* Chi tiết đặt phòng (gọn) › khối nguồn khách: dạng danh sách — nhãn bên trái, giá trị / nút thêm bên phải, mỗi mục 1 hàng */
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]{grid-template-columns:1fr!important;gap:0!important;padding:2px 14px!important}
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;border-top:1px solid #e8edf3}
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]>div:first-child{border-top:0}
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]>div:last-child{grid-column:auto}
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]>div>div:first-child{margin:0!important;white-space:nowrap;flex:none}
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]>div>div.h-9{height:auto;justify-content:flex-end;text-align:right;min-width:0;flex:1}
+.m-alt div.grid.rounded-xl.bg-slate-50[class*="max-md:grid-cols-1"]>div>div.h-9>*{width:auto!important;text-align:right}
+
+/* Cập nhật hàng loạt: 7 ô T2…CN nằm 1 hàng, trượt ngang để xem hết (không gập thành 2 hàng) */
+.m-days{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;min-width:0}
+.m-days>*{flex:none;width:70px;min-width:0}
+
+
+/* Đồng bộ CMS › Kênh OTA kết nối: dải biểu tượng gọn (logo + tên + trạng thái), vuốt ngang — chứa được nhiều kênh, thấy khoảng 4–5 kênh mỗi lần */
+div.overflow-x-auto:has(>button.shrink-0.w-44){gap:8px!important}
+div.overflow-x-auto>button.shrink-0.w-44{width:84px!important;flex-direction:column;gap:6px!important;padding:10px 4px!important;text-align:center;justify-content:flex-start;border-radius:16px}
+div.overflow-x-auto>button.shrink-0.w-44>span.w-10{width:44px!important;height:44px!important;font-size:13px}
+div.overflow-x-auto>button.shrink-0.w-44>span.min-w-0{width:100%}
+div.overflow-x-auto>button.shrink-0.w-44 b{font-size:11.5px!important;letter-spacing:-.01em}
+div.overflow-x-auto>button.shrink-0.w-44{padding-left:2px!important;padding-right:2px!important}
+div.overflow-x-auto>button.shrink-0.w-44>span.min-w-0 span.text-xs{display:block;font-size:10px;white-space:nowrap}
+
+/* Đồng bộ CMS › Chọn kênh OTA: ô chọn (logo + tên + trạng thái) + nút tìm; bấm mở bảng danh sách có ô tìm kiếm */
+.ch-bar{display:flex;gap:10px;align-items:stretch}
+.ch-sel{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#fff;border:1.5px solid #14213d;text-align:left}
+.ch-av span.w-10{width:40px!important;height:40px!important;font-size:12px}
+.ch-t{flex:1;min-width:0}.ch-t b{display:block;font-size:14.5px;font-weight:800;color:#14213d}.ch-t small{display:block;font-size:12px;color:#94a3b8;margin-top:1px}
+.ch-sel>svg{width:20px;height:20px;color:#64748b;flex:none}
+.ch-s{flex:none;width:56px;border-radius:16px;background:#fff;border:1px solid #e2e8f0;display:grid;place-items:center;color:#14213d}.ch-s svg{width:22px;height:22px}
+/* bảng chọn kênh (lớp phủ) */
+.ch-scrim{position:fixed;inset:0;background:rgba(15,23,42,.45)}
+.ch-sheet{position:fixed;left:0;right:0;bottom:0;max-height:80%;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 30px #0004;font-family:"Manrope Variable",Manrope,sans-serif}
+.ch-sheet .g{display:block;width:40px;height:4px;border-radius:9px;background:#cbd5e1;margin:8px auto 2px}
+.ch-h{display:flex;align-items:center;padding:8px 18px 10px}.ch-h b{flex:1;font-size:17px;font-weight:800;color:#14213d}.ch-h .x{width:34px;height:34px;border-radius:10px;background:#f1f5f9;display:grid;place-items:center}.ch-h .x svg{width:18px;height:18px}
+.ch-q{margin:0 18px 6px;height:46px;border-radius:13px;background:#f1f5f9;display:flex;align-items:center;gap:10px;padding:0 14px;color:#94a3b8;font-size:14.5px}.ch-q svg{width:18px;height:18px;flex:none}.ch-q.on{background:#fff;border:1.5px solid #2bb3c6;color:#14213d}
+.ch-l{overflow:auto;padding:0 18px 22px}
+.ch-i{display:flex;align-items:center;gap:14px;min-height:62px;border-top:1px solid #f1f5f9}.ch-i:first-child{border-top:0}
+.ch-i .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.ch-i div{flex:1;min-width:0}.ch-i b{display:block;font-size:15px;font-weight:700;color:#14213d}.ch-i small{display:block;font-size:12px;color:#94a3b8;margin-top:1px}
+.ch-i .rd{width:22px;height:22px;border-radius:50%;border:2px solid #cbd5e1;flex:none;position:relative}.ch-i.on .rd{border-color:#14213d}.ch-i.on .rd:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#14213d}
+.ch-i.on{background:#f8fafc;margin:0 -18px;padding:0 18px}
+.ch-none{padding:22px 0;text-align:center;color:#94a3b8;font-size:13px}
+
+/* Đồng bộ CMS › thẻ chi tiết kênh: mềm hơn — bo lớn, bóng nhẹ, chấm trạng thái, nút Kết nối có biểu tượng */
+div.bg-white.border.rounded-xl.p-4.mt-2:has(>div>span.w-12){border-radius:18px;padding:14px 16px;border-color:#e6ecf2;box-shadow:0 2px 10px #14213d0d}
+div.bg-white.border.rounded-xl.p-4.mt-2>div>span.w-12{width:44px!important;height:44px!important;border-radius:14px;font-size:14px}
+div.bg-white.border.rounded-xl.p-4.mt-2 b.text-lg{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+div.bg-white.border.rounded-xl.p-4.mt-2 span.border.bg-green-50{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:99px;padding:3px 9px 3px 8px;font-size:11px;font-weight:700;background:#e8f7ee;color:#15803d}
+div.bg-white.border.rounded-xl.p-4.mt-2 span.border.bg-green-50:before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e}
+div.bg-white.border.rounded-xl.p-4.mt-2 div.text-sm.text-slate-500{display:flex;align-items:center;gap:6px;font-size:12.5px;margin-top:2px}
+div.bg-white.border.rounded-xl.p-4.mt-2 div.text-sm.text-slate-500:before{content:"";width:7px;height:7px;border-radius:50%;background:#cbd5e1;flex:none}
+div.bg-white.border.rounded-xl.p-4.mt-2 div.border-t{border-color:#eef2f6;margin-top:14px;padding-top:14px}
+div.bg-white.border.rounded-xl.p-4.mt-2 div.border-t>button.bg-ink{height:44px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 14px #14213d29}
+div.bg-white.border.rounded-xl.p-4.mt-2 div.border-t>button.bg-ink:before{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Ghi chú đặt phòng (dài): nhãn trên, nội dung căn trái, gọn 2 dòng + "Xem thêm" */
+.m-note{display:block!important;padding-top:12px!important;padding-bottom:12px!important}
+.m-note>span.text-slate-500{display:block;font-size:12px;margin-bottom:4px}
+.m-note>span.font-medium{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left!important;font-size:13px;font-weight:500;line-height:1.45;color:#334155}
+.m-note-more{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:#0f7c8c}
+
+/* Chữ xuống dòng: tránh dòng cuối chỉ còn 1–2 từ ("cụt ngủn") — trình duyệt tự cân lại ngắt dòng */
+html{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+
+/* Cập nhật hàng loạt (bản gọn): ô nhập, ô tích, tab con */
+.cal-tabs.bk-sub{padding:0 12px;border-top:1px solid #f1f5f9}.cal-tabs.bk-sub span{padding:9px 0;font-size:12.5px}
+.bk-in{display:flex;align-items:center;justify-content:center;width:64px;height:34px;margin:0 auto;border:1px solid #d9e2ec;border-radius:9px;background:#fff;color:#94a3b8;font-size:13px;font-weight:700}
+.bk-in.on{background:#e6f6f9;border-color:#2bb3c6;color:#0f7c8c}
+.bk-ck{display:grid;place-items:center;width:24px;height:24px;margin:0 auto;border:2px solid #cbd5e1;border-radius:7px;background:#fff}
+.bk-ck.on{background:#14213d;border-color:#14213d}.bk-ck svg{width:14px;height:14px;color:#fff}
+.bk-add{display:inline-block;margin-left:10px;padding:5px 12px;border:1px dashed #94a3b8;border-radius:99px;font-size:11.5px;font-weight:700;color:#64748b;position:sticky;left:10px}
+.cal-t tr.one td.lead{position:static;border-right:0}

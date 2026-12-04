@@ -27,7 +27,7 @@ const METRICS = [['TIRN', 'Tổng số đêm phòng theo công suất thiết k�
 const tms = s => new Date(s).getTime(), NONSELL = []; // ponytail: NONSELL = phòng không kinh doanh (house use...), chưa có cấu hình nên để trống
 const NOW = new Date(), TODAY = ymd(NOW), at = (d, t) => new Date(`${d}T${t}`).getTime(), init = () => {
   const st = Object.fromEntries(ROOMS.map(r => [r.no, 'vacant']));
-  ['101', '104', '106', '107', '202', '203', '301', '305', '401', '403', '501', '601'].forEach(n => { st[n] = 'occupied'; }); st['102'] = 'dueout'; st['502'] = 'dueout'; // trả phòng hôm nay
+  ['101', '104', '106', '107', '201', '202', '203', '208', '301', '305', '306', '401', '403', '406', '501', '601', '604'].forEach(n => { st[n] = 'occupied'; }); st['102'] = 'dueout'; st['502'] = 'dueout'; // trả phòng hôm nay
   ['206', '207', '302', '303', '402', '503'].forEach(n => { st[n] = 'unarrived'; }); ['204', '304', '405', '602'].forEach(n => { st[n] = 'reserved'; });
   st['105'] = 'checked'; ['103', '108', '404', '504', '603'].forEach(n => { st[n] = 'dirty'; }); return st; };
 // Trạng thái phòng của một ngày bất kỳ, suy từ đặt phòng + lịch bảo trì (mốc 12:00 trong ngày)
@@ -50,17 +50,20 @@ const GN = ['Trần Minh Anh', 'Lê Hoàng Nam', 'Phạm Thu Hà', 'Yan Xiao', '
   GPLAN = [['101', 2, 2, 'arr'], ['102', 3, 2, 'arr'], ['102', -4, 2, 'out'], ['103', -3, 3, 'out'], ['103', 2, 2, 'arr'], ['104', -1, 3, 'in'], ['104', 3, 2, 'arr'], ['105', -2, 2, 'out'], ['105', 1, 2, 'arr'], ['106', -2, 4, 'in'], ['106', 5, 2, 'arr'],
     ['201', -3, 2, 'out'], ['201', 2, 3, 'arr'], ['202', -1, 2, 'in'], ['202', 3, 2, 'arr'], ['203', -3, 5, 'in'], ['203', 7, 2, 'arr'], ['204', -3, 2, 'out'], ['204', 1, 2, 'arr'], ['205', -6, 2, 'out'], ['206', 0, 2, 'arr'], ['206', 4, 2, 'arr'],
     ['301', -2, 3, 'in'], ['301', 5, 2, 'arr'], ['302', 0, 1, 'arr'], ['302', 3, 2, 'arr'], ['303', 0, 2, 'arr'], ['304', -3, 2, 'out'], ['304', 1, 3, 'arr'], ['401', -1, 4, 'in'], ['402', 0, 3, 'arr'], ['403', -4, 5, 'in'], ['404', -2, 1, 'out'], ['404', 2, 2, 'arr']];
-// lấp kín tháng 12 (ngày +1..+31 tính từ hôm nay): mỗi phòng nối tiếp các đơn 1–4 đêm, cách nhau 0–1 đêm (phòng 205 đang bảo trì tới +2)
+// lấp kín từ đầu tháng tới +31 ngày: mỗi phòng nối tiếp các đơn 1–4 đêm vào mọi đêm còn trống, thỉnh thoảng chừa trống 2 đêm (1 ngày trống hẳn) để công suất ~90–95% (phòng 205 bảo trì tới +2)
 const rnd = (x, y) => ((x * 9301 + y * 49297 + 233280) % 233280) / 233280;
-const BLK = { 204: [10, 12], 304: [20, 21], 403: [27, 28] }; // khớp các lịch bảo trì tháng 12 trong maintStore
-ROOMS.forEach((rm, ri) => { let cur = Math.max(1, rm.no === '205' ? 3 : 0, ...GPLAN.filter(g => g[0] === rm.no).map(g => g[1] + g[2])), j = 0;
-  while (cur < 31) { const arr = cur + (rnd(j + 3, ri) < 0.3 ? 1 : 0), n = Math.min(1 + Math.floor(rnd(ri, j) * 4), 32 - arr); if (arr >= 31) break; const bl = BLK[rm.no]; if (bl && arr <= bl[1] && arr + n > bl[0]) { cur = bl[1] + 1; continue; } GPLAN.push([rm.no, arr, n, 'arr']); cur = arr + n; j++; } });
+const BLK = { 204: [10, 12], 304: [20, 21], 403: [27, 28], 205: [-9, 2] }; // khớp các lịch bảo trì trong maintStore
+const S0 = 1 - +TODAY.slice(8), dOff = d => Math.round((Date.parse(d) - Date.parse(TODAY)) / 864e5);
+ROOMS.forEach((rm, ri) => { const used = new Set(), bl = BLK[rm.no]; if (bl) for (let k = bl[0]; k <= bl[1]; k++) used.add(k);
+  BK0.filter(b => b.room === rm.no).forEach(b => { for (let k = dOff(b.arrD); k < dOff(b.depD); k++) used.add(k); }); GPLAN.filter(g => g[0] === rm.no).forEach(g => { for (let k = g[1]; k < g[1] + g[2]; k++) used.add(k); });
+  for (let i = S0; i < 31;) { if (used.has(i)) { i++; continue; } if (rnd(i + 40, ri + 7) < 0.12) { i += 2; continue; } let n = 1 + Math.floor(rnd(ri + 3, i + 40) * 4); while (n > 1 && (i + n > 32 || Array.from({ length: n }, (_, k) => i + k).some(k => used.has(k)))) n--; GPLAN.push([rm.no, i, n, i + n <= 0 ? 'out' : i <= 0 ? 'in' : 'arr']); for (let k = 0; k < n; k++) used.add(i + k); i += n; } });
 BK0.push(...GPLAN.map(([room, off, n, k], i) => {
   const type = ROOMS.find(x => x.no === room).type, est = GPRICE[type] * n, ota = i % 3 === 1 || i % 3 === 2 ? est : 0, dep = k === 'out' ? 0 : k === 'arr' ? Math.round(est * 0.2 / 1000) * 1000 : Math.round(est * 0.3 / 1000) * 1000, cash = k === 'out' ? est : ota ? 0 : dep;
   return { id: 'g' + i, room, code: `BH-${TODAY.slice(5, 7)}${TODAY.slice(8)}-${100 + i}`, guest: GN[i % GN.length], arrD: addDays(TODAY, off), arrT: i % 5 === 0 ? '10:00' : '14:00', depD: addDays(TODAY, off + n), depT: i % 3 === 0 ? '09:00' : '12:00', st: k === 'in' ? 'Đã nhận phòng' : k === 'out' ? 'Đã trả phòng' : 'Chờ nhận',
     owed: k === 'out' || ota ? 0 : est - cash, cash, bank: 0, ota, tip: 0, pays: cash ? [{ k: 'pay', m: 'Tiền mặt', amt: cash, at: new Date(Date.now() - 864e5).toLocaleString('vi-VN'), by: 'Lễ tân A', note: k === 'out' ? 'Thanh toán khi trả phòng' : 'Đặt cọc' }] : [],
     notes: i % 7 === 0 ? [{ t: 'Khách xin check-in sớm', by: 'Lễ tân A', at: new Date().toLocaleString('vi-VN') }] : [], ad: 1 + i % 2, kid: i % 5 === 0 ? 1 : 0, stays: 0, since: k === 'in' ? Date.now() - (2 + i % 20) * 3600000 : 0, kind: KIND_G[i % KIND_G.length], nat: GNAT[i % GNAT.length], phone: '09' + String(10000000 + i * 3711213).slice(0, 8),
     src: ota ? GSRC[1 + i % 2 === 1 ? 1 : 2] : GSRC[i % 2 ? 3 : 5], deposit: k === 'arr' ? dep : 0, rate: i % 2 ? 'STD · Giá đêm' : 'OFF T2-T6 · Giá ngày', uuid: `${(1e7 + i * 7919).toString(16)}-aa${i}-4b6d-a1c8-3d52e0f7b9${String(10 + i)}`, est }; }));
+BK0.forEach(b => { const p = b.room !== 'N/A' && BK0.find(x => x !== b && x.room === b.room && x.depD === b.arrD); if (p) b.arrT = p.depT; }); // đơn nối tiếp: nhận phòng ngay giờ khách trước trả, không hở giờ
 // lịch sử 2 năm (chỉ Tổng quan dùng) để có số liệu so sánh kỳ trước / cùng kỳ năm trước; mỗi phòng nối tiếp đơn đã trả tới trước đơn đầu tiên của BK0; năm trước thưa hơn
 export const BK_HIST = [];
 ROOMS.forEach((rm, ri) => { const first = Math.min(0, ...BK0.filter(b => b.room === rm.no).map(b => Math.round((Date.parse(b.arrD) - Date.parse(TODAY)) / 864e5))); let cur = -730, j = 0;
