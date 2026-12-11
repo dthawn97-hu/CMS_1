@@ -442,12 +442,56 @@ function Drawer({ dlg, onClose, st, bks, setBks, setSt }) {
         <button type="button" disabled={!today} title={today ? '' : 'Chỉ nhận phòng được khi check-in là hôm nay'} className="px-5 h-11 rounded-lg bg-brand-dark text-white font-semibold disabled:opacity-40" onClick={() => save(true)}>Nhận phòng</button></>}</div></div></div>;
 }
 
+/* Wizard nhận phòng: Phòng → Giấy tờ → Đặt cọc → Xác nhận */
+const CI_NATS = [['Việt Nam', '🇻🇳'], ['Trung Quốc', '🇨🇳'], ['Hàn Quốc', '🇰🇷'], ['Nhật Bản', '🇯🇵'], ['Mỹ', '🇺🇸'], ['Pháp', '🇫🇷'], ['Úc', '🇦🇺'], ['Anh', '🇬🇧'], ['Đức', '🇩🇪'], ['Thái Lan', '🇹🇭'], ['Khác', '🌐']];
+// OCR chạy ngay trên trình duyệt (tesseract.js, tải dữ liệu tiếng Việt lần đầu); đọc theo mẫu CCCD/CMND/Hộ chiếu
+// ponytail: regex theo mẫu giấy tờ VN, ảnh mờ có thể đọc sai — lễ tân sửa tay; dùng dịch vụ OCR chuyên dụng khi cần chính xác hơn
+const parseDoc = t => {
+  const u = t.toUpperCase(), out = {}, num = u.replace(/[OD](?=\d)|(?<=\d)[OD]/g, '0'), n12 = num.match(/\b\d{12}\b/), n9 = num.match(/\b\d{9}\b/), pp = u.match(/\b[A-Z]\d{7,8}\b/);
+  if (n12) Object.assign(out, { docType: 'CCCD', docNo: n12[0], nat: 'Việt Nam' });
+  else if (/CĂN CƯỚC|CAN CUOC/.test(u) && n9) Object.assign(out, { docType: 'CCCD', docNo: n9[0], nat: 'Việt Nam' });
+  else if (n9 && /CHỨNG MINH|CHUNG MINH/.test(u)) Object.assign(out, { docType: 'CMND', docNo: n9[0], nat: 'Việt Nam' });
+  else if (pp && /PASSPORT|HỘ CHIẾU|P</.test(u)) Object.assign(out, { docType: 'Hộ chiếu', docNo: pp[0] });
+  else if (n9) Object.assign(out, { docType: 'CMND', docNo: n9[0], nat: 'Việt Nam' });
+  const D = /(\d{2})[\/.\-\s](\d{2})[\/.\-\s](\d{4})/g, all = [...t.matchAll(D)], near = t.match(/(?:sinh|birth)[^\d]{0,30}(\d{2})[\/.\-\s](\d{2})[\/.\-\s](\d{4})/i), m = near || all[0];
+  if (m) { const [, d, mo, y] = m; if (+mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31) out.dob = `${y}-${mo}-${d}`; }
+  return out; };
+function CheckInModal({ b, onClose, onDone }) {
+  const [step, setStep] = useState(0), [doc, setDoc] = useState({ nat: CI_NATS.some(n => n[0] === b.nat) ? b.nat : 'Việt Nam', docType: 'CCCD', docNo: '', dob: '' }), [dep, setDep] = useState(''), [pay, setPay] = useState('Tiền mặt');
+  const hasRoom = b.room !== 'N/A', nights = Math.max(1, Math.round((new Date(b.depD) - new Date(b.arrD)) / 864e5)), T = ['Phòng', 'Giấy tờ', 'Đặt cọc', 'Xác nhận'], last = step === 3;
+  const row = ([k, v]) => <div key={k} className="flex justify-between gap-6"><dt className="text-slate-500">{k}</dt><dd className="font-semibold text-ink text-right">{v}</dd></div>;
+  const base = [['Check-in', b.arrD], ['Check-out', b.depD], ['Số đêm', `${nights} đêm`]];
+  const [busy, setBusy] = useState(false);
+  const scan = async e => { const file = e.target.files[0]; e.target.value = ''; if (!file) return; setBusy(true);
+    try { const { recognize } = await import('tesseract.js'), { data } = await recognize(file, 'vie+eng'), r = parseDoc(data.text); if (!r.docNo) toast('Không đọc được giấy tờ — thử ảnh rõ nét hơn hoặc nhập tay', true); else { setDoc(d => ({ ...d, ...r })); toast(`Đã đọc ${r.docType} ${r.docNo}`); } }
+    catch { toast('Không quét được ảnh — kiểm tra kết nối mạng rồi thử lại', true); } setBusy(false); };
+  const go = () => last ? onDone({ doc: { ...doc, docNo: doc.docNo.trim() }, dep: +dep || 0, pay }) : setStep(step + 1);
+  return <div className="fixed inset-0 z-50 grid place-items-center max-md:place-items-end bg-black/50 anim-fade" onMouseDown={e => e.target === e.currentTarget && onClose()}>
+    <div className="w-[600px] max-w-[92vw] max-md:!w-full max-md:!max-w-none max-md:rounded-b-none bg-white rounded-2xl shadow-2xl anim-pop overflow-hidden">
+      <div className="flex items-start justify-between px-6 pt-5 pb-4"><div><h3 className="text-lg font-semibold text-ink">Check-in</h3><div className="text-sm text-slate-400">{b.code} · {b.guest}</div></div><button type="button" title="Đóng" onClick={onClose}><X className="w-5 h-5 text-slate-500" /></button></div>
+      <div className="flex border-t border-b">{T.map((t, i) => <div key={t} className={`flex-1 text-center py-3 text-sm font-semibold border-b-2 -mb-px ${i === step ? 'border-brand text-brand-dark' : i < step ? 'border-green-500 text-green-600' : 'border-transparent text-slate-400'}`}>{t}</div>)}</div>
+      <div className="px-6 py-5 space-y-4 max-h-[60vh] overflow-y-auto"><div className="text-xs font-semibold tracking-wider text-slate-400">{['PHÂN CÔNG PHÒNG', 'GIẤY TỜ TÙY THÂN', 'ĐẶT CỌC', 'XÁC NHẬN CHECK-IN'][step]}</div>
+        {step === 0 && <dl className="rounded-xl border border-green-200 bg-green-50 p-5 space-y-3 text-sm">{[['Phòng đã xác nhận', hasRoom ? b.room : 'Chưa gán'], ...base].map(row)}</dl>}
+        {step === 1 && <><label className={`flex items-center justify-center gap-2 h-11 rounded-lg border border-dashed text-sm font-medium cursor-pointer hover:border-brand ${busy ? 'opacity-60 pointer-events-none' : ''}`}><ImagePlus className="w-4 h-4" />{busy ? 'Đang đọc giấy tờ…' : 'Quét giấy tờ (chụp / chọn ảnh)'}<input type="file" hidden accept="image/*" capture="environment" onChange={scan} /></label>
+          <Lbl l="Quốc tịch"><select className="field" value={doc.nat} onChange={e => setDoc({ ...doc, nat: e.target.value })}>{CI_NATS.map(([n, f]) => <option key={n} value={n}>{f} {n}</option>)}</select></Lbl>
+          <Lbl l="Loại giấy tờ"><select className="field" value={doc.docType} onChange={e => setDoc({ ...doc, docType: e.target.value })}>{['CCCD', 'CMND', 'Hộ chiếu'].map(n => <option key={n}>{n}</option>)}</select></Lbl>
+          <Lbl l="Số giấy tờ"><input className="field" placeholder="012345678901" value={doc.docNo} onChange={e => setDoc({ ...doc, docNo: e.target.value })} /></Lbl>
+          <Lbl l="Ngày sinh (tuỳ chọn)"><input type="date" className="field" value={doc.dob} onChange={e => setDoc({ ...doc, dob: e.target.value })} /></Lbl><p className="text-xs text-slate-400">Bỏ qua bước này nếu chưa có giấy tờ.</p></>}
+        {step === 2 && <><Lbl l="Số tiền cọc (VND)"><input inputMode="numeric" className="field" placeholder="0 (bỏ qua nếu không cọc)" value={dep ? money(+dep) : ''} onChange={e => setDep(e.target.value.replace(/\D/g, ''))} /></Lbl>
+          <Lbl l="Hình thức thanh toán"><select className="field" value={pay} onChange={e => setPay(e.target.value)}>{['Tiền mặt', 'Chuyển khoản', 'Thẻ', 'VNPay', 'MoMo'].map(n => <option key={n}>{n}</option>)}</select></Lbl></>}
+        {step === 3 && <><dl className="rounded-xl border p-5 space-y-3 text-sm">{[['Khách', b.guest], ['Phòng', hasRoom ? b.room : 'Chưa gán'], ...base, ['Giá/đêm', vnd(Math.round((b.est || 0) / nights))], ...(doc.docNo.trim() ? [['Giấy tờ', `${doc.docType} ${doc.docNo.trim()}`]] : []), ...(+dep ? [['Đặt cọc', `${vnd(+dep)} (${pay})`]] : [])].map(row)}</dl>
+          <p className="rounded-xl border border-green-200 bg-green-50 text-green-700 text-sm px-4 py-3">Nhấn “Xác nhận” để check-in, mở folio và ghi nhận đặt cọc (nếu có).</p></>}
+        {!hasRoom && step === 0 && <p className="text-sm text-red-600">Đơn chưa được gán phòng — hãy gán phòng trước khi nhận phòng.</p>}</div>
+      <div className="flex gap-3 px-6 py-4 border-t"><button type="button" className="flex-1 h-11 rounded-lg border font-medium" onClick={() => step ? setStep(step - 1) : onClose()}>{step ? 'Quay lại' : 'Huỷ'}</button>
+        <button type="button" disabled={!hasRoom} className={`flex-1 h-11 rounded-lg text-white font-semibold disabled:opacity-40 ${last ? 'bg-green-600' : 'bg-brand-dark'}`} onClick={go}>{last ? 'Xác nhận check-in' : 'Tiếp theo'}</button></div></div></div>;
+}
+
 /* ---------------- Front Desk ---------------- */
 // ponytail: công suất theo giờ hôm nay là số mẫu (đường cong quanh 15h); nối API khi có PMS
 const OccToday = ({ st }) => { const o = Object.values(st).filter(x => x === 'occupied').length / ROOMS.length * 100, hr = new Date().getHours(), v = Array.from({ length: 24 }, (_, h) => Math.min(100, o * (0.8 + 0.5 * Math.exp(-(((h - 15) / 5) ** 2))))), mx = Math.max(...v, 1), pt = v.map((y, h) => (h / 23 * 100).toFixed(1) + ',' + (46 - y / mx * 40).toFixed(1)).join(' ');
   return <Card className="p-4 lg:p-5 mb-4"><div className="font-semibold text-ink">Tình hình kinh doanh</div><svg viewBox="0 0 100 50" preserveAspectRatio="none" className="w-full h-20 mt-2"><defs><linearGradient id="occg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7cc4ec" stopOpacity=".7" /><stop offset="1" stopColor="#7cc4ec" stopOpacity="0" /></linearGradient></defs><polygon points={pt + ' 100,50 0,50'} fill="url(#occg)" /><polyline points={pt} fill="none" stroke="#1e4fa3" strokeWidth="1" vectorEffect="non-scaling-stroke" /><line x1={hr / 23 * 100} x2={hr / 23 * 100} y1="0" y2="50" stroke="#dc2626" strokeWidth="1" vectorEffect="non-scaling-stroke" /></svg></Card>; };
 export default function FrontDesk({ start = 'today', rooms }) {
-  const [sp0] = useSearchParams(), [q, setQ] = useState(''), [flash, setFlash] = useState(null), [focus, setFocus] = useState(null), [sfo, setSfo] = useState(false), [tab, setTab] = useState(sp0.get('tab') || start), [d, setD] = useState(TODAY), [view, setView] = useState('day'), { db } = useDB(), [st0, setSt] = useState(init), [hk, setHk] = useState(() => ({ '103': 'Bẩn' })), [bks, setBks] = useState(BK0), [dlg, setDlg] = useState(null), [mnt, setMnt] = useState(null), { blocks: mb0 } = useMaint(), nowMs = Date.now(), st = { ...st0, ...Object.fromEntries(mb0.filter(k => !k.done && tms(k.from) <= nowMs && tms(k.to) > nowMs).map(k => [k.room, 'maint'])) }; // phòng đang trong lịch bảo trì = 'maint'
+  const [sp0] = useSearchParams(), [q, setQ] = useState(''), [flash, setFlash] = useState(null), [focus, setFocus] = useState(null), [sfo, setSfo] = useState(false), [tab, setTab] = useState(sp0.get('tab') || start), [d, setD] = useState(TODAY), [view, setView] = useState('day'), { db } = useDB(), [st0, setSt] = useState(init), [hk, setHk] = useState(() => ({ '103': 'Bẩn' })), [bks, setBks] = useState(BK0), [dlg, setDlg] = useState(null), [ciB, setCiB] = useState(null), [mnt, setMnt] = useState(null), { blocks: mb0 } = useMaint(), nowMs = Date.now(), st = { ...st0, ...Object.fromEntries(mb0.filter(k => !k.done && tms(k.from) <= nowMs && tms(k.to) > nowMs).map(k => [k.room, 'maint'])) }; // phòng đang trong lịch bảo trì = 'maint'
   // hoàn tiền đã được quản lý duyệt → ghi vào đặt phòng (mỗi yêu cầu một lần mỗi lần mở màn này)
   const [fin] = useFin(), done = useRef(new Set());
   useEffect(() => { fin.requests.filter(q => q.kind === 'refund' && q.status === 'Đã duyệt' && !done.current.has(q.id)).forEach(q => { done.current.add(q.id); const { id, method, amt, note } = q.p, key = method === 'Tiền mặt' ? 'cash' : 'bank'; setBks(x => x.map(y => y.id === id ? { ...y, [key]: y[key] - amt, owed: y.owed + amt, pays: [...(y.pays || []), { k: 'refund', m: method, amt, note, at: q.at2, by: q.by2 }] } : y)); }); }, [fin.requests]);
@@ -462,7 +506,8 @@ export default function FrontDesk({ start = 'today', rooms }) {
     hk: (no, v) => { setHk(x => ({ ...x, [no]: v })); if (['vacant', 'dirty'].includes(st0[no])) setSt(x => ({ ...x, [no]: v === 'Bẩn' ? 'dirty' : 'vacant' })); toast(`Phòng ${no}: ${v}`); },
     set: (no, s) => { setSt(x => ({ ...x, [no]: s })); if (s === 'dirty') setHk(x => ({ ...x, [no]: 'Bẩn' })); if (s === 'vacant') setHk(x => ({ ...x, [no]: 'Sạch' })); toast('Đã cập nhật phòng ' + no); },
     free: no => { setSt(x => ({ ...x, [no]: 'dirty' })); toast(`Đã trả phòng ${no}`); },
-    checkIn: async b => { if (!(await ask(`Nhận phòng ${b.room} cho ${b.guest}?`, { title: 'Nhận phòng', ok: 'Nhận phòng' }))) return; setBks(x => x.map(y => y.id === b.id ? { ...y, st: 'Đã nhận phòng', since: Date.now() } : y)); roomOf(b) && setSt(x => ({ ...x, [b.room]: 'occupied' })); toast(`Đã nhận phòng ${b.room}`); },
+    checkIn: b => setCiB(b.id),
+    doCheckIn: (b, p) => { setBks(x => x.map(y => y.id === b.id ? { ...y, ...p.doc, st: 'Đã nhận phòng', since: Date.now(), deposit: (y.deposit || 0) + p.dep, pays: p.dep ? [...(y.pays || []), { k: 'pay', m: p.pay, amt: p.dep, note: 'Đặt cọc khi nhận phòng', at: new Date().toLocaleString('vi-VN'), by: db.account.ho_va_ten || 'Lễ tân' }] : y.pays } : y)); roomOf(b) && setSt(x => ({ ...x, [b.room]: 'occupied' })); toast(`Đã nhận phòng ${b.room}`); },
     checkOut: async b => { if (!(await ask(b.owed > 0 ? `${b.guest} còn nợ ${vnd(b.owed)}. Vẫn trả phòng?` : `Trả phòng ${b.room} của ${b.guest}?`, { title: 'Trả phòng', ok: 'Trả phòng' }))) return; setBks(x => x.map(y => y.id === b.id ? { ...y, st: 'Đã trả phòng', owed: 0, cash: y.cash + y.owed } : y)); setSt(x => ({ ...x, [b.room]: 'dirty' })); toast(`Đã trả phòng ${b.room}`); },
     resolve: async (id, i) => { const n = bks.find(y => y.id === id)?.notes[i]; if (!n) return; if (n.done) return toast(`Ghi chú đã được ${n.done.by} xử lý lúc ${n.done.at}`, true);
       if (!(await ask('Xác nhận bạn đã xử lý ghi chú này? Hệ thống sẽ lưu tên bạn và thời gian xử lý.', { title: 'Xác nhận xử lý', ok: 'Đã xử lý' }))) return;
@@ -490,6 +535,7 @@ export default function FrontDesk({ start = 'today', rooms }) {
     {tab === 'avail' && <Avail d={d} setD={setD} />}
     {tab === 'shift' && <Shift />}
     {focus && <Today focus={focus} onFocusEnd={() => setFocus(null)} bks={bks} st={st} ops={ops} />}
+    {ciB && <CheckInModal b={bks.find(x => x.id === ciB)} onClose={() => setCiB(null)} onDone={p => { ops.doCheckIn(bks.find(x => x.id === ciB), p); setCiB(null); }} />}
     {mnt && <MaintModal key={JSON.stringify(mnt)} init={mnt} rooms={ROOMS.map(r => r.no)} bks={bks} onClose={() => setMnt(null)} />}
     {dlg?.grp && <GroupDrawer onClose={() => setDlg(null)} onSave={() => setDlg(null)} />}
     {dlg && !dlg.grp && (dlg.ext ? <ExtendDrawer key={dlg.ext + dlg.co} b={bks.find(x => x.id === dlg.ext)} co0={dlg.co} bks={bks} onClose={() => setDlg(null)} onSave={p => { ops.edit(dlg.ext, p); setDlg(null); }} /> : <Drawer key={JSON.stringify(dlg)} dlg={dlg} onClose={() => setDlg(null)} st={st} bks={bks} setBks={setBks} setSt={setSt} />)}</div>;
