@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, Plus, Save, Trash2, X } from 'lucide-react';
 import { useDB } from '../store.jsx';
 import { useTaxes } from '../taxStore.js';
-import { Btn, Card, Select, Title, toast } from '../ui.jsx';
+import { Btn, Card, Select, Title, ask, toast } from '../ui.jsx';
 
 // ponytail: chỉ lưu trong state của trang (PMS chưa có backend) — nối API khi có PMS
 const ZONES = [['room', 'Tiền phòng & phụ thu', 'Doanh thu tiền phòng và phụ thu tiền phòng'], ['svc', 'Dịch vụ', 'Đèn bù, giặt là, minibar, dịch vụ phòng...'], ['total', 'Tổng hóa đơn', 'Áp dụng trên toàn bộ hóa đơn']];
@@ -21,7 +21,7 @@ export default function TaxSettings() {
   const setRate = (id, rate) => setTaxes(taxes.map(t => t.id === id ? { ...t, rate } : t));
   const drop = z => { if (drag && !zone[z].some(x => x.id === drag)) setZone({ ...zone, [z]: [...zone[z], { id: drag, after: true }] }); setDrag(null); };
   const patchZ = (z, id, p) => setZone({ ...zone, [z]: zone[z].map(x => x.id === id ? { ...x, ...p } : x) });
-  const delTax = id => { setTaxes(taxes.filter(t => t.id !== id)); setZone(Object.fromEntries(Object.entries(zone).map(([k, v]) => [k, v.filter(x => x.id !== id)]))); setRules(rules.filter(r => r.tax !== id)); };
+  const delTax = async id => { if (!(await ask(`Xoá loại thuế "${taxes.find(t => t.id === id)?.name}"? Các quy tắc đang dùng thuế này cũng bị xoá.`, { title: 'Xoá thuế?', ok: 'Xoá', danger: true }))) return; setTaxes(taxes.filter(t => t.id !== id)); setZone(Object.fromEntries(Object.entries(zone).map(([k, v]) => [k, v.filter(x => x.id !== id)]))); setRules(rules.filter(r => r.tax !== id)); };
   const move = (i, d) => { const a = [...rules], j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; setRules(a); };
   const formula = (z, t, after) => { const base = { room: 'Tiền phòng & phụ thu', svc: 'Dịch vụ', total: 'Tổng hóa đơn' }[z]; return `(${after ? `${base} − Chiết khấu` : base}) × (1 − ${label(t)})`; };
   const scope = r => [r.room && db.rooms.find(x => x.id === r.room)?.ten_phong_vi, r.ch && db.channels.find(x => x.id === r.ch)?.name].filter(Boolean).join(' · ') || 'Mặc định (tất cả)';

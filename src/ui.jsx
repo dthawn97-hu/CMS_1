@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Clock, ChevronDown, ChevronLeft, ChevronRight, Plus, Search, X } from 'lucide-react';
-import { EMPTY_TAX, useTaxes } from './taxStore.js';
+import { ArrowLeft, Clock, Hammer, ChevronDown, ChevronLeft, ChevronRight, Plus, Search, X } from 'lucide-react';
 
 /* ---------- toast ---------- */
 let pushToast = () => {};
@@ -37,42 +36,6 @@ export const Btn = ({ kind = 'dark', type = 'button', className = '', ...p }) =>
 // Trang danh sách: bỏ tiêu đề (giống Bán phòng), chỉ giữ nút hành động bên phải. Trang form dùng keep để giữ tiêu đề.
 // Tên trang nay hiện ở thanh trên cùng (theo menu đang chọn) nên Title chỉ còn giữ phần nút bên phải
 export const Title = ({ right }) => right ? <div className="flex justify-end mb-4 max-md:mb-3">{right}</div> : null;
-// Tick chọn thuế/phí có sẵn (từ Cấu hình Thuế/Phí) hoặc nhập thêm thuế/phí. value: { ids: string[], extra: { id, name, rate }[] }
-export const VatPick = ({ value, onChange, className = '' }) => {
-  const [taxes] = useTaxes();
-  const [adding, setAdding] = useState(false), [name, setName] = useState(''), [rate, setRate] = useState('');
-  const v = value && typeof value === 'object' ? value : EMPTY_TAX, ids = v.ids || [], extra = v.extra || [];
-  const toggle = id => onChange({ ids: ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id], extra });
-  const addExtra = () => {
-    const r = Math.min(100, Math.max(0, +rate || 0));
-    if (!(r > 0)) return toast('Nhập tỉ lệ % lớn hơn 0', true);
-    onChange({ ids, extra: [...extra, { id: 'x' + Date.now().toString(36), name: name.trim() || 'Thuế/phí khác', rate: r }] });
-    setName(''); setRate(''); setAdding(false);
-  };
-  const onKey = e => { if (e.key === 'Enter') { e.preventDefault(); addExtra(); } if (e.key === 'Escape') setAdding(false); };
-  return <div className={`space-y-2 ${className}`}>
-    <div className="flex flex-wrap items-center gap-2">
-      {taxes.map(t => {
-        const on = ids.includes(t.id);
-        return <label key={t.id} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm cursor-pointer select-none transition-colors ${on ? 'border-ink bg-ink/5 text-ink font-medium' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'}`}>
-          <input type="checkbox" className="rounded border-slate-300 text-ink focus:ring-0" checked={on} onChange={() => toggle(t.id)} />
-          <span>{t.name} {t.rate}%</span>
-        </label>;
-      })}
-      {extra.map(x => <span key={x.id} className="inline-flex items-center gap-1.5 rounded-lg border border-ink bg-ink/5 text-ink px-2.5 py-1.5 text-sm font-medium">
-        <span>{x.name} {x.rate}%</span>
-        <button type="button" title="Xoá" onClick={() => onChange({ ids, extra: extra.filter(y => y.id !== x.id) })} className="text-slate-400 hover:text-red-500"><X className="w-3.5 h-3.5" /></button>
-      </span>)}
-      {!adding && <button type="button" onClick={() => setAdding(true)} className="inline-flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2.5 py-1.5 text-sm text-slate-600 hover:border-ink hover:text-ink"><Plus className="w-3.5 h-3.5" />Thêm thuế/phí</button>}
-    </div>
-    {adding && <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-slate-50 p-2">
-      <input autoFocus className="field !py-1.5 !h-9 flex-1 min-w-[130px]" placeholder="Tên thuế/phí (mặc định: Thuế/phí khác)" value={name} onChange={e => setName(e.target.value)} onKeyDown={onKey} />
-      <label className="relative"><input type="number" min="0" max="100" step="0.5" className="field !py-1.5 !h-9 !w-24 !pr-6 text-right" placeholder="%" value={rate} onChange={e => setRate(e.target.value)} onKeyDown={onKey} /><span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">%</span></label>
-      <button type="button" onClick={addExtra} className="h-9 px-3 rounded-lg bg-ink text-white text-sm font-semibold">Thêm</button>
-      <button type="button" onClick={() => setAdding(false)} className="h-9 px-2.5 rounded-lg border bg-white text-sm text-slate-600">Huỷ</button>
-    </div>}
-  </div>;
-};
 export const Card = ({ className = '', ...p }) => <div {...p} className={`bg-white border border-slate-200 rounded-xl ${className}`} />;
 export const H2 = ({ children }) => <h3 className="font-serif font-bold text-ink text-base mb-3">{children}</h3>;
 export const Badge = ({ children }) => <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200">{children}</span>;
@@ -191,20 +154,25 @@ export function MobileDatePicker() {
       <div className="flex gap-2 mt-4 [&>button]:flex-1"><Btn kind="ghost" onClick={() => setSt(null)}>Huỷ</Btn><Btn disabled={bad(today)} onClick={() => set(today)}>Hôm nay</Btn></div></div></>, document.body);
 }
 
-/* Mọi <select> thường trên điện thoại: chặn danh sách mặc định của trình duyệt, mở bảng trượt từ đáy (đồng bộ với Select/MultiSelect) */
+/* Mọi <select> thường: chặn danh sách mặc định của trình duyệt. Điện thoại → bảng trượt từ đáy; máy tính → danh sách bo tròn ngay dưới ô (đồng bộ với Select/MultiSelect) */
 export function MobileSelectSheet() {
   const [st, setSt] = useState(null);
   useEffect(() => {
-    const h = e => { const el = e.target; if (!(el instanceof HTMLSelectElement) || el.multiple || el.disabled || !window.matchMedia('(max-width:767px)').matches) return;
+    const h = e => { const el = e.target; if (!(el instanceof HTMLSelectElement) || el.multiple || el.disabled) return;
       e.preventDefault(); e.stopPropagation(); el.blur();
       if (e.type === 'click') return;
       const lbl = el.closest('label, div')?.querySelector('.lbl, span.block, span');
-      setSt({ el, title: (lbl?.textContent || '').replace(/\s*\*\s*$/, '').trim().slice(0, 60), opts: [...el.options].map(o => ({ v: o.value, t: o.textContent, d: o.disabled })), v: el.value }); };
+      setSt({ el, rect: el.getBoundingClientRect(), mobile: window.matchMedia('(max-width:767px)').matches, title: (lbl?.textContent || '').replace(/\s*\*\s*$/, '').trim().slice(0, 60), opts: [...el.options].map(o => ({ v: o.value, t: o.textContent, d: o.disabled })), v: el.value }); };
     document.addEventListener('mousedown', h, true); document.addEventListener('click', h, true);
     return () => { document.removeEventListener('mousedown', h, true); document.removeEventListener('click', h, true); };
   }, []);
+  useEffect(() => { if (!st) return; const c = () => setSt(null), k = e => e.key === 'Escape' && c(); window.addEventListener('resize', c); window.addEventListener('keydown', k); return () => { window.removeEventListener('resize', c); window.removeEventListener('keydown', k); }; }, [st]);
   if (!st) return null;
   const pick = v => { Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(st.el, v); st.el.dispatchEvent(new Event('change', { bubbles: true })); setSt(null); };
+  if (!st.mobile) { const r = st.rect, below = window.innerHeight - r.bottom - 12, up = below < 200 && r.top > below, mh = Math.min(288, up ? r.top - 12 : below);
+    return createPortal(<><div className="fixed inset-0 z-[60]" onMouseDown={() => setSt(null)} onWheel={() => setSt(null)} />
+      <div className="fixed z-[61] overflow-y-auto rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl anim-drop" style={{ left: r.left, minWidth: r.width, maxHeight: mh, ...(up ? { bottom: window.innerHeight - r.top + 4 } : { top: r.bottom + 4 }) }}>
+        {st.opts.map(o => { const on = o.v === st.v; return <button key={o.v} type="button" disabled={o.d} onClick={() => pick(o.v)} className={`w-full flex items-center justify-between gap-4 px-4 py-2.5 text-[15px] text-left whitespace-nowrap hover:bg-slate-50 disabled:opacity-40 ${on ? 'text-brand-dark font-semibold bg-brand/5' : 'text-slate-700'}`}><span>{o.t}</span>{on && <span>✓</span>}</button>; })}</div></>, document.body); }
   return createPortal(<><div className="fixed inset-0 bg-black/40 z-[60] anim-fade" onClick={() => setSt(null)} />
     <div className="fixed inset-x-0 bottom-0 z-[61] max-h-[70vh] overflow-y-auto rounded-t-2xl bg-white p-3 pb-6 shadow-2xl anim-rise"><div className="mx-auto mb-2 h-1 w-10 rounded-full bg-slate-200" />{st.title && <div className="px-3 pb-2 text-sm font-semibold text-ink">{st.title}</div>}
       {st.opts.map(o => { const on = o.v === st.v; return <button key={o.v} type="button" disabled={o.d} onClick={() => pick(o.v)} className={`w-full flex items-center justify-between gap-3 px-3 py-3 rounded-xl text-[15px] text-left disabled:opacity-40 ${on ? 'bg-brand/10 text-brand-dark font-semibold' : 'text-slate-700'}`}><span>{o.t}</span>{on && <span>✓</span>}</button>; })}</div></>, document.body);
@@ -218,3 +186,5 @@ export function SheetTabs({ items, value, onChange }) {
       <div className="fixed inset-x-0 bottom-0 z-[61] max-h-[70vh] overflow-y-auto rounded-t-2xl bg-white p-3 pb-6 shadow-2xl anim-rise"><div className="mx-auto mb-2 h-1 w-10 rounded-full bg-slate-200" />
         {items.map(([k, l]) => { const on = k === value; return <button key={k} type="button" onClick={() => { onChange(k); setOpen(false); }} className={`w-full flex items-center justify-between gap-3 px-3 py-3.5 rounded-xl text-[15px] text-left ${on ? 'bg-brand/10 text-brand-dark font-semibold' : 'text-slate-700'}`}><span>{l}</span>{on && <span>✓</span>}</button>; })}</div></>, document.body)}</div>;
 }
+
+export const Soon = ({ t, bare }) => <>{!bare && <Title keep t={t} sub="Tính năng đang phát triển" />}<Card className="py-20 text-center"><div className="w-14 h-14 mx-auto rounded-2xl bg-brand/10 text-brand-dark grid place-items-center"><Hammer className="w-6 h-6" /></div><div className="mt-4 font-semibold text-ink">{bare ? t : 'Sắp ra mắt'}</div><div className="text-sm text-slate-400 mt-1">Tính năng đang được phát triển</div></Card></>;
