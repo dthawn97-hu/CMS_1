@@ -17,6 +17,8 @@ import { useBookingCfg } from '../bookingStore.js';
 import { GROUPS, SRC_TREE } from './RoomMapSettings.jsx';
 import { useCharges } from '../posStore.js';
 import { GroupDrawer } from './PmsLists.jsx';
+import { scanId } from '../idScan.js';
+import QrShare from './QrShare.jsx';
 import Detail from './FrontDeskDetail.jsx';
 import { Lbl, Modal, dmy, vnd } from './FinanceFunds.jsx';
 
@@ -44,7 +46,10 @@ const statusOn = (d, bks, blocks) => Object.fromEntries(ROOMS.map(({ no }) => {
   return [no, has(b => b.depD === addDays(d, -1)) ? 'dirty' : 'vacant']; }));
 const BK0 = [{ id: 'a', room: '101', code: 'BH-1110-007', guest: 'FEAT-1105-0009 Test Guest', arrD: TODAY, arrT: '14:00', depD: addDays(TODAY, 1), depT: '12:00', st: 'Đã nhận phòng', owed: 300000, cash: 500000, bank: 0, ota: 0, tip: 20000, pays: [{ k: 'pay', m: 'Tiền mặt', amt: 500000, at: new Date().toLocaleDateString('vi-VN') + ' 09:00', by: 'Lễ tân A', note: '' }], notes: [{ t: 'Khách xin phòng yên tĩnh, tầng cao', by: 'Lễ tân A', at: new Date().toLocaleDateString('vi-VN') + ' 09:10' }], ad: 1, kid: 0, stays: 0, since: Date.now() - 22 * 60000, kind: 'Cặp đôi', nat: 'Nhật Bản', phone: '', src: 'Trực tiếp', deposit: 0, rate: 'OFF T2-T6 · Giá ngày', uuid: '55757068-61a9-4db1-8e7a-b8faa9da544b', est: 220000 },
   { id: 'b', room: 'N/A', code: 'BH-1111-013', guest: 'QA BUG-1110-0008 noshow', arrD: TODAY, arrT: '14:00', depD: addDays(TODAY, 1), depT: '12:00', st: 'No-show', owed: 0, cash: 0, bank: 0, ota: 0, tip: 0, notes: [], ad: 1, kid: 0, stays: 0, since: 0 },
-  { id: 'c', room: '102', code: 'BH-1118-002', guest: 'Kha Bảo', arrD: addDays(TODAY, -1), arrT: '14:00', depD: TODAY, depT: '12:00', st: 'Đã nhận phòng', owed: 500000, cash: 100000, bank: 0, ota: 600000, tip: 30000, pays: [{ k: 'pay', m: 'Tiền mặt', amt: 100000, at: new Date(Date.now() - 864e5).toLocaleDateString('vi-VN') + ' 14:05', by: 'Lễ tân B', note: 'Đặt cọc' }, { k: 'pay', m: 'OTA thu hộ', amt: 600000, at: new Date(Date.now() - 864e5).toLocaleDateString('vi-VN') + ' 14:00', by: 'Hệ thống', note: '' }], notes: [], ad: 2, kid: 0, stays: 1, since: Date.now() - 20 * 3600000, kind: 'Một mình', nat: 'Việt Nam', phone: '0901234567', src: 'OTA · Booking.com', deposit: 100000, rate: 'STD · Giá đêm', uuid: '9c1f3e52-7a40-4b6d-a1c8-3d52e0f7b914', est: 600000 }];
+  { id: 'c', room: '102', code: 'BH-1118-002', guest: 'Kha Bảo', arrD: addDays(TODAY, -1), arrT: '14:00', depD: TODAY, depT: '12:00', st: 'Đã nhận phòng', owed: 500000, cash: 100000, bank: 0, ota: 600000, tip: 30000, pays: [{ k: 'pay', m: 'Tiền mặt', amt: 100000, at: new Date(Date.now() - 864e5).toLocaleDateString('vi-VN') + ' 14:05', by: 'Lễ tân B', note: 'Đặt cọc' }, { k: 'pay', m: 'OTA thu hộ', amt: 600000, at: new Date(Date.now() - 864e5).toLocaleDateString('vi-VN') + ' 14:00', by: 'Hệ thống', note: '' }], notes: [], ad: 2, kid: 0, stays: 1, since: Date.now() - 20 * 3600000, kind: 'Một mình', nat: 'Việt Nam', phone: '0901234567', src: 'OTA · Booking.com', deposit: 100000, rate: 'STD · Giá đêm', uuid: '9c1f3e52-7a40-4b6d-a1c8-3d52e0f7b914', est: 600000 },
+  // đơn thử chức năng QR / màn hình khách: [TEST] đang ở, còn nợ 520.000đ (tab Thanh toán → QR Code); [TEST] chờ nhận (Nhận phòng → Đặt cọc → Chuyển khoản)
+  { id: 'qa1', room: '107', code: 'BH-TEST-001', guest: '[TEST] QR Thanh toán', arrD: TODAY, arrT: '14:00', depD: addDays(TODAY, 2), depT: '12:00', st: 'Đã nhận phòng', owed: 520000, cash: 0, bank: 0, ota: 0, tip: 0, pays: [], deposit: 0, since: Date.now() - 36e5, uuid: 'qa-test-0001', notes: [], ad: 2, kid: 0, stays: 0, kind: 'Cặp đôi', nat: 'Việt Nam', phone: '0909000111', src: 'Trực tiếp', rate: 'STD · Giá đêm', est: 520000 },
+  { id: 'qa2', room: '108', code: 'BH-TEST-002', guest: '[TEST] Nhận phòng + cọc', arrD: TODAY, arrT: '14:00', depD: addDays(TODAY, 2), depT: '12:00', st: 'Chờ nhận', owed: 520000, cash: 0, bank: 0, ota: 0, tip: 0, pays: [], deposit: 0, since: 0, uuid: 'qa-test-0002', notes: [], ad: 2, kid: 0, stays: 0, kind: 'Cặp đôi', nat: 'Việt Nam', phone: '0909000111', src: 'Trực tiếp', rate: 'STD · Giá đêm', est: 520000 }];
 // ponytail: đặt phòng mẫu sinh từ bảng dưới để sơ đồ/lịch có dữ liệu đầy đủ — thay bằng API khi có PMS
 const KIND_G = ['Gia đình', 'Công tác', 'Nhóm', 'Một mình', 'Cặp đôi', 'Sự kiện', 'Khách nội địa'];
 const GN = ['Trần Minh Anh', 'Lê Hoàng Nam', 'Phạm Thu Hà', 'Yan Xiao', 'Di Tian', 'John Smith', 'Park Ji-min', 'Nguyễn Thị Lan', 'Võ Quốc Bảo', 'Emma Wilson', 'Hoàng Gia Huy', 'Sato Yuki', 'Lim Seo-yeon', 'Đặng Khánh Linh', 'Michael Brown', 'Vũ Thanh Tùng', 'Anna Müller', 'Bùi Quang Đạt', 'Ngô Mai Phương', 'Lee Min-ho'],
@@ -444,26 +449,14 @@ function Drawer({ dlg, onClose, st, bks, setBks, setSt }) {
 
 /* Wizard nhận phòng: Phòng → Giấy tờ → Đặt cọc → Xác nhận */
 const CI_NATS = [['Việt Nam', '🇻🇳'], ['Trung Quốc', '🇨🇳'], ['Hàn Quốc', '🇰🇷'], ['Nhật Bản', '🇯🇵'], ['Mỹ', '🇺🇸'], ['Pháp', '🇫🇷'], ['Úc', '🇦🇺'], ['Anh', '🇬🇧'], ['Đức', '🇩🇪'], ['Thái Lan', '🇹🇭'], ['Khác', '🌐']];
-// OCR chạy ngay trên trình duyệt (tesseract.js, tải dữ liệu tiếng Việt lần đầu); đọc theo mẫu CCCD/CMND/Hộ chiếu
-// ponytail: regex theo mẫu giấy tờ VN, ảnh mờ có thể đọc sai — lễ tân sửa tay; dùng dịch vụ OCR chuyên dụng khi cần chính xác hơn
-const parseDoc = t => {
-  const u = t.toUpperCase(), out = {}, num = u.replace(/[OD](?=\d)|(?<=\d)[OD]/g, '0'), n12 = num.match(/\b\d{12}\b/), n9 = num.match(/\b\d{9}\b/), pp = u.match(/\b[A-Z]\d{7,8}\b/);
-  if (n12) Object.assign(out, { docType: 'CCCD', docNo: n12[0], nat: 'Việt Nam' });
-  else if (/CĂN CƯỚC|CAN CUOC/.test(u) && n9) Object.assign(out, { docType: 'CCCD', docNo: n9[0], nat: 'Việt Nam' });
-  else if (n9 && /CHỨNG MINH|CHUNG MINH/.test(u)) Object.assign(out, { docType: 'CMND', docNo: n9[0], nat: 'Việt Nam' });
-  else if (pp && /PASSPORT|HỘ CHIẾU|P</.test(u)) Object.assign(out, { docType: 'Hộ chiếu', docNo: pp[0] });
-  else if (n9) Object.assign(out, { docType: 'CMND', docNo: n9[0], nat: 'Việt Nam' });
-  const D = /(\d{2})[\/.\-\s](\d{2})[\/.\-\s](\d{4})/g, all = [...t.matchAll(D)], near = t.match(/(?:sinh|birth)[^\d]{0,30}(\d{2})[\/.\-\s](\d{2})[\/.\-\s](\d{4})/i), m = near || all[0];
-  if (m) { const [, d, mo, y] = m; if (+mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31) out.dob = `${y}-${mo}-${d}`; }
-  return out; };
 function CheckInModal({ b, onClose, onDone }) {
-  const [step, setStep] = useState(0), [doc, setDoc] = useState({ nat: CI_NATS.some(n => n[0] === b.nat) ? b.nat : 'Việt Nam', docType: 'CCCD', docNo: '', dob: '' }), [dep, setDep] = useState(''), [pay, setPay] = useState('Tiền mặt');
+  const [step, setStep] = useState(0), [doc, setDoc] = useState({ nat: CI_NATS.some(n => n[0] === b.nat) ? b.nat : 'Việt Nam', docType: 'CCCD', docNo: '', dob: '', name: '', sex: '', prov: '', ward: '', addr: '', oldAddr: '' }), [dep, setDep] = useState(''), [pay, setPay] = useState('Tiền mặt');
   const hasRoom = b.room !== 'N/A', nights = Math.max(1, Math.round((new Date(b.depD) - new Date(b.arrD)) / 864e5)), T = ['Phòng', 'Giấy tờ', 'Đặt cọc', 'Xác nhận'], last = step === 3;
   const row = ([k, v]) => <div key={k} className="flex justify-between gap-6"><dt className="text-slate-500">{k}</dt><dd className="font-semibold text-ink text-right">{v}</dd></div>;
   const base = [['Check-in', b.arrD], ['Check-out', b.depD], ['Số đêm', `${nights} đêm`]];
   const [busy, setBusy] = useState(false);
   const scan = async e => { const file = e.target.files[0]; e.target.value = ''; if (!file) return; setBusy(true);
-    try { const { recognize } = await import('tesseract.js'), { data } = await recognize(file, 'vie+eng'), r = parseDoc(data.text); if (!r.docNo) toast('Không đọc được giấy tờ — thử ảnh rõ nét hơn hoặc nhập tay', true); else { setDoc(d => ({ ...d, ...r })); toast(`Đã đọc ${r.docType} ${r.docNo}`); } }
+    try { const r = await scanId(file); if (!r.docNo) toast('Không đọc được giấy tờ — thử ảnh rõ nét hơn (CCCD nên chụp mặt có mã QR) hoặc nhập tay', true); else { setDoc(d => ({ ...d, ...r, old: undefined })); toast(r.old ? 'Đã đọc giấy tờ — địa chỉ cũ đã quy đổi theo địa giới mới' : `Đã đọc ${r.docType} ${r.docNo}`); } }
     catch { toast('Không quét được ảnh — kiểm tra kết nối mạng rồi thử lại', true); } setBusy(false); };
   const go = () => last ? onDone({ doc: { ...doc, docNo: doc.docNo.trim() }, dep: +dep || 0, pay }) : setStep(step + 1);
   return <div className="fixed inset-0 z-50 grid place-items-center max-md:place-items-end bg-black/50 anim-fade" onMouseDown={e => e.target === e.currentTarget && onClose()}>
@@ -476,9 +469,11 @@ function CheckInModal({ b, onClose, onDone }) {
           <Lbl l="Quốc tịch"><select className="field" value={doc.nat} onChange={e => setDoc({ ...doc, nat: e.target.value })}>{CI_NATS.map(([n, f]) => <option key={n} value={n}>{f} {n}</option>)}</select></Lbl>
           <Lbl l="Loại giấy tờ"><select className="field" value={doc.docType} onChange={e => setDoc({ ...doc, docType: e.target.value })}>{['CCCD', 'CMND', 'Hộ chiếu'].map(n => <option key={n}>{n}</option>)}</select></Lbl>
           <Lbl l="Số giấy tờ"><input className="field" placeholder="012345678901" value={doc.docNo} onChange={e => setDoc({ ...doc, docNo: e.target.value })} /></Lbl>
-          <Lbl l="Ngày sinh (tuỳ chọn)"><input type="date" className="field" value={doc.dob} onChange={e => setDoc({ ...doc, dob: e.target.value })} /></Lbl><p className="text-xs text-slate-400">Bỏ qua bước này nếu chưa có giấy tờ.</p></>}
+          <Lbl l="Họ tên trên giấy tờ"><input className="field" value={doc.name} onChange={e => setDoc({ ...doc, name: e.target.value })} /></Lbl>
+          <Lbl l="Ngày sinh (tuỳ chọn)"><input type="date" className="field" value={doc.dob} onChange={e => setDoc({ ...doc, dob: e.target.value })} /></Lbl><div className="text-xs font-semibold tracking-wider text-slate-400 pt-1">ĐỊA CHỈ THƯỜNG TRÚ (THEO ĐỊA GIỚI MỚI)</div>{doc.oldAddr && <p className="text-xs text-slate-500 rounded-lg bg-slate-50 px-3 py-2">Trên giấy tờ: {doc.oldAddr}<br />Đã quy đổi tỉnh/thành theo địa giới sau sáp nhập (bỏ cấp huyện); phường/xã hãy đối chiếu lại.</p>}
+          <Lbl l="Tỉnh/Thành phố"><input className="field" value={doc.prov} onChange={e => setDoc({ ...doc, prov: e.target.value })} /></Lbl><Lbl l="Phường/Xã/Đặc khu"><input className="field" value={doc.ward} onChange={e => setDoc({ ...doc, ward: e.target.value })} /></Lbl><Lbl l="Địa chỉ chi tiết"><input className="field" value={doc.addr} onChange={e => setDoc({ ...doc, addr: e.target.value })} /></Lbl><p className="text-xs text-slate-400">Bỏ qua bước này nếu chưa có giấy tờ.</p></>}
         {step === 2 && <><Lbl l="Số tiền cọc (VND)"><input inputMode="numeric" className="field" placeholder="0 (bỏ qua nếu không cọc)" value={dep ? money(+dep) : ''} onChange={e => setDep(e.target.value.replace(/\D/g, ''))} /></Lbl>
-          <Lbl l="Hình thức thanh toán"><select className="field" value={pay} onChange={e => setPay(e.target.value)}>{['Tiền mặt', 'Chuyển khoản', 'Thẻ', 'VNPay', 'MoMo'].map(n => <option key={n}>{n}</option>)}</select></Lbl></>}
+          <Lbl l="Hình thức thanh toán"><select className="field" value={pay} onChange={e => setPay(e.target.value)}>{['Tiền mặt', 'Chuyển khoản', 'Thẻ', 'VNPay', 'MoMo'].map(n => <option key={n}>{n}</option>)}</select></Lbl>{pay === 'Chuyển khoản' && <QrShare amount={+dep || 0} content={b.code} />}</>}
         {step === 3 && <><dl className="rounded-xl border p-5 space-y-3 text-sm">{[['Khách', b.guest], ['Phòng', hasRoom ? b.room : 'Chưa gán'], ...base, ['Giá/đêm', vnd(Math.round((b.est || 0) / nights))], ...(doc.docNo.trim() ? [['Giấy tờ', `${doc.docType} ${doc.docNo.trim()}`]] : []), ...(+dep ? [['Đặt cọc', `${vnd(+dep)} (${pay})`]] : [])].map(row)}</dl>
           <p className="rounded-xl border border-green-200 bg-green-50 text-green-700 text-sm px-4 py-3">Nhấn “Xác nhận” để check-in, mở folio và ghi nhận đặt cọc (nếu có).</p></>}
         {!hasRoom && step === 0 && <p className="text-sm text-red-600">Đơn chưa được gán phòng — hãy gán phòng trước khi nhận phòng.</p>}</div>
