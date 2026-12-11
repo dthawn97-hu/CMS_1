@@ -11,23 +11,23 @@ export const fdt = s => `${s.slice(11, 16)} ${dmy(s.slice(0, 10))}`;
 // Tạo / sửa lịch bảo trì của 1 phòng theo khoảng thời gian. init: { id } để sửa, hoặc { room, from, to } để tạo
 export function MaintModal({ init, rooms, bks, onClose }) {
   const { blocks } = useMaint(), cur = init.id ? blocks.find(b => b.id === init.id) : null, now = Date.now();
-  const [f, setF] = useState(() => cur ? { room: cur.room, from: cur.from, to: cur.to, reason: cur.reason } : { room: init.room || rooms[0], from: init.from ? fmt(init.from) : fmt(now), to: init.to ? fmt(init.to) : fmt(now + 864e5), reason: '' }),
+  const [f, setF] = useState(() => cur ? { room: cur.room, from: cur.from, to: cur.to, reason: cur.reason, done: !!cur.done } : { room: init.room || rooms[0], from: init.from ? fmt(init.from) : fmt(now), to: init.to ? fmt(init.to) : fmt(now + 864e5), reason: '', done: false }),
     [del, setDel] = useState(false), [why, setWhy] = useState(''), lock = !!cur?.del, set = p => setF(o => ({ ...o, ...p }));
   const a = ms(f.from), b = ms(f.to), shift = h => set({ to: fmt(b + h * 36e5) });
-  const clash = bks.find(k => k.room === f.room && !['Đã trả phòng', 'No-show'].includes(k.st) && ms(`${k.arrD}T${k.arrT}`) < b && ms(`${k.depD}T${k.depT}`) > a),
-    dup = blocks.find(k => k.room === f.room && k.id !== cur?.id && ms(k.from) < b && ms(k.to) > a),
+  const clash = !f.done && bks.find(k => k.room === f.room && !['Đã trả phòng', 'No-show'].includes(k.st) && ms(`${k.arrD}T${k.arrT}`) < b && ms(`${k.depD}T${k.depT}`) > a),
+    dup = !f.done && blocks.find(k => !k.done && k.room === f.room && k.id !== cur?.id && ms(k.from) < b && ms(k.to) > a),
     err = !(b > a) ? 'Thời gian kết thúc phải sau thời gian bắt đầu' : clash ? `Trùng đơn ${clash.code} (${clash.guest}) trong phòng ${f.room}` : dup ? `Trùng lịch bảo trì khác của phòng ${f.room} (${fdt(dup.from)} – ${fdt(dup.to)})` : '';
   const save = () => { if (err) return toast(err, true); if (!f.reason.trim()) return toast('Nhập lý do / nội dung sửa chữa', true);
-    cur ? updBlock(cur.id, { ...f, reason: f.reason.trim() }) : addBlock({ ...f, reason: f.reason.trim() }); toast(cur ? 'Đã cập nhật lịch bảo trì' : `Đã đặt bảo trì phòng ${f.room}`); onClose(); };
+    cur ? updBlock(cur.id, { ...f, reason: f.reason.trim() }) : addBlock({ ...f, reason: f.reason.trim() }); toast(f.done ? 'Đã hoàn tất lịch bảo trì' : cur ? 'Đã cập nhật lịch bảo trì' : `Đã đặt bảo trì phòng ${f.room}`); onClose(); };
   const send = () => { if (!why.trim()) return toast('Nhập lý do xóa để quản lý xem xét', true); requestDelete(cur.id, why.trim()); toast('Đã gửi yêu cầu xóa, chờ quản lý duyệt'); onClose(); };
-  const chip = (l, fn) => <button type="button" disabled={lock} onClick={fn} className="px-3 h-8 rounded-full border text-xs font-medium hover:bg-slate-50 disabled:opacity-40">{l}</button>;
+  const chip = (l, fn, on) => <button type="button" disabled={lock} onClick={fn} className={`px-3 h-8 rounded-full border text-xs font-medium disabled:opacity-40 ${on ? 'bg-emerald-600 text-white border-emerald-600 font-semibold' : 'hover:bg-slate-50'}`}>{l}</button>;
   return <Modal title={cur ? `Lịch bảo trì phòng ${cur.room}` : 'Đặt bảo trì phòng'} w={560} onClose={onClose}>
     {lock && <div className="mb-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-sm px-3 py-2.5">Đang chờ quản lý duyệt xóa — tạm thời không sửa được lịch này.</div>}
     <div className="space-y-4">
       <Lbl l="Phòng"><select className="field" disabled={!!cur || lock} value={f.room} onChange={e => set({ room: e.target.value })}>{rooms.map(r => <option key={r}>{r}</option>)}</select></Lbl>
       <div className="grid grid-cols-2 max-md:grid-cols-1 gap-4"><Lbl l="Bắt đầu"><input type="datetime-local" className="field" disabled={lock} value={f.from} onChange={e => e.target.value && set({ from: e.target.value })} /></Lbl>
         <Lbl l="Kết thúc dự kiến"><input type="datetime-local" className="field" disabled={lock} value={f.to} min={f.from} onChange={e => e.target.value && set({ to: e.target.value })} /></Lbl></div>
-      {cur && <div className="flex flex-wrap gap-2 items-center"><span className="text-xs text-slate-500">Đổi nhanh:</span>{chip('Rút ngắn 2 giờ', () => shift(-2))}{chip('Kéo dài 2 giờ', () => shift(2))}{chip('Kéo dài 1 ngày', () => shift(24))}{chip('Kết thúc ngay', () => set({ to: fmt(Math.max(now, a + 6e4)) }))}</div>}
+      {cur && <div className="flex flex-wrap gap-2 items-center"><span className="text-xs text-slate-500">Trạng thái:</span>{chip('Rút ngắn 2 giờ', () => shift(-2))}{chip('Kéo dài 2 giờ', () => shift(2))}{chip('Kéo dài 1 ngày', () => shift(24))}{chip('Kết thúc ngay', () => set({ to: fmt(Math.max(now, a + 6e4)) }))}{chip('Đã hoàn tất', () => set({ done: !f.done }), f.done)}</div>}
       <Lbl l="Lý do / nội dung sửa chữa"><textarea rows={3} className="field" disabled={lock} placeholder="VD: Sửa điều hòa, thay ga giường..." value={f.reason} onChange={e => set({ reason: e.target.value })} /></Lbl>
       {err && <p className="text-sm text-red-600">{err}</p>}
       {del && <div className="rounded-lg border border-red-200 bg-red-50/50 p-3 space-y-2"><div className="text-sm font-semibold text-red-700">Xóa cần quản lý xác nhận</div><textarea rows={2} className="field" autoFocus placeholder="Lý do xóa lịch bảo trì..." value={why} onChange={e => setWhy(e.target.value)} /><div className="flex gap-2 justify-end"><Btn kind="ghost" onClick={() => setDel(false)}>Thôi</Btn><Btn onClick={send}>Gửi yêu cầu xóa</Btn></div></div>}</div>
