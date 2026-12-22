@@ -1,0 +1,68 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thêm dịch vụ trên điện thoại</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#eef1f5;color:#14213d;font:14px/1.45 system-ui,sans-serif}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 10px}p{margin:0 0 8px;color:#56627a}
+button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 11px}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:6px;max-width:340px}
+.ph{width:340px;height:680px;background:#f7f8fa;border:1px solid #cfd6e0;border-radius:26px;overflow:hidden;position:relative}
+.ov{position:absolute;inset:0;background:rgba(15,23,42,.4);display:flex;align-items:flex-end}
+.sh{width:100%;height:75%;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column}
+.th{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:13px 16px;border-bottom:1px solid #e2e8f0}.th small{display:block;color:#64748b}.th button{flex:none;border:0;padding:0 4px}
+.sc{flex:1;overflow:auto;min-height:0;padding:10px 16px}
+input{width:100%;padding:8px;border:1px solid #d5dce6;border-radius:9px;font:14px system-ui}
+.chips{display:flex;gap:6px;overflow:auto;padding:8px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{white-space:nowrap;border-radius:99px;padding:4px 12px}.on{background:#14213d;color:#fff;border-color:#14213d}
+.it{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;border:0;border-bottom:1px solid #f1f5f9;border-radius:0;padding:11px 0}.it small{display:block;color:#64748b}.it b{white-space:nowrap;font-weight:600}
+.pk{border:1px solid #cfe3df;background:#f1faf8;border-radius:12px;padding:10px;margin-bottom:8px}
+.pk .l{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.pk .l>input{width:120px;text-align:right}
+.ft{flex:none;border-top:1px solid #e2e8f0;padding:10px 16px}.ft div{display:flex;justify-content:space-between;margin-bottom:8px}.ft p{display:flex;gap:8px;margin:0}.ft p button:last-child{flex:1}
+.go{background:#14213d;color:#fff}.go:disabled{opacity:.4}
+.s{width:220px;height:380px;font-size:11px}.s .sh{height:75%}.s .th,.s .sc,.s .ft{padding:8px 10px}.s button{padding:4px 7px}.pick{outline:3px solid #3d8c84;outline-offset:2px}
+.cols{display:flex;width:125%}.cols>div{flex:1;border-right:1px solid #e2e8f0;padding:8px}
+ol{padding-left:18px;max-width:660px}li{margin-bottom:5px}
+</style></head><body>
+<h1>Thêm dịch vụ trên điện thoại</h1>
+<p>Lời bạn: "Dựng bản vẽ để xem trước." Dịch vụ và giá lấy theo màn trên khách sạn thử.</p>
+<div class="row">
+<figure><figcaption>Sau · chọn món, sửa giá, đổi số lượng</figcaption><div class="ph"><div class="ov"><div class="sh">
+<div class="th"><div><b>Thêm dịch vụ</b><small>Phòng DON_BIG-01 · TEST Mobile 2212</small></div><button>✕</button></div>
+<div class="sc"><div id="picked"></div><input placeholder="Tìm dịch vụ…"><div class="chips" id="chips"></div><div id="list"></div></div>
+<div class="ft"><div><span id="count"></span><b id="total"></b></div><p><button id="clear">Huỷ</button><button class="go" id="add">Thêm vào phòng</button></p></div>
+</div></div></div></figure>
+<figure><figcaption>Trước (vẽ lại theo màn thử): cột phải bị cắt</figcaption><div class="ph"><div class="ov"><div class="sh"><div class="th"><b>Thêm dịch vụ — TEST Mobile 2212 · Phòng DON_BIG-01</b><button>✕</button></div><div class="sc" style="padding:0;overflow:hidden"><div class="cols"><div>Tìm dịch vụ…<br><br>coca<br><b>20.000 ₫</b><br><br>chăn<br><b>500.000 ₫</b></div><div>Chi tiết hóa đơn<br><br><b>coca</b><br>Đơn giá <input value="20.000"><br>Số lượng − 1 + <b>20.000 ₫</b><br><br>Tổng tiền<span style="float:right"><b>20.000 ₫</b></span></div></div></div><div class="ft"><p><button class="go">Thêm vào phòng (1)</button></p></div></div></div></div></figure>
+</div>
+<h2>Ba cách hiểu</h2>
+<div class="row">
+<figure><figcaption>A (đề xuất): một cột, món đã chọn nằm trên, tổng tiền ở đáy</figcaption><div class="ph s pick"><div class="ov"><div class="sh"><div class="th"><b>Thêm dịch vụ</b>✕</div><div class="sc"><div class="pk">coca · − 1 + · 20.000</div>Tìm…<br><br>chăn · 500.000<br><br>coca · 20.000</div><div class="ft"><div><span>1 món</span><b>20.000 ₫</b></div><button class="go">Thêm vào phòng</button></div></div></div></div></figure>
+<figure><figcaption>B: hai bước, chọn món rồi "Xem hóa đơn"</figcaption><div class="ph s"><div class="ov"><div class="sh"><div class="th"><b>Bước 1/2 · Chọn món</b>✕</div><div class="sc">chăn · 500.000<br><br>coca · 20.000 ✓</div><div class="ft"><button class="go">Xem hóa đơn (1) ›</button></div></div></div></div></figure>
+<figure><figcaption>C: hai tab "Dịch vụ" và "Đã chọn"</figcaption><div class="ph s"><div class="ov"><div class="sh"><div class="th"><b>Thêm dịch vụ</b>✕</div><div class="sc"><button class="on">Dịch vụ</button> <button>Đã chọn (1)</button><br><br>chăn · 500.000<br><br>coca · 20.000</div><div class="ft"><button class="go">Thêm vào phòng</button></div></div></div></div></figure>
+</div>
+<h2>Thay đổi (theo A)</h2>
+<ol>
+<li>Bảng trượt từ dưới lên, cao 3/4 màn, cuộn bên trong.</li>
+<li>Một cột. Món đã chọn gọn một dòng (tên, số lượng, thành tiền); mở ra để sửa đơn giá, ngày dùng, ghi chú hoặc xoá. Danh sách dịch vụ vẫn thấy ngay bên dưới.</li>
+<li>Tổng tiền, "Huỷ" và "Thêm vào phòng" luôn ở đáy.</li>
+<li>Tiêu đề hai dòng, nút × không đè chữ.</li>
+<li>Cách tính tiền, giá, trừ kho và bản máy tính không đổi.</li>
+</ol>
+<p>Cỡ: <b>nhỏ</b>.</p>
+<script>
+const S=[['chăn','Hư hao',500000,'Đền bù'],['coca','nc ún',20000,'Minibar'],['HDSD v10 - Them khan','Phục vụ phòng',1000,'Dịch vụ phòng'],['HDSD1812 - Dich vu thu','Nhóm dịch vụ thử',1000,'Dịch vụ khác'],['giặt đồ cho khách','Giặt là',100000,'Giặt là']];
+const $=id=>document.getElementById(id),f=n=>n.toLocaleString('vi-VN')+' ₫';
+let pick={},group='Tất cả';
+function draw(){
+ $('chips').innerHTML=['Tất cả','Dịch vụ phòng','Dịch vụ khác','Đền bù','Minibar','Giặt là'].map(g=>`<button class="${g===group?'on':''}">${g}</button>`).join('');
+ $('list').innerHTML=S.filter(s=>group==='Tất cả'||s[3]===group).map(s=>`<button class="it" data-n="${s[0]}"><span>${s[0]}<small>${s[1]}</small></span><b>${f(s[2])}</b></button>`).join('');
+ const e=Object.entries(pick);
+ $('picked').innerHTML=e.map(([n,p])=>`<div class="pk" data-n="${n}"><div class="l" style="margin:0"><b>${n}</b><span><button class="dec">−</button> ${p.q} <button class="inc">+</button></span><b>${f(p.price*p.q)}</b></div><details ${p.open?'open':''}><summary style="color:#2f7d70;margin-top:6px;cursor:pointer">Đơn giá, ngày dùng, ghi chú</summary><div class="l" style="margin-top:8px">Đơn giá<input class="price" inputmode="numeric" value="${p.price}" onchange="this.closest('details').open=true"></div><div class="l">Ngày dùng<input value="22/12/2026"></div><input placeholder="Ghi chú"><p style="margin:8px 0 0"><button class="del">🗑 Xoá món</button></p></details></div>`).join('');
+ $('count').textContent=e.length+' món';$('total').textContent=f(e.reduce((t,[,p])=>t+p.price*p.q,0));$('add').disabled=!e.length;
+}
+$('chips').onclick=e=>{if(e.target.matches('button')){group=e.target.textContent;draw()}};
+$('list').onclick=e=>{const b=e.target.closest('.it');if(!b)return;const n=b.dataset.n;pick[n]?pick[n].q++:pick[n]={price:S.find(s=>s[0]===n)[2],q:1};draw()};
+$('picked').onclick=e=>{const c=e.target.closest('.pk');if(!c)return;const n=c.dataset.n;if(e.target.matches('.del'))delete pick[n];else if(e.target.matches('.inc'))pick[n].q++;else if(e.target.matches('.dec'))pick[n].q=Math.max(1,pick[n].q-1);else return;draw()};
+$('picked').addEventListener('toggle',e=>{const n=e.target.closest('.pk')?.dataset.n;if(pick[n])pick[n].open=e.target.open},true);
+$('picked').onchange=e=>{if(e.target.matches('.price')){pick[e.target.closest('.pk').dataset.n].price=+e.target.value.replace(/\D/g,'')||0;draw()}};
+$('clear').onclick=()=>{pick={};draw()};
+pick.coca={price:20000,q:1};draw();
+</script></body></html>

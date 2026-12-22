@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, Download, ExternalLink, Plus, Search, X } from 'lucide-react';
 import { addDays, money, useDB, ymd } from '../store.jsx';
 import { useFin, uid, addRequest } from '../finStore.js';
-import { Btn, Card, Title, toast } from '../ui.jsx';
+import { ExportBtn, Btn, Card, Title, toast } from '../ui.jsx';
 
 // ponytail: dữ liệu chỉ nằm trong bộ nhớ trình duyệt (PMS chưa có backend) — nối API khi có PMS
 export const vnd = n => money(n) + 'đ', dmy = s => s.split('-').reverse().join('/');
@@ -87,7 +87,7 @@ function Ledger({ fund }) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = `so-chi-tiet-tien-${bank ? 'gui' : 'mat'}.csv`; a.click(); URL.revokeObjectURL(a.href); };
   const sum = [['I. Số dư đầu kỳ', open], ['II. Tổng thu', thu], ['III. Tổng chi', chi], ['IV. Số dư cuối kỳ', open + thu - chi]];
   return <><Title keep t={`Sổ chi tiết tiền ${bank ? 'gửi' : 'mặt'}`} sub={`Xem sổ ${bank ? 'thu chi theo từng tài khoản ngân hàng' : 'chi tiết tiền mặt theo khoảng ngày'}, số dư đầu kỳ, cuối kỳ và xuất file Excel.`} />
-    <Filters><RangeFields r={r} /><div className="flex-1" /><Dark onClick={() => setAp({ from: r.from, to: r.to })}><Search className="w-4 h-4 mr-2 inline" />Lấy dữ liệu</Dark><Btn kind="ghost" className="!border-brand !text-brand-dark" onClick={exp}><Download className="w-4 h-4 mr-2 inline" />Xuất Excel</Btn></Filters>
+    <Filters><RangeFields r={r} /><div className="flex-1" /><Dark onClick={() => setAp({ from: r.from, to: r.to })}><Search className="w-4 h-4 mr-2 inline" />Lấy dữ liệu</Dark><ExportBtn className="!border-brand !text-brand-dark" onClick={exp}><Download className="w-4 h-4 mr-2 inline" />Xuất Excel</ExportBtn></Filters>
     <h3 className="font-semibold text-ink mb-3">{bank ? 'Danh sách giao dịch' : 'Sổ thu chi tiền mặt'}</h3>
     <Table empty="Không có giao dịch nào" right={bank ? [4] : [5, 6]} cols={bank ? ['STT', 'Ngày', 'Số phiếu thu', 'Số phiếu chi', 'Thu chi', 'Mục thu', 'Mục chi', 'Người tạo'] : ['STT', 'Ngày', 'Số phiếu thu', 'Số phiếu chi', 'Đối tượng / Nội dung', 'Số tiền thu', 'Số tiền chi', 'Người tạo']}
       rows={rows.map((v, i) => { const by = v.by || '—', t = v.type === 'thu';

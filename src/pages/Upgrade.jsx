@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BarChart3, Check, Clock, Crown, FileText, Link2, Lock, Package, ShieldCheck, Sparkles, UtensilsCrossed, Wallet, Zap } from 'lucide-react';
+import { ArrowRight, BarChart3, Check, Clock, Crown, FileText, Link2, Lock, Package, ShieldCheck, Sparkles, UtensilsCrossed, Wallet, Zap, TrendingUp, Gift, CreditCard } from 'lucide-react';
 import { PLAN_IDS, PLAN_NAMES, usePlan } from '../planStore.js';
 
 // Trang giới thiệu tính năng đang bị khoá theo gói: bấm mục khoá ở menu sẽ vào đây, nút nâng cấp dẫn sang /plans
@@ -27,28 +27,33 @@ const PROMO = {
     [['Phải thu từ khách', 'Công nợ đoàn, công ty, OTA chưa chuyển về'], ['Phải trả nhà cung cấp', 'Biết khoản nào đến hạn trong tuần này'], ['Ghi nhận thanh toán', 'Trả từng phần, lưu lịch sử đầy đủ']],
     [['Không quên khoản đến hạn', 'Nhìn một màn hình là biết khoản nào cần thu, cần trả.'], ['Thu tiền nhanh hơn', 'Có danh sách rõ ràng để nhắc khách, công ty đúng hạn.'], ['Lịch sử minh bạch', 'Mỗi lần thanh toán từng phần đều được ghi lại.']], ['Khách đoàn', 'Công ty du lịch', 'Nhà cung cấp']],
 };
-// Flow demo bấm qua từng bước: [tiêu đề, mô tả, các dòng minh hoạ [nhãn, giá trị], nút hành động]
-const FLOW = {
-  'BELLHOP EXTRANET': [['Kết nối kênh', 'Liên kết các kênh OTA với khách sạn một lần.', [['Booking.com', 'Đã kết nối'], ['Agoda', 'Đã kết nối'], ['Expedia', 'Chưa kết nối']], 'Kết nối Expedia'], ['Cập nhật giá & tồn', 'Sửa hàng loạt trên Lịch phòng, các kênh tự theo.', [['Deluxe · 01/12 – 07/12', '1.200.000đ'], ['Số phòng mở bán', '10'], ['Đồng bộ', 'Booking.com, Agoda ✓']], 'Áp dụng & đồng bộ'],
-    ['Đặt phòng OTA về', 'Đơn từ mọi kênh hiện chung một danh sách, kèm hoa hồng và thực nhận.', [['Agoda · AGO-1433', 'Thực nhận 3.925.569đ'], ['Booking.com · BDC-5699', 'Mới'], ['Tồn Deluxe', '10 → 9 ở mọi kênh ✓']], 'Mở đơn'], ['Tối ưu giá', 'Giá thông minh tự tăng giảm theo công suất và ngày.', [['Công suất > 80%', '+10%'], ['Công suất < 30%', '−5%'], ['Cuối tuần', '+8%']], 'Bật tự động'],
-    ['Email tự động', 'Gửi email đúng thời điểm của chuyến đi.', [['Sắp đến', 'Gửi trước 2 ngày'], ['Sau khi đi', 'Gửi sau 1 ngày'], ['Sinh nhật', 'Gửi đúng ngày']], 'Bật chiến dịch']],
-  'Nhà hàng': [['Chọn bàn', 'Xem sơ đồ bàn, bàn nào trống bấm vào để mở đơn.', [['Bàn 1', 'Đang gọi'], ['Bàn 2', 'Trống'], ['Bàn 3', 'Đang dọn']], 'Mở đơn bàn 2'], ['Gọi món', 'Thêm món vào đơn, tạm tính cập nhật ngay.', [['Phở bò × 2', '90.000đ'], ['Cà phê sữa × 2', '50.000đ'], ['Tạm tính', '140.000đ']], 'Gửi bếp'],
-    ['Chọn VAT', 'Chọn nhanh mức VAT hoặc nhập số % tuỳ ý.', [['Tạm tính', '140.000đ'], ['VAT 8%', '11.200đ'], ['Tổng cộng', '151.200đ']], 'Chọn VAT 8%'], ['Thanh toán', 'Thanh toán xong, bàn tự chuyển sang đang dọn.', [['Hình thức', 'Tiền mặt'], ['Số tiền', '151.200đ'], ['Trạng thái', 'Đã thanh toán ✓']], 'Thanh toán']],
-  'Quản lý kho': [['Nhập hàng', 'Lập phiếu nhập từ nhà cung cấp vào kho tổng.', [['Phiếu nhập', 'PN-001 · Kho tổng'], ['Khăn tắm × 50', '2.500.000đ'], ['Nhà cung cấp', 'Dệt Việt']], 'Lưu phiếu nhập'], ['Chuyển kho', 'Chuyển hàng xuống kho buồng phòng, có phiếu và lịch sử.', [['Từ', 'Kho tổng'], ['Đến', 'Kho buồng phòng'], ['Khăn tắm', '20 cái']], 'Chuyển kho'], ['Kiểm kê', 'So tồn thực tế với hệ thống, lệch bao nhiêu thấy ngay.', [['Hệ thống', '30'], ['Thực tế', '29'], ['Chênh lệch', '−1']], 'Chốt kiểm kê']],
-  'Phân tích': [['Chọn kỳ', 'Chọn ngày, tuần, tháng hoặc năm cần xem.', [['Kỳ', '24/11 – 30/11'], ['So với', 'Tuần trước']], 'Xem số liệu'], ['Chỉ số chính', 'Doanh thu, công suất, ADR kèm % tăng giảm.', [['Doanh thu', '11.700.000đ ▲ 23,2%'], ['Công suất', '32,8%'], ['ADR', '79.592đ ▲ 23,2%']], 'Xem biểu đồ'], ['Theo nhóm nguồn', 'Biết nhóm khách nào mang lại nhiều doanh thu nhất.', [['OTA', '52%'], ['Đặt trực tiếp', '18%'], ['Đại lý du lịch / Tour', '12%']], 'Xuất báo cáo']],
-  'Hóa đơn': [['Chọn đặt phòng', 'Chọn đơn đã trả phòng cần xuất hoá đơn.', [['Mã', 'BH-1119-013'], ['Trạng thái', 'Đã trả phòng'], ['Tổng', '1.200.000đ']], 'Lập hoá đơn'], ['Thông tin thuế', 'Điền mã số thuế, chọn VAT, hệ thống tính sẵn tiền thuế.', [['Mã số thuế', '0312345678'], ['VAT', '10%'], ['Tiền thuế', '120.000đ']], 'Phát hành'], ['Gửi cho khách', 'Hoá đơn điện tử được gửi qua email.', [['Hoá đơn', '1C26TAA-0001'], ['Gửi tới', 'khach@email.com'], ['Trạng thái', 'Đã gửi ✓']], 'Gửi email']],
-  'Quản lý công nợ': [['Ghi nhận khoản nợ', 'Thêm khoản phải thu hoặc phải trả kèm hạn thanh toán.', [['Đối tượng', 'Công ty Du lịch ABC'], ['Số tiền', '3.000.000đ'], ['Hạn', '05/12']], 'Thêm khoản'], ['Thu từng phần', 'Khách trả một phần, hệ thống tính số còn lại.', [['Đã thu', '1.000.000đ'], ['Còn lại', '2.000.000đ'], ['Hình thức', 'Chuyển khoản']], 'Ghi nhận thu'], ['Theo dõi hạn', 'Nhìn ngay khoản nào sắp đến hạn, quá hạn.', [['Sắp đến hạn', '2 khoản'], ['Quá hạn', '0 khoản'], ['Tổng phải thu', '2.000.000đ']], 'Xem danh sách']],
-};
-// khung demo bấm qua từng bước (dữ liệu minh hoạ)
-function Demo({ steps }) {
-  const [i, setI] = useState(0), [t, d, rows, act] = steps[i];
-  return <div className="rounded-xl border border-slate-200 bg-white overflow-hidden grid grid-cols-[280px_1fr] max-md:grid-cols-1">
-    <div className="p-4 border-r max-md:border-r-0 max-md:border-b bg-slate-50/60 space-y-1.5">{steps.map(([n], k) => <button key={n} type="button" onClick={() => setI(k)} className={`w-full flex items-center gap-3 text-left px-3 py-2.5 rounded-lg text-sm ${k === i ? 'bg-white shadow-sm font-semibold text-ink ring-1 ring-brand/30' : 'text-slate-600 hover:bg-white'}`}><span className={`w-6 h-6 rounded-full text-xs grid place-items-center shrink-0 ${k <= i ? 'bg-brand-dark text-white' : 'bg-slate-200 text-slate-500'}`}>{k < i ? <Check className="w-3.5 h-3.5" /> : k + 1}</span>{n}</button>)}</div>
-    <div className="p-5 max-md:p-4"><div className="rounded-xl border border-slate-200 shadow-sm overflow-hidden"><div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b"><i className="w-2.5 h-2.5 rounded-full bg-red-300" /><i className="w-2.5 h-2.5 rounded-full bg-amber-300" /><i className="w-2.5 h-2.5 rounded-full bg-emerald-300" /><span className="ml-2 text-xs text-slate-500">{t}</span></div>
-      <div className="p-5"><div className="font-semibold text-ink">{t}</div><p className="text-sm text-slate-500 mt-0.5">{d}</p><div className="mt-4 divide-y rounded-lg border">{rows.map(([l, v]) => <div key={l} className="flex justify-between gap-3 px-4 py-2.5 text-sm"><span className="text-slate-600">{l}</span><b className="text-ink text-right">{v}</b></div>)}</div>
-        <div className="mt-4 flex justify-end"><span className="relative inline-flex"><span className="absolute inset-0 rounded-lg bg-brand/40 animate-ping" /><button type="button" onClick={() => setI(Math.min(i + 1, steps.length - 1))} className="relative h-10 px-5 rounded-lg bg-ink text-white text-sm font-semibold">{act}</button></span></div></div></div>
-      <div className="mt-3 flex items-center justify-between text-xs text-slate-400"><span>Dữ liệu minh hoạ · Bước {i + 1}/{steps.length}</span><div className="flex gap-2"><button type="button" disabled={i === 0} onClick={() => setI(i - 1)} className="h-8 px-3 rounded-lg border text-slate-600 inline-flex items-center gap-1 disabled:opacity-40"><ArrowLeft className="w-3.5 h-3.5" />Trước</button><button type="button" disabled={i === steps.length - 1} onClick={() => setI(i + 1)} className="h-8 px-3 rounded-lg border text-slate-600 inline-flex items-center gap-1 disabled:opacity-40">Tiếp<ArrowRight className="w-3.5 h-3.5" /></button></div></div></div></div>;
-}
+PROMO['Quản lý mua hàng'] = PROMO['Quản lý kho'];
+// các mục khoá lẻ ngoài nhóm Extranet có trang giới thiệu riêng
+const more = (n, p) => { PROMO[n] = p; };
+more('Giá thông minh', [TrendingUp, 'Tự tăng giảm giá theo nhu cầu để bán đúng giá, đúng lúc', 'Đặt quy tắc một lần, hệ thống tự điều chỉnh giá phòng theo công suất, ngày trong tuần và mùa cao điểm. Có từ gói Chuyên nghiệp.',
+  [['Quy tắc theo công suất', 'Tăng giá khi gần kín phòng, giảm khi vắng'], ['Theo ngày & mùa', 'Cuối tuần, lễ, mùa cao điểm có mức giá riêng'], ['Giới hạn giá sàn / trần', 'Không bao giờ bán ngoài khoảng bạn đặt'], ['Đồng bộ ra kênh bán', 'Giá mới được đẩy tới các kênh OTA']],
+  [['Bán đúng giá', 'Không bỏ lỡ doanh thu vào những ngày đông khách.'], ['Đỡ việc thủ công', 'Không phải sửa giá từng ngày, từng kênh.'], ['Kiểm soát được rủi ro', 'Giá sàn và giá trần giữ giá luôn trong khoảng cho phép.']], ['Khách sạn bán qua OTA', 'Khách sạn công suất biến động', 'Bộ phận kinh doanh']]);
+more('Thông báo lưu trú', [FileText, 'Khai báo lưu trú gọn, đúng quy định', 'Tổng hợp khách đang lưu trú và xuất danh sách để khai báo với cơ quan quản lý. Có từ gói Cơ bản.',
+  [['Danh sách khách lưu trú', 'Mọi khách đang ở và sắp đến, kèm giấy tờ'], ['Tìm và lọc nhanh', 'Theo tên, số giấy tờ, SĐT, số phòng'], ['Xuất danh sách', 'Xuất file để khai báo lưu trú']],
+  [['Không sót khách', 'Danh sách lấy tự động từ lúc check-in.'], ['Tiết kiệm thời gian', 'Không phải gõ lại thông tin từng khách.'], ['Đúng quy định', 'Dữ liệu giấy tờ đầy đủ, dễ đối chiếu.']], ['Khách sạn', 'Nhà nghỉ', 'Homestay']]);
+more('Duyệt yêu cầu', [ShieldCheck, 'Mọi thay đổi nhạy cảm đều qua tay người có quyền', 'Hoàn tiền, huỷ, sửa giá và các yêu cầu cần phê duyệt được gom về một nơi để quản lý duyệt. Có từ gói Cơ bản.',
+  [['Hàng chờ duyệt', 'Mọi yêu cầu đang chờ nằm cùng một danh sách'], ['Duyệt hoặc từ chối', 'Kèm lý do để lưu vết'], ['Lịch sử phê duyệt', 'Ai đề xuất, ai duyệt, lúc nào']],
+  [['Kiểm soát chặt', 'Giảm sai sót và gian lận khi thao tác với tiền.'], ['Rõ trách nhiệm', 'Mỗi quyết định đều có người và thời gian.'], ['Xử lý nhanh', 'Quản lý duyệt ngay trên một màn hình.']], ['Chủ khách sạn', 'Quản lý ca', 'Kế toán']]);
+more('Quản lý khuyến mãi', [Gift, 'Tạo ưu đãi, đo hiệu quả từng chương trình', 'Tạo mã khuyến mãi theo % hoặc số tiền, đặt thời gian áp dụng và xem đã có bao nhiêu lượt dùng. Có từ gói Nâng cao.',
+  [['Mã khuyến mãi', 'Giảm theo % hoặc theo số tiền'], ['Thời gian áp dụng', 'Tự bật và tự hết hạn theo ngày'], ['Bật / tạm dừng', 'Dừng ngay khi không cần nữa'], ['Theo dõi lượt dùng', 'Biết chương trình nào hiệu quả']],
+  [['Kéo khách đặt sớm', 'Ưu đãi đúng thời điểm vắng khách.'], ['Giữ khách quay lại', 'Mã riêng cho khách thân thiết.'], ['Đo được hiệu quả', 'Số lượt dùng cho từng chương trình.']], ['Khách sạn bán trực tiếp', 'Homestay', 'Bộ phận kinh doanh']]);
+more('Bellhop Payment', [CreditCard, 'Nhận thanh toán online ngay trong hệ thống', 'Khách thanh toán qua cổng online, tiền được đối soát tự động với đặt phòng. Có từ gói Nâng cao.',
+  [['Link thanh toán', 'Gửi cho khách qua tin nhắn hoặc email'], ['QR chuyển khoản', 'Hiển thị tại quầy hoặc trên màn hình khách'], ['Đối soát tự động', 'Giao dịch khớp với đặt phòng']],
+  [['Thu tiền nhanh', 'Khách trả trước mà không cần đến quầy.'], ['Ít sai sót', 'Giao dịch tự khớp, không đối chiếu tay.'], ['Giảm no-show', 'Thu cọc trước khi khách đến.']], ['Khách sạn bán trực tiếp', 'Khách sạn thu cọc', 'Kế toán']]);
+more('Bellhop Invoice', [FileText, 'Hoá đơn điện tử phát hành thẳng từ đặt phòng', 'Lập, phát hành và gửi hoá đơn điện tử cho khách mà không phải nhập lại thông tin. Có từ gói Nâng cao.',
+  [['Lập từ đặt phòng', 'Tự điền thông tin khách và dịch vụ'], ['Phát hành điện tử', 'Đúng quy định thuế'], ['Gửi cho khách', 'Qua email, kèm file PDF'], ['Quản lý và huỷ / thay thế', 'Theo dõi trạng thái từng hoá đơn']],
+  [['Không nhập lại', 'Dữ liệu lấy từ đặt phòng và folio.'], ['Đúng quy định', 'Tuân thủ quy định hoá đơn điện tử.'], ['Tra cứu nhanh', 'Tìm lại hoá đơn bất kỳ lúc nào.']], ['Kế toán', 'Lễ tân', 'Khách đoàn, công ty']]);
+// bản xem trước màn thật (làm mờ, không bấm được) đặt ngay trong trang giới thiệu
+// màn nhúng có thể khoá cuộn cả trang (vd. Lịch phòng) — đặt sau màn đó trong cùng Suspense để mở khoá lại
+const Unlock = () => { useEffect(() => { document.documentElement.style.overflow = ''; }, []); return null; };
+const pv = (load, n) => lazy(() => load().then(m => ({ default: n ? m[n] : m.default })));
+const PREVIEW = { 'Quản lý khuyến mãi': pv(() => import('./Promotions.jsx')), 'BELLHOP EXTRANET': pv(() => import('./Calendar.jsx'), 'Sales'), 'Nhà hàng': pv(() => import('./FnB.jsx')), 'Quản lý kho': pv(() => import('./Warehouse.jsx'), 'StockOps'), 'Quản lý mua hàng': pv(() => import('./Purchasing.jsx')),
+  'Phân tích': pv(() => import('./StatsPages.jsx'), 'GeneralStats'), 'Hóa đơn': pv(() => import('./FinancePages.jsx'), 'Invoices'), 'Quản lý công nợ': pv(() => import('./Debts.jsx')), 'Thông báo lưu trú': pv(() => import('./StayNotice.jsx')), 'Duyệt yêu cầu': pv(() => import('./RoomMaint.jsx')), 'Giá thông minh': pv(() => import('./Revenue.jsx'), 'Dynamic') };
 export const promoName = slug => Object.keys(PROMO).find(n => slugOf(n) === slug);
 const STEPS = [[Zap, 'Nâng cấp gói', 'Chọn gói phù hợp ở trang Gói dịch vụ.'], [Sparkles, 'Mở khoá ngay', 'Tính năng hiện trên menu, dùng được liền.'], [ShieldCheck, 'Dùng chung dữ liệu', 'Một gói dùng chung cho cả PMS và CMS.']];
 
@@ -56,7 +61,7 @@ export default function Upgrade({ min }) {
   const name = promoName(useParams().slug), cur = usePlan();
   if (!name) return <Navigate to="/plans" replace />;
   const [Icon, tagline, desc, feats, ben, use] = PROMO[name], need = min[name] ?? 1, plan = PLAN_NAMES[PLAN_IDS[need]] || 'Nâng cao', mine = PLAN_NAMES[cur];
-  const Cta = ({ light }) => <div className="flex flex-wrap gap-3"><Link to="/plans" className={`h-12 px-6 rounded-xl inline-flex items-center gap-2 font-semibold ${light ? 'bg-amber-400 text-navy-900 hover:bg-amber-300' : 'bg-ink text-white hover:opacity-90'}`}>Nâng cấp lên gói {plan}<ArrowRight className="w-4 h-4" /></Link>
+  const Cta = ({ light }) => <div className="flex flex-wrap gap-3"><Link to={`/plans/checkout/${PLAN_IDS[need]}?y=1&r=10`} className={`h-12 px-6 rounded-xl inline-flex items-center gap-2 font-semibold ${light ? 'bg-amber-400 text-navy-900 hover:bg-amber-300' : 'bg-ink text-white hover:opacity-90'}`}>Nâng cấp lên gói {plan}<ArrowRight className="w-4 h-4" /></Link>
     <Link to="/plans" className={`h-12 px-6 rounded-xl inline-flex items-center font-semibold border ${light ? 'border-white/30 text-white hover:bg-white/10' : 'border-slate-300 text-ink hover:bg-slate-50'}`}>Tìm hiểu thêm</Link></div>;
   return <div>
     <div className="rounded-2xl bg-gradient-to-r from-navy-900 to-navy-700 text-white p-8 max-md:p-5 grid grid-cols-[1fr_320px] max-lg:grid-cols-1 gap-8 items-center">
@@ -64,14 +69,17 @@ export default function Upgrade({ min }) {
         <div className="min-w-0"><span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 text-navy-900 text-xs font-bold px-3 py-1"><Crown className="w-3.5 h-3.5" />Có từ gói {plan}</span>
           <h1 className="mt-3 text-3xl max-md:text-2xl font-bold">{name}</h1><p className="mt-2 text-lg text-white/90">{tagline}</p><p className="mt-2 text-white/70 max-w-2xl">{desc}</p><div className="mt-6"><Cta light /></div></div></div>
       <div className="rounded-xl bg-white/10 p-5 space-y-3 max-lg:hidden"><div className="text-xs font-semibold tracking-wide text-white/60">GÓI CỦA BẠN</div>
-        <div className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3"><Lock className="w-4 h-4 text-white/60" /><div className="flex-1"><div className="text-sm text-white/60">Đang dùng</div><div className="font-semibold">{mine}</div></div><span className="text-xs text-white/60">Chưa có {name}</span></div>
+        <div className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3"><Lock className="w-4 h-4 text-white/60 shrink-0" /><div className="flex-1 min-w-0"><div className="text-sm text-white/60">Đang dùng</div><div className="font-semibold">{mine}</div><div className="text-xs text-white/60 mt-0.5">Chưa có {name}</div></div></div>
         <div className="flex justify-center text-white/40"><ArrowRight className="w-4 h-4 rotate-90" /></div>
-        <div className="flex items-center gap-3 rounded-lg bg-amber-400 text-navy-900 px-4 py-3"><Check className="w-4 h-4" /><div className="flex-1"><div className="text-sm opacity-70">Nâng cấp lên</div><div className="font-bold">{plan}</div></div><span className="text-xs font-semibold">Mở {name}</span></div></div></div>
+        <div className="flex items-center gap-3 rounded-lg bg-amber-400 text-navy-900 px-4 py-3"><Check className="w-4 h-4 shrink-0" /><div className="flex-1 min-w-0"><div className="text-sm opacity-70">Nâng cấp lên</div><div className="font-bold">{plan}</div><div className="text-xs font-semibold mt-0.5">Mở {name}</div></div></div></div></div>
 
     <h2 className="mt-8 mb-3 font-semibold text-ink text-lg">Bạn sẽ có gì khi mở khoá {name}</h2>
-    <div className="grid grid-cols-3 max-lg:grid-cols-2 max-md:grid-cols-1 gap-4">{feats.map(([t, d]) => <div key={t} className="rounded-xl border border-slate-200 bg-white p-5"><span className="w-8 h-8 rounded-lg bg-brand/10 text-brand-dark grid place-items-center"><Check className="w-4 h-4" /></span><div className="mt-3 font-semibold text-ink">{t}</div><div className="mt-1 text-sm text-slate-500">{d}</div></div>)}</div>
+    <div className={`grid max-md:grid-cols-1 gap-4 ${feats.length % 3 === 0 ? 'grid-cols-3 max-lg:grid-cols-2' : feats.length === 5 ? 'grid-cols-6 max-lg:grid-cols-2' : 'grid-cols-2'}`}>{feats.map(([t, d]) => <div key={t} className={`rounded-xl border border-slate-200 bg-white p-5 ${feats.length === 5 ? 'lg:col-span-2 lg:[&:nth-child(n+4)]:col-span-3' : ''}`}><span className="w-8 h-8 rounded-lg bg-brand/10 text-brand-dark grid place-items-center"><Check className="w-4 h-4" /></span><div className="mt-3 font-semibold text-ink">{t}</div><div className="mt-1 text-sm text-slate-500">{d}</div></div>)}</div>
 
-    <h2 className="mt-8 mb-3 font-semibold text-ink text-lg">Xem thử cách hoạt động</h2><Demo key={name} steps={FLOW[name]} />
+    {PREVIEW[name] && (() => { const Pv = PREVIEW[name]; return <><h2 className="mt-8 mb-3 font-semibold text-ink text-lg">Xem trước giao diện</h2>
+      <div className="relative rounded-xl border border-slate-200 bg-slate-50 p-4 max-h-[420px] overflow-hidden"><div aria-hidden className="pointer-events-none select-none opacity-70 blur-[1.5px]"><Suspense fallback={null}><Pv /><Unlock /></Suspense></div>
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-white via-white/90 to-transparent flex items-end justify-center pb-6"><Cta /></div></div></>; })()}
+
 
     <h2 className="mt-8 mb-3 font-semibold text-ink text-lg">Lợi ích cho khách sạn của bạn</h2>
     <div className="grid grid-cols-3 max-md:grid-cols-1 gap-4">{ben.map(([t, d], i) => <div key={t} className="rounded-xl bg-brand/5 border border-brand/20 p-5"><div className="text-3xl font-bold text-brand-dark/40">0{i + 1}</div><div className="mt-1 font-semibold text-ink">{t}</div><div className="mt-1 text-sm text-slate-600">{d}</div></div>)}</div>

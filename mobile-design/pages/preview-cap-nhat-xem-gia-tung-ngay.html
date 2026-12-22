@@ -1,0 +1,243 @@
+<title>Xem giá từng ngày</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--no-soft:#FBE9E6;--hold:#A8761C;--hold-soft:#F8EFDE;--dark:#0F1B33;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1512;--hold:#DDAC55;--hold-soft:#241C0C;--dark:#E3E9F2}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1512;--hold:#DDAC55;--hold-soft:#241C0C;--dark:#E3E9F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);font-variant-numeric:tabular-nums;padding-inline:18px;padding-block:0 40px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:26px 0 12px}
+h2{font-size:21px;font-weight:700;margin:34px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.strip span{font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.said,.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.said b,.note b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.said q{font-size:18px;quotes:"“" "”";display:block}
+.note{border-left-color:var(--hold)}.note b{color:var(--hold)}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.mean{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.mopt{border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:12px;display:grid;gap:9px;text-align:left;font:inherit;cursor:pointer;align-content:start}
+.mopt[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.mopt .k{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.mopt .lb{font-size:15px;font-weight:650}
+.mopt .sm{font-size:13.5px;color:var(--mute);font-weight:400}
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sunk);max-width:560px}
+.shot img{display:block;width:100%;height:auto}
+.fcol{display:grid;gap:8px;min-width:0;margin-bottom:22px}
+.flab{font-size:14.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.flab.b{color:var(--no)}.flab.a{color:var(--ok)}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
+.chip.sk{background:var(--hold-soft);color:var(--hold)}
+.src{font-size:13px;color:var(--mute)}
+.mini{border:1px solid var(--line);border-radius:8px;background:var(--sunk);padding:8px;min-height:130px;display:grid;gap:4px;align-content:start}
+.mc{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.mc i{height:14px;border-radius:2px;background:var(--line)}
+.mc i.c{background:var(--acc);opacity:.65}.mc i.n{background:var(--ok);opacity:.7}
+.mr{display:grid;grid-template-columns:30% repeat(5,1fr);gap:2px;align-items:center}
+.mr i{height:9px;border-radius:2px;background:var(--line)}.mr .nm{background:var(--mute);opacity:.55}.mr i.c{background:var(--acc);opacity:.65}
+.mbtn{display:inline-block;font-size:9px;font-weight:700;border:1px solid var(--acc);color:var(--acc);border-radius:4px;padding:1px 6px}
+/* form mock */
+.card{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px 16px;display:grid;gap:12px;max-width:760px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld small{display:block;color:var(--mute);font-size:12.5px;margin-bottom:3px}
+.box{border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:14.5px;background:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mute);text-align:center}
+.wk .box{color:var(--ink);font-weight:600;text-align:right;padding:6px 6px;font-size:13px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hd b{font-size:15.5px}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute)}
+.leg span{display:flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.sw.k{background:var(--sunk);border:1px solid var(--line)}.sw.c{background:var(--acc-soft);border:1px solid var(--acc)}.sw.n{background:var(--ok-soft);border:1px solid var(--ok)}.sw.e{background:var(--no-soft);border:1px solid var(--no)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{font-size:11.5px;font-weight:600;color:var(--mute);text-align:center;padding:2px 0}
+.cal .d{border:1px solid var(--line);border-radius:8px;padding:5px 6px 6px;min-height:62px;font-size:12px;display:grid;align-content:start;gap:1px;background:var(--paper)}
+.cal .d .dn{font-size:11px;color:var(--mute);font-weight:600}
+.cal .d .p{font-size:13px;font-weight:700;letter-spacing:-.02em}
+.cal .d .o{font-size:10.5px;color:var(--mute);text-decoration:line-through}
+.cal .d.out{background:transparent;border-color:transparent}
+.cal .d.k{background:var(--sunk)}
+.cal .d.k .p{font-weight:600;color:var(--mute)}
+.cal .d.c{background:var(--acc-soft);border-color:var(--acc)}
+.cal .d.c .p{color:var(--acc)}
+.cal .d.n{background:var(--ok-soft);border-color:var(--ok)}
+.cal .d.n .p{color:var(--ok)}
+.cal .d.e{background:var(--no-soft);border-color:var(--no)}
+.cal .d.e .p{color:var(--no)}
+.sum{font-size:13.5px;display:flex;flex-wrap:wrap;gap:12px}
+.sum b{font-weight:700}
+.after{border:1px solid var(--ok);background:var(--ok-soft);color:var(--ok);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.after.bad{border-color:var(--no);background:var(--no-soft);color:var(--no)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table.g{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+table.g th,table.g td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center;vertical-align:middle}
+table.g th:first-child,table.g td:first-child{text-align:left;padding-left:12px;min-width:200px;position:sticky;left:0;background:var(--paper)}
+table.g thead th{font-weight:600;font-size:12px;color:var(--mute);line-height:1.25}
+table.g thead th b{display:block;font-size:14.5px;color:var(--ink)}
+table.g td.k{background:var(--sunk);color:var(--mute);font-weight:600}
+table.g td.c{background:var(--acc-soft);color:var(--acc);font-weight:700}
+table.g td.n{background:var(--ok-soft);color:var(--ok);font-weight:700}
+table.g td small{display:block;font-size:10.5px;font-weight:400;text-decoration:line-through;color:var(--mute)}
+table.g td.sm{font-size:12.5px;text-align:left;min-width:150px;color:var(--mute)}
+.rowbtn{font-size:12px;font-weight:600;border:1px solid var(--acc);color:var(--acc);border-radius:6px;padding:2px 8px;background:var(--paper);white-space:nowrap}
+ol.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s;display:grid;gap:7px}
+ol.steps li{counter-increment:s;position:relative;padding-left:32px;font-size:16.5px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.btn{font:650 16px var(--sans);padding:11px 20px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.go2{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{flex:1 1 260px;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.saved{font-size:14px;color:var(--mute)}
+@media (max-width:820px){.mean{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.cal .d{padding:3px 3px 4px;min-height:54px}.cal .d .p{font-size:11px}.cal .d .o{display:none}}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop Extranet</span><span>Chỉnh nhanh › Cập nhật hàng loạt › Giá › Giá ngày</span><span>kích thước: medium</span><span>làn: kỹ (màn giá gửi lên OTA, nhưng chỉ thêm phần xem, không đổi cách lưu)</span></div>
+
+<h1>Xem giá từng ngày ngay ở Cập nhật hàng loạt</h1>
+<div class="said"><b>Bạn nói</b><q>Chọn cập nhật giá theo ngày, chọn khoảng thời gian, có thể display thêm cho thấy giá sẽ như thế nào theo từng ngày không? Điền ở đây chỉ thể hiện giá muốn cập nhật; muốn xem đã update chưa, giá từng ngày trong khoảng nhảy thế nào thì phải quay lại Bán phòng mới xem được.</q></div>
+
+<h2>Đang thế nào · ảnh của bạn</h2>
+<div class="fcol">
+ <div class="flab b">Cập nhật hàng loạt › Giá ngày <span class="chip">Ảnh chụp thật</span></div>
+ <div class="shot"><img src="/_blob/9ba433ed3c8d65104415955a24a276d6" alt="Cập nhật hàng loạt, Giá ngày: chỉ có ô khoảng ngày và bảy ô giá theo thứ, không thấy giá hiện tại"></div>
+ <div class="src">Smoke Test, màn hẹp, 14/11/2026. Loại phòng Suite with Terrace, chính sách STANDARD, khoảng 14/11 đến 30/11, bảy ô giá Thứ 2 đến Chủ nhật đang trống. Dưới khung chỉ còn khoảng trắng, không có chỗ nào cho thấy giá đang có theo từng ngày.</div>
+</div>
+<div class="note"><b>Mình thấy hai vấn đề</b>
+<p>1. Trước khi bấm Cập nhật, người dùng không thấy giá hiện đang có của từng ngày trong khoảng, nên không biết số mình nhập sẽ đổi những ngày nào.</p>
+<p>2. Sau khi bấm Cập nhật, phải sang Bán phòng mới biết đã lưu chưa và từng ngày ra giá bao nhiêu. Màn có sẵn khoảng trắng bên dưới để đặt phần xem.</p></div>
+
+<h2>Mình hiểu là một trong ba cách · Chọn 1</h2>
+<div class="mean">
+  <button type="button" class="mopt" data-mean="a" aria-pressed="true"><span class="k">A — đề xuất</span>
+    <div class="mini">
+      <div class="mr"><i class="nm"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mc"><i></i><i></i><i></i><i></i><i class="c"></i><i class="c"></i><i class="n"></i><i class="c"></i><i class="c"></i><i></i><i></i><i class="c"></i><i class="c"></i><i></i></div>
+      <div class="mc"><i class="c"></i><i class="c"></i><i></i><i></i><i class="c"></i><i class="c"></i><i></i></div></div>
+    <span class="lb">Dưới khung nhập có khối "Xem trước giá từng ngày": lịch tháng, mỗi ô ngày hiện giá hiện tại; ngày sẽ đổi hiện giá mới và giá cũ gạch ngang.</span>
+    <span class="sm">Thấy ngay ngày nào đổi, ngày nào giữ. Lịch 7 cột vừa cả điện thoại. Sau khi lưu, khối này đổi sang kết quả đã lưu.</span></button>
+  <button type="button" class="mopt" data-mean="b" aria-pressed="false"><span class="k">B</span>
+    <div class="mini">
+      <div class="mr"><i class="nm"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mr"><i class="nm"></i><i class="c"></i><i class="c"></i><i></i><i></i><i class="c"></i></div>
+      <div class="mr"><i class="nm"></i><i class="c"></i><i class="c"></i><i></i><i></i><i class="c"></i></div></div>
+    <span class="lb">Một bảng ngang hai dòng "Hiện tại" và "Sau cập nhật", mỗi ngày một cột, cuộn ngang, giống Bán phòng.</span>
+    <span class="sm">Quen mắt với Bán phòng; nhưng khoảng dài phải cuộn nhiều, và hẹp trên điện thoại.</span></button>
+  <button type="button" class="mopt" data-mean="c" aria-pressed="false"><span class="k">C</span>
+    <div class="mini">
+      <div class="mr"><i class="nm"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div><span class="mbtn">Xem ở Bán phòng ↗</span></div></div>
+    <span class="lb">Không hiện giá ở trang này. Chỉ thêm nút "Xem ở Bán phòng" mở nhanh Bán phòng đúng loại phòng, chính sách và khoảng ngày vừa chọn.</span>
+    <span class="sm">Ít việc nhất; nhưng vẫn phải qua trang khác, không giải quyết điều bạn muốn.</span></button>
+</div>
+
+<h2>Sau khi sửa (cách A), vẽ ở cỡ đọc được</h2>
+<div class="fcol">
+ <div class="flab a">Cập nhật hàng loạt › Giá ngày, đang nhập <span class="chip sk">Phác thảo, dữ liệu ví dụ</span></div>
+ <div class="card">
+  <div class="row2"><div class="fld"><small>Loại phòng</small><div class="box">Suite with Terrace</div></div><div class="fld"><small>Chính sách giá</small><div class="box">STANDARD</div></div></div>
+  <div class="row2"><div class="fld"><small>Từ ngày</small><div class="box">14/11/2026</div></div><div class="fld"><small>Đến ngày</small><div class="box">30/11/2026</div></div></div>
+  <div class="wk"><div>Thứ 2<div class="box">3.240.000</div></div><div>Thứ 3<div class="box">3.240.000</div></div><div>Thứ 4<div class="box">3.240.000</div></div><div>Thứ 5<div class="box">3.240.000</div></div><div>Thứ 6<div class="box">3.780.000</div></div><div>Thứ 7<div class="box">3.780.000</div></div><div>CN<div class="box">3.240.000</div></div></div>
+ </div>
+ <div class="card" style="margin-top:6px">
+  <div class="hd"><b>Xem trước giá từng ngày · Suite with Terrace, STANDARD</b><div class="sum"><span><b>12</b> ngày sẽ đổi</span><span><b>1</b> ngày mới</span><span><b>4</b> ngày giữ nguyên</span></div></div>
+  <div class="leg"><span><i class="sw c"></i> Sẽ đổi (giá mới, giá cũ gạch ngang)</span><span><i class="sw n"></i> Ngày chưa có giá, sẽ có giá mới</span><span><i class="sw k"></i> Giữ nguyên</span></div>
+  <b style="font-size:14px">Tháng 11/2026</b>
+  <div class="cal">
+   <div class="h">T2</div><div class="h">T3</div><div class="h">T4</div><div class="h">T5</div><div class="h">T6</div><div class="h">T7</div><div class="h">CN</div>
+   <div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"><span class="dn">1</span></div>
+   <div class="d out"><span class="dn">2</span></div><div class="d out"><span class="dn">3</span></div><div class="d out"><span class="dn">4</span></div><div class="d out"><span class="dn">5</span></div><div class="d out"><span class="dn">6</span></div><div class="d out"><span class="dn">7</span></div><div class="d out"><span class="dn">8</span></div>
+   <div class="d out"><span class="dn">9</span></div><div class="d out"><span class="dn">10</span></div><div class="d out"><span class="dn">11</span></div><div class="d out"><span class="dn">12</span></div><div class="d out"><span class="dn">13</span></div>
+   <div class="d k"><span class="dn">14</span><span class="p">3.780.000</span></div>
+   <div class="d n"><span class="dn">15</span><span class="p">3.240.000</span><span class="o">chưa có</span></div>
+   <div class="d c"><span class="dn">16</span><span class="p">3.240.000</span><span class="o">2.970.000</span></div>
+   <div class="d c"><span class="dn">17</span><span class="p">3.240.000</span><span class="o">2.970.000</span></div>
+   <div class="d c"><span class="dn">18</span><span class="p">3.240.000</span><span class="o">2.970.000</span></div>
+   <div class="d k"><span class="dn">19</span><span class="p">3.240.000</span></div>
+   <div class="d k"><span class="dn">20</span><span class="p">3.780.000</span></div>
+   <div class="d k"><span class="dn">21</span><span class="p">3.780.000</span></div>
+   <div class="d k"><span class="dn">22</span><span class="p">3.240.000</span></div>
+   <div class="d c"><span class="dn">23</span><span class="p">3.240.000</span><span class="o">2.970.000</span></div>
+   <div class="d c"><span class="dn">24</span><span class="p">3.240.000</span><span class="o">2.970.000</span></div>
+   <div class="d c"><span class="dn">25</span><span class="p">3.240.000</span><span class="o">2.970.000</span></div>
+   <div class="d c"><span class="dn">26</span><span class="p">3.240.000</span><span class="o">2.970.000</span></div>
+   <div class="d c"><span class="dn">27</span><span class="p">3.780.000</span><span class="o">3.240.000</span></div>
+   <div class="d c"><span class="dn">28</span><span class="p">3.780.000</span><span class="o">3.240.000</span></div>
+   <div class="d k"><span class="dn">29</span><span class="p">3.240.000</span></div>
+   <div class="d c"><span class="dn">30</span><span class="p">3.240.000</span><span class="o">2.970.000</span></div>
+   <div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div>
+  </div>
+  <div class="src">Ngày ngoài khoảng đã chọn mờ đi. Các con số trên là ví dụ. Khoảng dài nhiều tháng thì hiện từng tháng một, tháng nào cũng có tiêu đề riêng và cuộn dọc.</div>
+ </div>
+ <div class="flab a" style="margin-top:6px">Sau khi bấm Cập nhật: khối đổi sang kết quả đã lưu <span class="chip sk">Phác thảo</span></div>
+ <div class="card">
+  <div class="after">Đã lưu giá cho 17 ngày (14/11 đến 30/11). 13 ngày đã đổi, 4 ngày giữ nguyên.</div>
+  <div class="after bad">Chưa lưu được 2 ngày: 27/11 và 28/11. Thử lại sau ít phút. Các ngày còn lại đã lưu.</div>
+  <div class="src">Hai ví dụ: thành công (xanh) và có ngày lỗi (đỏ), đúng quy tắc chỉ có thông báo xanh và đỏ (BUG-1113-0004), chữ tiếng Việt dễ hiểu. Ô lịch sau khi lưu hiện giá thật đã lưu ở Bellhop cho từng ngày, ngày lỗi viền đỏ.</div>
+ </div>
+</div>
+<h2>Khi chọn nhiều hạng phòng một lúc</h2>
+<p style="margin:0 0 10px">Lịch tháng cho mỗi hạng sẽ rất dài khi chọn "Tất cả 11" hạng. Vì vậy mình đề xuất <b>đổi dạng hiện theo số hạng đang chọn</b>:</p>
+<ul style="margin:0 0 14px;padding-left:20px;font-size:16px">
+ <li><b>Một hạng phòng (một cặp):</b> lịch tháng như bản vẽ trên.</li>
+ <li><b>Nhiều hạng phòng:</b> một <b>bảng tổng quan</b>, mỗi hạng một dòng, mỗi ngày một cột (cuộn ngang nếu dài). Cuối dòng có tóm tắt "bao nhiêu ngày đổi" và nút <b>"Xem lịch"</b> để mở lịch tháng của đúng hạng đó ngay bên dưới dòng.</li>
+</ul>
+<div class="fcol">
+ <div class="flab a">Nhiều hạng phòng: bảng tổng quan, chính sách STANDARD <span class="chip sk">Phác thảo, dữ liệu ví dụ</span></div>
+ <div class="leg" style="margin-bottom:4px"><span><i class="sw c"></i> Sẽ đổi (giá mới, giá cũ gạch ngang)</span><span><i class="sw n"></i> Ngày chưa có giá, sẽ có giá mới</span><span><i class="sw k"></i> Giữ nguyên</span></div>
+ <div class="scroll">
+ <table class="g">
+  <thead><tr><th>HẠNG PHÒNG</th><th>T7<b>14</b></th><th>CN<b>15</b></th><th>T2<b>16</b></th><th>T3<b>17</b></th><th>T4<b>18</b></th><th>T5<b>19</b></th><th>T6<b>20</b></th><th>TÓM TẮT</th></tr></thead>
+  <tbody>
+   <tr><td><b>Suite with Terrace</b><br><span class="rowbtn">Xem lịch ▾</span></td><td class="k">3.780.000</td><td class="n">3.240.000<small>chưa có</small></td><td class="c">3.240.000<small>2.970.000</small></td><td class="c">3.240.000<small>2.970.000</small></td><td class="c">3.240.000<small>2.970.000</small></td><td class="k">3.240.000</td><td class="k">3.780.000</td><td class="sm">3 đổi · 1 mới · 3 giữ</td></tr>
+   <tr><td><b>Suite with Bathtub</b><br><span class="rowbtn">Xem lịch ▾</span></td><td class="k">3.780.000</td><td class="n">3.240.000<small>chưa có</small></td><td class="k">2.970.000</td><td class="k">2.970.000</td><td class="k">2.970.000</td><td class="c">3.240.000<small>2.970.000</small></td><td class="c">3.780.000<small>3.240.000</small></td><td class="sm">2 đổi · 1 mới · 4 giữ</td></tr>
+   <tr><td><b>Premier Room with Bathtub</b><br><span class="rowbtn">Xem lịch ▾</span></td><td class="k">3.240.000</td><td class="n">2.700.000<small>chưa có</small></td><td class="k">2.565.000</td><td class="k">2.565.000</td><td class="k">2.565.000</td><td class="k">2.700.000</td><td class="k">3.240.000</td><td class="sm">0 đổi · 1 mới · 6 giữ</td></tr>
+   <tr><td><b>Deluxe with Bathtub</b><br><span class="rowbtn">Xem lịch ▾</span></td><td class="c">2.700.000<small>2.500.000</small></td><td class="c">2.160.000<small>2.500.000</small></td><td class="c">2.025.000<small>2.500.000</small></td><td class="c">2.025.000<small>2.500.000</small></td><td class="c">2.025.000<small>2.500.000</small></td><td class="c">2.160.000<small>2.500.000</small></td><td class="c">2.700.000<small>2.500.000</small></td><td class="sm">7 đổi · 0 mới · 0 giữ</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <div class="src">Dòng đầu hạng và cột đầu đứng yên khi cuộn ngang. Cuối bảng có một dòng tổng: "12 ô sẽ đổi, 3 ô mới, 13 ô giữ nguyên". Chọn nhiều chính sách cho một hạng thì mỗi cặp (hạng, chính sách) một dòng, tên ghi "Hạng · Chính sách". Điện thoại cũng cuộn ngang trong khung riêng, không tràn trang.</div>
+</div>
+<div class="note"><b>Mình nêu ra, không tự quyết</b>
+<p>1. <b>Hiện giá cũ và giá mới cùng lúc.</b> Mình đề xuất hiện cả hai (giá mới to, giá cũ gạch ngang nhỏ) để thấy ngay khác biệt. Nếu bạn chỉ muốn một số (giá sau cập nhật) thì nói.</p>
+<p>2. <b>"Sau cập nhật" trước khi lưu là DỰ KIẾN</b> theo số bạn nhập, không phải giá đã lên kênh. Sau khi bấm Cập nhật thì hiện giá đã lưu ở Bellhop. Trạng thái "đã gửi lên kênh" vẫn theo thông báo hiện có, mình không thêm cột kênh ở bản này.</p>
+<p>3. <b>Nhiều loại phòng, nhiều chính sách ("Tất cả N").</b> Đã vẽ ở mục trên: một hạng thì lịch tháng, nhiều hạng thì bảng tổng quan mỗi hạng một dòng, bấm "Xem lịch" mở lịch của hạng đó. Số hạng tối đa hiện cùng lúc: dev báo lại nếu quá nhiều (ví dụ trên 20 dòng) thì chỉ hiện dòng tóm tắt và mở bảng khi bấm.</p>
+<p>4. <b>Chính sách tính giá tự động</b> (Giá thông minh, Giá linh động): giá của chúng tính ra từ giá gốc. Mình đề xuất khối xem chỉ hiện giá của đúng cặp đang nhập (như STANDARD), giá tính ra xem ở Bán phòng. Dev báo lại nếu cần khác.</p>
+<p>5. <b>Chọn "Giá theo thứ"</b> (tab bên cạnh Giá ngày): cùng một khối xem, vì cũng nhập theo khoảng ngày và thứ. Mình đề xuất làm cả hai tab cùng lúc.</p>
+<p>6. <b>Khoảng ngày dài:</b> không giới hạn để xem, nhưng chỉ tải các tháng đang mở. Dev báo lại cách giữ màn nhanh.</p></div>
+
+<h2>Thay đổi, nếu bạn duyệt</h2>
+<ol class="steps">
+<li>Thêm khối "Xem trước giá từng ngày" bên dưới khung nhập, cho cả "Giá ngày" và "Giá theo thứ".</li>
+<li>Khối là lịch tháng 7 cột (T2 đến CN); mỗi ô ngày hiện giá hiện đang có. Ngày sẽ đổi hiện giá mới và giá cũ gạch ngang; ngày chưa có giá hiện giá mới kèm "chưa có"; ngày giữ nguyên hiện giá xám.</li>
+<li>Dòng tóm tắt: bao nhiêu ngày sẽ đổi, bao nhiêu ngày mới, bao nhiêu ngày giữ nguyên.</li>
+<li>Giá xem trước cập nhật ngay khi người dùng đổi ô giá hoặc đổi khoảng ngày, không cần bấm gì thêm.</li>
+<li>Sau khi bấm Cập nhật và lưu xong: khối đổi sang giá đã lưu ở Bellhop cho từng ngày, kèm một dòng kết quả xanh hoặc đỏ (ngày lỗi viền đỏ).</li>
+<li>Chọn một cặp (loại phòng, chính sách): lịch tháng. Chọn nhiều cặp: bảng tổng quan mỗi cặp một dòng, cột là ngày, cuối dòng có tóm tắt và nút "Xem lịch" mở lịch tháng của cặp đó. Điện thoại: lịch 7 cột, bảng cuộn ngang trong khung riêng, không tràn trang.</li>
+<li>Giữ nguyên: cách nhập, cách lưu và gửi sang kênh, thanh tiến độ, các bộ lọc.</li>
+</ol>
+<div class="note" style="border-left-color:var(--ok)"><b style="color:var(--ok)">Đã có sẵn</b>Giá từng ngày đã hiển thị ở Bán phòng (cùng nguồn dữ liệu), bảng nhập giá, thanh tiến độ khi lưu khoảng dài (IMP-1111-0005) và thông báo xanh/đỏ (BUG-1113-0004). Bản này chỉ thêm khối xem ở Cập nhật hàng loạt, không đổi cách lưu.</div>
+
+<div class="acts">
+  <button type="button" class="btn go2" id="ok">✓ Duyệt · xem ticket trước</button>
+  <button type="button" class="btn" id="chg">✎ Sửa</button>
+  <textarea id="note" placeholder="Cần sửa gì (ví dụ chỉ hiện một số, đổi cách xếp)"></textarea>
+  <span class="saved" id="saved"></span>
+</div>
+</div>
+<script>
+(function(){
+ var db=null,me=null,DOC="previews/cap-nhat-xem-gia-tung-ngay",state={};
+ function paint(){document.getElementById("saved").textContent=state.at?("đã lưu "+new Date(state.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})):"";}
+ async function save(v){var t=document.getElementById("note").value;
+  state=Object.assign({},state,{verdict:v,note:t,choice:(document.querySelector('[data-mean][aria-pressed="true"]')||{dataset:{}}).dataset.mean,by:me,at:new Date().toISOString()});
+  paint(); if(db){try{await db.doc(DOC).set(state);}catch(e){}}}
+ document.addEventListener("click",function(e){
+  var m=e.target.closest("[data-mean]"); if(m){document.querySelectorAll("[data-mean]").forEach(function(x){x.setAttribute("aria-pressed",String(x===m));});return;}
+  if(e.target.id==="ok")save("ok"); if(e.target.id==="chg")save("change");});
+ (async function(){var c=window.claude; if(!c||!c.use)return; db=await c.use("db"); var u=await c.use("user");
+  try{me=u?await u.id():null;}catch(e){} if(db)db.doc(DOC).onSnapshot(function(d){if(d.exists){state=d.data();paint();}},function(){});})();
+})();
+</script>

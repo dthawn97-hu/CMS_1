@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Download, Pencil, Trash2 } from 'lucide-react';
-import { Btn, ask, toast } from '../ui.jsx';
+import { ExportBtn, Btn, ask, toast } from '../ui.jsx';
 import { Filters, Lbl, Modal, Table, dmy } from './FinanceFunds.jsx';
 
 // ponytail: dữ liệu mẫu nằm trong state của trang (chưa có API cổng thông báo lưu trú) — nối API / xuất đúng mẫu Excel của công an khi có chuẩn nộp
@@ -33,7 +33,7 @@ export default function StayNotice() {
   const inp = (k, l, p = {}) => <Lbl l={l}><input className="field" value={f[k]} onChange={e => set({ [k]: e.target.value })} {...p} /></Lbl>;
   return <><div className="text-center mb-5"><h2 className="font-serif font-bold text-ink text-xl max-md:text-base uppercase">Danh sách thông báo lưu trú cho công dân Việt Nam</h2><p className="text-sm text-red-600 italic mt-1">(*Lưu ý: Người khai báo chịu trách nhiệm trước pháp luật về các nội dung thông tin cung cấp)</p></div>
     <Filters><Lbl l="Ngày đến từ" className="w-44 max-md:!w-full"><input type="date" className="field" value={d1} onChange={e => setD1(e.target.value)} /></Lbl><Lbl l="đến" className="w-44 max-md:!w-full"><input type="date" className="field" value={d2} min={d1} onChange={e => setD2(e.target.value)} /></Lbl>
-      <Lbl l="Tìm kiếm" className="flex-1 min-w-[200px] max-md:basis-full"><input className="field" placeholder="Tên, số giấy tờ, SĐT, số phòng..." value={q} onChange={e => setQ(e.target.value)} /></Lbl><Btn kind="ghost" onClick={exp}><Download className="w-4 h-4 inline -mt-0.5 mr-1.5" />Xuất Excel (CSV)</Btn></Filters>
+      <Lbl l="Tìm kiếm" className="flex-1 min-w-[200px] max-md:basis-full"><input className="field" placeholder="Tên, số giấy tờ, SĐT, số phòng..." value={q} onChange={e => setQ(e.target.value)} /></Lbl><ExportBtn onClick={exp}><Download className="w-4 h-4 inline -mt-0.5 mr-1.5" />Xuất Excel (CSV)</ExportBtn></Filters>
     <Table nowrap tIdx={0} sIdx={1} empty="Chưa có khách nào cần thông báo lưu trú" cols={[...COLS.map(c => c[1]), 'Thao tác']}
       rows={list.map(r => [...COLS.map(([k]) => k === 'name' ? <b className="whitespace-nowrap">{r.name}</b> : <span className="whitespace-nowrap">{show(r, k)}</span>), <div className="flex gap-3 justify-end"><button type="button" title="Sửa" className="text-slate-500 hover:text-ink" onClick={() => setF({ ...r })}><Pencil className="w-4 h-4" /></button><button type="button" title="Xoá" className="text-red-500" onClick={() => del(r)}><Trash2 className="w-4 h-4" /></button></div>])} />
     {f && <Modal title={'Sửa thông tin lưu trú'} w={760} onClose={() => setF(null)}>

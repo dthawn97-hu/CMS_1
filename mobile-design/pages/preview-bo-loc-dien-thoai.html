@@ -1,0 +1,87 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bộ lọc đặt phòng trên điện thoại</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#eef1f5;color:#14213d;font:14px/1.45 system-ui,sans-serif}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 10px}p{margin:0 0 8px;color:#56627a}
+button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:6px;max-width:340px}
+.ph{width:340px;height:660px;background:#f7f8fa;border:1px solid #cfd6e0;border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.hd{height:46px;flex:none;background:#fff;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;padding:0 12px;font-weight:600}
+.top{padding:10px;display:flex;gap:8px}.top button:first-child{flex:1;text-align:left;color:#64748b}
+.card{margin:0 10px 8px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
+.ov{position:absolute;inset:0;background:rgba(15,23,42,.4);display:flex;align-items:flex-end}
+.sh{width:100%;max-height:88%;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column}
+.th{display:flex;align-items:center;gap:8px;padding:14px 16px 8px}.th b{flex:1;font-size:16px}
+.sc{overflow:auto;padding:4px 16px 12px;min-height:0}
+.ft{display:flex;gap:8px;padding:10px 16px 16px;border-top:1px solid #e2e8f0}.ft button{flex:1}
+.pri{background:#14213d;color:#fff;border-color:#14213d}
+label{display:block;font-size:12px;font-weight:600;color:#64748b;margin-bottom:10px}
+.sel,input[type=text]{display:flex;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #d5dce6;border-radius:10px;font:14px system-ui;color:#14213d;text-align:left;justify-content:space-between;background:#fff}
+.it{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:8px;padding:12px}
+.it.on{background:#f1faf8;border-left-color:#3d8c84;color:#2f7d70;font-weight:600}
+.cap{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#98a2b3;margin:10px 0 2px}
+.ck{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f1f5f9;font-size:14px;font-weight:400;color:#14213d;margin:0}
+.ck input{width:18px;height:18px;accent-color:#3d8c84}
+.s{width:210px;height:360px;font-size:12px}.s .sh{font-size:12px}
+.fl{height:30px;border:1px solid #d5dce6;border-radius:8px;margin-bottom:8px}
+.sys{background:#fff;border:1px solid #777;margin-top:-8px;margin-bottom:8px}.sys div{padding:5px 8px}.sys .h{background:#3367cf;color:#fff}
+.chip{display:inline-block;border:1px solid #d5dce6;border-radius:99px;padding:5px 9px;margin:0 4px 6px 0}.chip.on{background:#f1faf8;border-color:#3d8c84;color:#2f7d70;font-weight:700}
+.pick{outline:3px solid #3d8c84;outline-offset:2px}
+ol{padding-left:18px;max-width:660px}li{margin-bottom:5px}
+</style></head><body>
+<h1>Bộ lọc đặt phòng: cùng một kiểu với hệ thống</h1>
+<p>Lời bạn: "Các filter này đang không phù hợp." Dữ liệu trong bản vẽ là mẫu.</p>
+<div class="row">
+<figure><figcaption>Sau · bấm thử "Bộ lọc", từng ô và "Thêm bộ lọc"</figcaption>
+<div class="ph" id="ph"><div class="hd">Khách sạn A</div>
+<div class="top"><button>Tên khách, mã đặt phòng, phòng</button><button id="open">Bộ lọc</button><button>…</button></div>
+<div class="card"><b>Khách A</b><br>206 · 1 đêm<br><span style="color:#64748b">Đã trả phòng</span></div>
+<div class="card"><b>Khách B</b><br>301 · 2 đêm<br><span style="color:#64748b">Đã nhận phòng</span></div></div></figure>
+<figure><figcaption>Trước (vẽ lại theo ảnh): danh sách kiểu trình duyệt đè lên bảng lọc</figcaption>
+<div class="ph" style="height:660px"><div class="hd">Khách sạn A</div><div class="ov"><div class="sh"><div class="th"><b>Bộ lọc</b></div><div class="sc"><label>Loại</label><div class="fl" style="border:2px solid #d99a2b"></div><div class="sys"><div>Tất cả</div><div>Chờ</div><div>Xác nhận</div><div class="h">Chưa đến</div><div>Đã nhận phòng</div><div>Đang ở</div><div>Trả phòng muộn</div><div>Đã trả phòng</div><div>Vắng mặt</div><div>Huỷ</div></div><label>Trạng thái</label><div class="fl"></div></div><div class="ft"><button>Đặt lại</button><button class="pri">Áp dụng</button></div></div></div></div></figure>
+</div>
+
+<h2>Ba cách hiểu</h2>
+<div class="row">
+<figure><figcaption>A (đề xuất): bấm ô, bảng chọn trượt lên</figcaption><div class="ph s pick"><div class="ov"><div class="sh"><div class="th"><b>Trạng thái</b>✕</div><div class="sc"><div class="it">Tất cả</div><div class="it on">Chưa đến</div><div class="it">Đang ở</div><div class="it">Huỷ</div></div></div></div></div></figure>
+<figure><figcaption>B: bày sẵn các lựa chọn thành nút tròn</figcaption><div class="ph s"><div class="ov"><div class="sh"><div class="th"><b>Bộ lọc</b></div><div class="sc"><label>Trạng thái</label><span class="chip">Tất cả</span><span class="chip">Chờ</span><span class="chip">Xác nhận</span><span class="chip on">Chưa đến</span><span class="chip">Đã nhận phòng</span><span class="chip">Đang ở</span><span class="chip">Trả phòng muộn</span><span class="chip">Đã trả phòng</span><span class="chip">Vắng mặt</span><span class="chip">Huỷ</span></div></div></div></div></figure>
+<figure><figcaption>C: danh sách mở ngay dưới ô, đẩy phần sau xuống</figcaption><div class="ph s"><div class="ov"><div class="sh"><div class="th"><b>Bộ lọc</b></div><div class="sc"><label>Trạng thái</label><div class="fl"></div><div class="it">Tất cả</div><div class="it on">Chưa đến</div><div class="it">Đang ở</div><label>Tên khách</label><div class="fl"></div></div></div></div></div></figure>
+</div>
+
+<h2>Thay đổi (theo A)</h2>
+<ol>
+<li>Bấm ô Loại, Lọc nhanh, Trạng thái: mở bảng chọn từ dưới lên, mục đang chọn tô xanh. Chọn xong quay lại Bộ lọc.</li>
+<li>"Thêm bộ lọc": mở thành một bảng riêng, có nhóm, "Mặc định" ở góc trên, nút "Xong" dính đáy. Không còn khung nổi đè lên.</li>
+<li>Viền cam và danh sách xanh của trình duyệt biến mất.</li>
+<li>Các ô lọc, cách lọc, "Đặt lại", "Áp dụng" giữ nguyên. Máy tính không đổi.</li>
+</ol>
+<p>Cỡ: <b>nhỏ</b>. Sửa tiếp theo IMP-1221-0015 (màn này). Danh sách "Thêm bộ lọc" chỉ vẽ những mục thấy trong ảnh, khi làm giữ đủ như hiện tại.</p>
+<script>
+const ST=['Tất cả','Chờ','Xác nhận','Chưa đến','Đã nhận phòng','Đang ở','Trả phòng muộn','Đã trả phòng','Vắng mặt','Huỷ'];
+const G={'Thông tin khách':['Tên khách','Ngày sinh','SĐT','Email','CMND','Địa chỉ','Quốc tịch','Hộ chiếu'],'Thông tin đặt phòng':['Mã đặt phòng','Mã OTA','Nguồn','Công ty','Thị trường','Trạng thái','Loại giá hoa hồng','Mã CMS','Số hóa đơn','Nhóm nguồn']};
+const DEF=['Tên khách','Mã đặt phòng','Trạng thái'];
+const OPT={'Loại':['Tất cả đặt phòng'],'Lọc nhanh':['Tất cả'],'Trạng thái':ST};
+let val={},on=[...DEF];
+const ph=document.getElementById('ph');
+function sheet(title,body,foot,right){ph.querySelector('.ov')?.remove();const o=document.createElement('div');o.className='ov';
+ o.innerHTML=`<div class="sh"><div class="th"><b>${title}</b>${right||''}<button class="x">✕</button></div><div class="sc">${body}</div>${foot||''}</div>`;ph.appendChild(o);return o}
+const shut=()=>ph.querySelector('.ov')?.remove();
+function main(){
+ const sel=n=>`<label>${n}<button class="sel" data-n="${n}"><span>${val[n]||OPT[n][0]}</span><span>⌄</span></button></label>`;
+ const extra=on.map(n=>OPT[n]?sel(n):`<label>${n}<input type="text" data-t="${n}" placeholder="${n}" value="${val[n]||''}"></label>`).join('');
+ const o=sheet('Bộ lọc',sel('Loại')+sel('Lọc nhanh')+extra+'<button class="sel" id="more" style="justify-content:center;font-weight:700">Thêm bộ lọc</button>','<div class="ft"><button id="rs">Đặt lại</button><button class="pri" id="ap">Áp dụng</button></div>');
+ o.querySelector('.x').onclick=o.querySelector('#ap').onclick=shut;
+ o.querySelector('#rs').onclick=()=>{val={};main()};
+ o.querySelector('#more').onclick=more;
+ o.querySelectorAll('[data-t]').forEach(i=>i.oninput=()=>val[i.dataset.t]=i.value);
+ o.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>pick(b.dataset.n))}
+function pick(n){const cur=val[n]||OPT[n][0];const o=sheet(n,OPT[n].map(v=>`<button class="it ${v===cur?'on':''}">${v}</button>`).join(''));
+ o.querySelector('.x').onclick=main;o.querySelectorAll('.it').forEach(b=>b.onclick=()=>{val[n]=b.textContent;main()})}
+function more(){const o=sheet('Thêm bộ lọc',Object.entries(G).map(([g,l])=>`<div class="cap">${g}</div>`+l.map(n=>`<label class="ck"><input type="checkbox" value="${n}" ${on.includes(n)?'checked':''}>${n}</label>`).join('')).join(''),'<div class="ft"><button class="pri" id="ok">Xong</button></div>','<button id="df">Mặc định</button>');
+ o.querySelectorAll('input').forEach(c=>c.onchange=()=>{on=c.checked?[...on,c.value]:on.filter(x=>x!==c.value)});
+ o.querySelector('#df').onclick=()=>{on=[...DEF];more()};
+ o.querySelector('.x').onclick=o.querySelector('#ok').onclick=main}
+document.getElementById('open').onclick=main;
+main();
+</script></body></html>

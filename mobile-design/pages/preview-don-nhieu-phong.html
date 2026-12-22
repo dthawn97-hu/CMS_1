@@ -1,0 +1,183 @@
+<title>Đơn nhiều phòng: giá từng phòng</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--no-soft:#FBE7E4;--hold:#A8761C;--hold-soft:#F8EFDE;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1311;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1311;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);font-variant-numeric:tabular-nums;padding-inline:18px;padding-block:0 40px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:26px 0 12px;text-wrap:balance}
+h2{font-size:21px;font-weight:700;margin:32px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.strip span{font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.said{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.said b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.said q{font-size:19px;quotes:"“" "”"}
+.mean{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:10px}
+.mopt{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:12px;display:grid;gap:9px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0;align-content:start}
+.mopt[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.mopt .k{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.mopt .lb{font-size:15px;font-weight:650}
+.web{width:100%;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper);min-width:0}
+.web .u{background:var(--sunk);font-family:var(--mono);font-size:11px;color:var(--mute);padding:6px 9px;border-bottom:1px solid var(--line)}
+.web .b{padding:10px;font-size:13px;overflow-x:auto}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--hold-soft);color:var(--hold)}
+.flab{font-size:14.5px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.flab.b{color:var(--no)}.flab.a{color:var(--ok)}
+.src{font-size:12.5px;color:var(--mute);margin-top:6px}
+ol.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s;display:grid;gap:7px}
+ol.steps li{counter-increment:s;position:relative;padding-left:32px;font-size:17px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--hold);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.note b.t{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hold);margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.btn{font:650 16px var(--sans);padding:11px 20px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{flex:1 1 260px;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.saved{font-size:14px;color:var(--mute)}
+.tiny{font-size:13px;color:var(--mute);margin:0 0 18px}
+
+/* order-list drawings */
+.ol{min-width:620px;font-size:11.5px;line-height:1.35;display:grid}
+.ol .r{display:grid;gap:0 8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 6px;min-height:44px}
+.ol .h{color:var(--mute);font-size:9px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;min-height:0;padding-block:6px}
+.ol .num{text-align:right}
+.ol small{display:block;color:var(--mute);font-size:9.5px}
+.ol b{font-weight:650}
+.ol .par{background:var(--sunk)}
+.ol .kid{padding-left:22px}
+.ol .kid .nm{color:var(--ink);font-weight:600}
+.ol .kid.sub{padding-left:40px;background:var(--paper);color:var(--mute);min-height:30px;border-bottom:1px dashed var(--line)}
+.ol .ch{display:inline-block;padding:0 6px;border-radius:5px;background:var(--acc-soft);color:var(--acc);font-size:9px;font-weight:600}
+.ol .pl{display:inline-block;padding:0 7px;border-radius:5px;border:1px solid var(--ok);color:var(--ok);font-size:9px;font-weight:600}
+.ol .pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:9.5px;font-weight:600;background:#F6E7B4;color:#7A5A00}
+.ol .n2{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 7px;font-size:9px;font-weight:600;margin-left:4px}
+.ol .ex{color:var(--mute);margin-left:4px;font-size:9px}
+.oA .r{grid-template-columns:1.9fr 1fr .95fr .95fr .6fr}
+.oB .r{grid-template-columns:1.5fr 1.05fr .85fr .95fr .9fr .6fr}
+.oC .r{grid-template-columns:1.9fr 1fr 1.2fr .95fr .6fr}
+.oO .r{grid-template-columns:1.9fr 1fr .95fr .95fr .6fr}
+.bad{color:var(--no);font-weight:650}
+/* detail drawing */
+.dt{display:grid;gap:8px;font-size:11.5px;line-height:1.4;max-width:520px}
+.dt .sec{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700;border-bottom:1px solid var(--line);padding:6px 0 3px}
+.dt .kv{display:grid;grid-template-columns:130px 1fr;gap:2px 10px}
+.dt .kv span:nth-child(odd){color:var(--mute)}
+.dt .rm{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:5px}
+.dt .rm .hd{display:flex;justify-content:space-between;gap:8px;font-weight:650}
+.dt .rm .hd span:last-child{font-weight:700}
+.dt table{border-collapse:collapse;width:100%;font-size:11px}
+.dt td,.dt th{padding:3px 4px;text-align:left;border-bottom:1px dashed var(--line)}
+.dt th{font-size:9px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.dt td:last-child,.dt th:last-child{text-align:right}
+.dt tr.sum td{font-weight:700;border-bottom:0}
+.dt .mono{font-family:var(--mono);font-size:9.5px;color:var(--mute)}
+mark{background:var(--ok-soft);color:inherit;outline:2px solid var(--ok);outline-offset:1px;border-radius:4px}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop · Extranet</span><span>Đặt phòng → Danh sách đặt phòng + Chi tiết đặt phòng</span><span>đơn Agoda Peter Edwards, 2 phòng (ảnh bạn gửi)</span><span>kích thước: medium</span><span>ghi vào BUG-1012-0009 và IMP-1012-0012</span></div>
+
+<h1>Đơn nhiều phòng: mỗi phòng hiện giá và gói giá của chính nó, như Channex</h1>
+<div class="said"><b>Bạn nói</b><q>Đơn này có 2 phòng nhưng chỉ hiển thị giá tổng đơn ở phòng thứ 2 (Bellhop). Cần hiển thị đầy đủ như trong Channex. RO - Agoda trong hình là gói giá, cũng cần hiển thị luôn.</q></div>
+
+<div class="note"><b class="t">Em lấy từ ảnh của bạn</b><b>Ảnh Channex:</b> mỗi phòng một khối: Deluxe Double Room, 12/10 → 14/10; giá từng đêm (12/10: 376.626 ₫, 13/10: 376.626 ₫) kèm <b>gói giá "RO – Agoda"</b>; cộng phòng 753.252 ₫; số khách; mã khuyến mãi "Super Saver". Hai phòng cộng lại 1.506.504 ₫. <b>Ảnh Bellhop:</b> dòng đơn "2 phòng" ghi 1.506.504 ₫ đúng; "Phòng 1/2" ghi "—", <b>"Phòng 2/2" ghi 1.506.504 ₫ (cả đơn, màu xám)</b>, nên nhìn như phòng 2 giá 1.506.504 và phòng 1 không có giá. Chưa có chỗ nào hiện gói giá "RO – Agoda".</div>
+
+<h2>Danh sách đặt phòng: bạn chọn một cách · Chọn 1</h2>
+<p class="tiny">Cả ba cách đều: <b>mỗi phòng hiện giá phòng đó (753.252 ₫)</b>, <b>hiện gói giá "RO – Agoda"</b>, và <b>tổng đơn 1.506.504 ₫ chỉ hiện một lần ở dòng đơn</b>. Khác nhau ở chỗ đặt gói giá và giá từng đêm. Giá là giá gốc (net) như hiện nay.</p>
+<div class="mean">
+
+  <button type="button" class="mopt" data-mean="a" aria-pressed="true"><span class="k">A — đề xuất</span>
+    <div class="web"><div class="u">Danh sách đặt phòng · bảng 5 cột</div><div class="b"><div class="ol oA">
+      <div class="r h"><span>Khách</span><span>Lưu trú</span><span class="num">Tổng cộng</span><span>Trạng thái</span><span>Đặt lúc</span></div>
+      <div class="r par"><span><b>Peter Edwards</b><span class="n2">2 phòng ⌃</span><small><span class="ch">Agoda</span> 5850676f…6e21</small></span><span>12-10 → 14/10/2026<small>2 đêm</small></span><span class="num"><b>1.506.504 ₫</b><small>tổng đơn</small></span><span><span class="pill">Chờ xử lý</span><small>(hết phòng)</small></span><span>10:01<small>12/10/2026</small></span></div>
+      <div class="r kid"><span><span class="nm">↳ Phòng 1/2 · Deluxe Double Room</span><small><mark><span class="pl">RO – Agoda</span></mark> · Super Saver</small></span><span>12-10 → 14/10/2026</span><span class="num"><mark><b>753.252 ₫</b></mark><small>phòng này <span class="ex">▾ từng đêm</span></small></span><span><span class="pill">Chờ xử lý</span></span><span>10:01<small>12/10/2026</small></span></div>
+      <div class="r kid sub"><span>12/10 · RO – Agoda</span><span></span><span class="num">376.626 ₫</span><span></span><span></span></div>
+      <div class="r kid sub"><span>13/10 · RO – Agoda</span><span></span><span class="num">376.626 ₫</span><span></span><span></span></div>
+      <div class="r kid"><span><span class="nm">↳ Phòng 2/2 · Deluxe Double Room</span><small><mark><span class="pl">RO – Agoda</span></mark> · Super Saver</small></span><span>12-10 → 14/10/2026</span><span class="num"><mark><b>753.252 ₫</b></mark><small>phòng này <span class="ex">▸ từng đêm</span></small></span><span><span class="pill">Chờ xử lý</span></span><span>10:01<small>12/10/2026</small></span></div>
+    </div></div></div>
+    <span class="lb">Gói giá nằm <b>dưới tên phòng</b> bằng nhãn nhỏ (kèm tên khuyến mãi); giá phòng ở cột Tổng cộng, nhãn nhỏ "phòng này". Bấm <b>▾ từng đêm</b> mở giá từng ngày như Channex (hình trên mở ở Phòng 1/2). Giữ bảng 5 cột đã duyệt (IMP-1009-0010).</span></button>
+
+  <button type="button" class="mopt" data-mean="b" aria-pressed="false"><span class="k">B</span>
+    <div class="web"><div class="u">Danh sách đặt phòng · thêm cột "Gói giá"</div><div class="b"><div class="ol oB">
+      <div class="r h"><span>Khách</span><span>Lưu trú</span><span>Gói giá</span><span class="num">Tổng cộng</span><span>Trạng thái</span><span>Đặt lúc</span></div>
+      <div class="r par"><span><b>Peter Edwards</b><span class="n2">2 phòng ⌃</span><small><span class="ch">Agoda</span> 5850676f…6e21</small></span><span>12-10 → 14/10/2026<small>2 đêm</small></span><span>RO – Agoda</span><span class="num"><b>1.506.504 ₫</b><small>tổng đơn</small></span><span><span class="pill">Chờ xử lý</span></span><span>10:01<small>12/10/2026</small></span></div>
+      <div class="r kid"><span><span class="nm">↳ Phòng 1/2</span><small>Deluxe Double Room</small></span><span>12-10 → 14/10/2026</span><span><span class="pl">RO – Agoda</span></span><span class="num"><b>753.252 ₫</b></span><span><span class="pill">Chờ xử lý</span></span><span>10:01<small>12/10/2026</small></span></div>
+      <div class="r kid"><span><span class="nm">↳ Phòng 2/2</span><small>Deluxe Double Room</small></span><span>12-10 → 14/10/2026</span><span><span class="pl">RO – Agoda</span></span><span class="num"><b>753.252 ₫</b></span><span><span class="pill">Chờ xử lý</span></span><span>10:01<small>12/10/2026</small></span></div>
+    </div></div></div>
+    <span class="lb">Thêm <b>cột "Gói giá"</b> riêng, mỗi phòng một dòng, giá phòng ở Tổng cộng. Dễ đọc theo cột, nhưng bảng thêm một cột (6 cột), và <b>giá từng đêm chỉ xem được trong Chi tiết đặt phòng</b>.</span></button>
+
+  <button type="button" class="mopt" data-mean="c" aria-pressed="false"><span class="k">C</span>
+    <div class="web"><div class="u">Danh sách đặt phòng · tổng đơn ghi công thức, dòng phòng không có giá</div><div class="b"><div class="ol oC">
+      <div class="r h"><span>Khách</span><span>Lưu trú</span><span class="num">Tổng cộng</span><span>Trạng thái</span><span>Đặt lúc</span></div>
+      <div class="r par"><span><b>Peter Edwards</b><span class="n2">2 phòng ⌃</span><small><span class="ch">Agoda</span> 5850676f…6e21</small></span><span>12-10 → 14/10/2026<small>2 đêm</small></span><span class="num"><b>1.506.504 ₫</b><small>2 phòng × 753.252 ₫</small></span><span><span class="pill">Chờ xử lý</span></span><span>10:01<small>12/10/2026</small></span></div>
+      <div class="r kid"><span><span class="nm">↳ Phòng 1/2 · Deluxe Double Room</span><small><span class="pl">RO – Agoda</span></small></span><span>12-10 → 14/10/2026</span><span class="num" style="color:var(--mute)">—</span><span><span class="pill">Chờ xử lý</span></span><span>10:01</span></div>
+      <div class="r kid"><span><span class="nm">↳ Phòng 2/2 · Deluxe Double Room</span><small><span class="pl">RO – Agoda</span></small></span><span>12-10 → 14/10/2026</span><span class="num" style="color:var(--mute)">—</span><span><span class="pill">Chờ xử lý</span></span><span>10:01</span></div>
+    </div></div></div>
+    <span class="lb">Tổng đơn ghi <b>công thức "2 phòng × 753.252 ₫"</b> ở dòng đơn; các dòng phòng chỉ ghi phòng và gói giá, <b>không có giá</b>. Gọn nhất, nhưng <b>không thấy giá riêng từng phòng</b> khi hai phòng khác giá, và trái với "hiển thị đầy đủ như Channex".</span></button>
+</div>
+
+<h2>Chi tiết đặt phòng: thiết kế (một cách, theo Channex)</h2>
+<div class="flab a">Sau <span class="chip">Phác thảo, dữ liệu từ ảnh Channex</span></div>
+<div class="web"><div class="u">Chi tiết đặt phòng · AGO-1065126954</div><div class="b"><div class="dt">
+  <div class="sec">Thông tin chính</div>
+  <div class="kv"><span>Mã đặt phòng</span><span><b>AGO-1065126954</b> ⧉</span><span>Mã OTA</span><span>1065126954</span><span>Kênh</span><span>Agoda · Ninh Bình Premier Hotel</span><span>Ngày đặt</span><span>12/10/2026</span><span>Lưu trú</span><span>12/10 → 14/10/2026 (2 đêm), 2 phòng</span><span>Khách</span><span>4 người lớn · 0 trẻ em · 0 em bé</span><span>Tổng tiền</span><span><b>1.506.504 ₫</b></span></div>
+  <div class="sec">Phòng</div>
+  <div class="rm"><div class="hd"><span>Phòng 1/2 · Deluxe Double Room</span><span>753.252 ₫</span></div>
+    <table><tr><th>Ngày</th><th>Gói giá</th><th>Số tiền</th></tr><tr><td>12/10/2026</td><td><mark>RO – Agoda</mark></td><td>376.626 ₫</td></tr><tr><td>13/10/2026</td><td><mark>RO – Agoda</mark></td><td>376.626 ₫</td></tr><tr class="sum"><td colspan="2">Cộng phòng</td><td>753.252 ₫</td></tr></table>
+    <div class="kv"><span>Số khách</span><span>2 người lớn · 0 trẻ em · 0 em bé</span><span>Khuyến mãi</span><span>Super Saver</span></div></div>
+  <div class="rm"><div class="hd"><span>Phòng 2/2 · Deluxe Double Room</span><span>753.252 ₫</span></div>
+    <table><tr><th>Ngày</th><th>Gói giá</th><th>Số tiền</th></tr><tr><td>12/10/2026</td><td><mark>RO – Agoda</mark></td><td>376.626 ₫</td></tr><tr><td>13/10/2026</td><td><mark>RO – Agoda</mark></td><td>376.626 ₫</td></tr><tr class="sum"><td colspan="2">Cộng phòng</td><td>753.252 ₫</td></tr></table>
+    <div class="kv"><span>Số khách</span><span>2 người lớn · 0 trẻ em · 0 em bé</span><span>Khuyến mãi</span><span>Super Saver</span></div></div>
+  <div class="sec">Chi phí đơn</div>
+  <div class="kv"><span>Tổng tiền</span><span><b>1.506.504 ₫</b> (= 753.252 ₫ × 2 phòng)</span><span>Phương thức</span><span>Chuyển khoản</span><span>Tiền cọc</span><span>—</span><span>Thu tiền</span><span>OTA thu</span></div>
+</div></div></div>
+<div class="src">Mỗi phòng một khối đúng như Channex: giá từng đêm kèm <b>gói giá (RO – Agoda)</b>, cộng phòng, số khách, khuyến mãi. Cuối đơn có đối chiếu "tổng = giá phòng × số phòng" khi các phòng cùng giá; nếu khác giá thì ghi cộng từng phòng.</div>
+
+<h2>Trước (hiện tại)</h2>
+<div class="flab b">Danh sách <span class="chip">Vẽ lại từ ảnh bạn gửi</span></div>
+<div class="web"><div class="u">Danh sách đặt phòng · hiện tại</div><div class="b"><div class="ol oO">
+  <div class="r h"><span>Khách</span><span>Lưu trú</span><span class="num">Tổng cộng</span><span>Trạng thái</span><span>Đặt lúc</span></div>
+  <div class="r par"><span><b>Peter Edwards</b><span class="n2">2 phòng ⌃</span><small><span class="ch">Agoda</span> 5850676f…6e21</small></span><span>12-10 → 14/10/2026<small>2 đêm</small></span><span class="num"><b>1.506.504 ₫</b></span><span><span class="pill">Chờ xử lý</span></span><span>10:01<small>12/10/2026</small></span></div>
+  <div class="r kid"><span><span class="nm">↳ Phòng 1/2</span><small><span class="ch">Agoda</span> 5850676f…6e21</small></span><span>12-10 → 14/10/2026</span><span class="num" style="color:var(--mute)">—</span><span><span class="pill">Chờ xử lý</span></span><span>10:01</span></div>
+  <div class="r kid"><span><span class="nm">↳ Phòng 2/2</span><small><span class="ch">Agoda</span> 5850676f…6e21</small></span><span>12-10 → 14/10/2026</span><span class="num bad">1.506.504 ₫</span><span><span class="pill">Chờ xử lý</span></span><span>10:01</span></div>
+</div></div></div>
+<div class="src">Phòng 1/2 ghi "—"; <b>Phòng 2/2 ghi 1.506.504 ₫ (cả đơn)</b>; không có gói giá. Chi tiết đặt phòng chỉ hiện một số, không có giá từng đêm.</div>
+
+<h2>Thay đổi (cách A)</h2>
+<ol class="steps">
+  <li><b>Danh sách:</b> mỗi dòng phòng hiện <b>giá của chính phòng đó</b> (753.252 ₫), nhãn nhỏ "phòng này"; dòng đơn hiện <b>tổng đơn</b> một lần (1.506.504 ₫), nhãn "tổng đơn". Hết cảnh "—" ở phòng 1 và cả đơn ở phòng 2.</li>
+  <li><b>Gói giá:</b> mỗi dòng phòng có nhãn <b>gói giá (RO – Agoda)</b> dưới tên phòng, kèm tên khuyến mãi (Super Saver) nếu có.</li>
+  <li><b>Giá từng đêm:</b> bấm "▾ từng đêm" ở dòng phòng mở từng ngày (ngày · gói giá · số tiền), như Channex.</li>
+  <li><b>Chi tiết đặt phòng:</b> mỗi phòng một khối, có giá từng đêm kèm gói giá, cộng phòng, số khách, khuyến mãi; cuối đơn có tổng và đối chiếu.</li>
+  <li>Số liệu lấy <b>đúng giá từng phòng và từng đêm mà Channex trả về</b>, không tự chia. Chỉ khi một kênh không trả giá từng phòng mới chia đều và ghi nhỏ "chia đều".</li>
+  <li>Giữ giá gốc (net) như hiện nay; điện thoại (dưới 840 px): thẻ phòng hiện giá phòng và gói giá, tổng đơn chỉ ở thẻ đơn.</li>
+</ol>
+
+<div class="note"><b class="t">Ghi vào ticket nào</b>Phần <b>danh sách</b> ghi vào <b>BUG-1012-0009</b> (giá theo từng phòng) và thêm gói giá. Phần <b>Chi tiết đặt phòng</b> ghi vào <b>IMP-1012-0012</b> (thông tin từ Channex). Không tạo ticket mới. Hai ticket đang ở backlog.</div>
+
+<div class="acts">
+  <button type="button" class="btn go" id="ok">✓ Duyệt · ghi vào 2 ticket</button>
+  <button type="button" class="btn" id="chg">✎ Sửa</button>
+  <textarea id="note" placeholder="Cần sửa gì"></textarea>
+  <span class="saved" id="saved"></span>
+</div>
+</div>
+<script>
+(function(){
+ var db=null,me=null,DOC="previews/don-nhieu-phong-gia-tung-phong",state={};
+ function paint(){var s=document.getElementById("saved");
+  s.textContent=state.at?("đã lưu "+new Date(state.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+(state.verdict==="ok"?" · đã duyệt, cách "+String(state.choice||"").toUpperCase():" · cần sửa")):"";
+  document.getElementById("ok").setAttribute("aria-pressed",String(state.verdict==="ok"));}
+ async function save(v){var t=document.getElementById("note").value;
+  state=Object.assign({},state,{verdict:v,note:t,choice:(document.querySelector('[data-mean][aria-pressed="true"]')||{dataset:{}}).dataset.mean,by:me,at:new Date().toISOString()});
+  paint(); if(db){try{await db.doc(DOC).set(state);}catch(e){}}}
+ document.addEventListener("click",function(e){
+  var m=e.target.closest("[data-mean]"); if(m){document.querySelectorAll("[data-mean]").forEach(function(x){x.setAttribute("aria-pressed",String(x===m));});return;}
+  if(e.target.id==="ok")save("ok"); if(e.target.id==="chg")save("change");});
+ (async function(){var c=window.claude; if(!c||!c.use)return; db=await c.use("db"); var u=await c.use("user");
+  try{me=u?await u.id():null;}catch(e){} if(db)db.doc(DOC).onSnapshot(function(d){if(d.exists){state=d.data();paint();}},function(){});})();
+})();
+</script>

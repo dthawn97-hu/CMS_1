@@ -1,0 +1,49 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Công nợ khi chưa có dữ liệu</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#eef1f5;color:#14213d;font:14px/1.45 system-ui,sans-serif}
+h1{font-size:19px;margin:0 0 4px}p{margin:0 0 12px;color:#56627a}
+button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #d5dce6;border-radius:10px;padding:9px 14px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:6px;max-width:340px}
+.ph{width:340px;height:660px;background:#f7f8fa;border:1px solid #cfd6e0;border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.hd{height:46px;flex:none;background:#fff;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;padding:0 12px;font-weight:600}
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:10px}
+.nv{height:52px;flex:none;background:#fff;border-top:1px solid #e5e9f0;display:flex;justify-content:space-around;align-items:center;font-size:10px;color:#6b7280}
+.seg{display:flex;background:#eef1f5;border-radius:10px;padding:3px}.seg button{flex:1;border:0;background:none;padding:7px}.seg .on{background:#fff;box-shadow:0 1px 3px #0002}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px}
+.tot{display:flex;justify-content:space-between;align-items:center;color:#56627a}.tot b{font-size:20px;color:#2e8b47}
+.ota{display:flex;justify-content:space-between;gap:8px}.ota small{display:block;color:#64748b}
+.full{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#98a2b3}
+.ic{width:64px;height:64px;border-radius:50%;background:#e6f1f2;color:#2f7080;display:flex;align-items:center;justify-content:center;font-size:28px}.full strong{color:#14213d;font-size:16px}
+input{width:100%;padding:9px;border:1px solid #d5dce6;border-radius:10px;font:14px system-ui;margin-bottom:8px}
+.pri{background:#14213d;color:#fff;border-color:#14213d}
+.ov{position:absolute;inset:0;background:rgba(15,23,42,.4);display:flex;align-items:flex-end}.sh{width:100%;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px}.two{display:flex;gap:8px}.two button{flex:1}
+</style></head><body>
+<h1>Công nợ khi chưa có dữ liệu</h1>
+<p>Lời bạn: "Phần dưới màn trống nhiều. Có thể làm giống Duyệt yêu cầu." Bên A, bấm "Thêm khoản nợ" và đổi tab để thử.</p>
+<div class="row">
+<figure><figcaption>A (đề xuất): giống Duyệt yêu cầu, ô nhập chuyển vào bảng trượt</figcaption><div class="ph" id="ph"><div class="hd">Khách sạn A</div><div class="bd">
+<div class="seg" id="tabs"><button class="on">Phải thu</button><button>Phải trả</button></div>
+<div class="card tot"><span id="lb">Tổng còn phải thu</span><b>0đ</b></div>
+<div class="card ota" id="ota"><span>› <strong>OTA</strong><small>Tiền OTA thu hộ, chưa đối soát</small></span><b>0đ</b></div>
+<div class="card full"><div class="ic">✓</div><strong id="h">Chưa có khoản phải thu</strong><span>Khoản mới sẽ hiện ở đây.</span><button class="pri" id="add">+ Thêm khoản nợ</button></div>
+</div><div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span>Chức năng</span></div></div></figure>
+<figure><figcaption>B: giữ ô nhập trên màn, khung trống lấp phần còn lại</figcaption><div class="ph"><div class="hd">Khách sạn A</div><div class="bd">
+<div class="seg"><button class="on">Phải thu</button><button>Phải trả</button></div>
+<div class="card tot"><span>Tổng còn phải thu</span><b>0đ</b></div>
+<div class="card"><input placeholder="Khách / công ty"><div class="two"><input placeholder="dd/mm/yyyy"><input placeholder="Số tiền"></div><input placeholder="Ghi chú"><button style="width:100%">Thêm</button></div>
+<div class="card ota"><span>› <strong>OTA</strong><small>Tiền OTA thu hộ</small></span><b>0đ</b></div>
+<div class="card full"><strong>Chưa có khoản phải thu</strong></div>
+</div><div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span>Chức năng</span></div></div></figure>
+<figure><figcaption>Trước (vẽ lại theo màn thử)</figcaption><div class="ph"><div class="hd">Khách sạn A</div><div class="bd">
+<div class="seg"><button class="on">Phải thu</button><button>Phải trả</button></div>
+<div class="card">Tổng còn phải thu<br><b style="font-size:24px;color:#2e8b47">0đ</b></div>
+<div class="card"><input placeholder="Khách / công ty"><div class="two"><input placeholder="dd/mm/yyyy"><input placeholder="Số tiền"></div><input placeholder="Ghi chú"><button style="width:100%;background:#8b93a1;color:#fff">Thêm</button><p style="margin:12px 0 0">› OTA · 0đ</p></div>
+</div><div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span>Chức năng</span></div></div></figure>
+</div>
+<script>
+const $=id=>document.getElementById(id),ph=$('ph');let pay=false;
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>{pay=!!i;document.querySelector('#tabs .on').className='';b.className='on';$('lb').textContent=pay?'Tổng còn phải trả':'Tổng còn phải thu';$('h').textContent=pay?'Chưa có khoản phải trả':'Chưa có khoản phải thu';$('ota').hidden=pay;$('ota').style.display=pay?'none':''});
+$('add').onclick=()=>{const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="sh"><p><b>Thêm khoản ${pay?'phải trả':'phải thu'}</b></p><input placeholder="${pay?'Nhà cung cấp':'Khách / công ty'}"><input type="date"><input placeholder="Số tiền" inputmode="numeric"><input placeholder="Ghi chú"><div class="two"><button class="x">Huỷ</button><button class="x pri">Thêm</button></div></div>`;o.onclick=e=>{if(e.target===o||e.target.closest('.x'))o.remove()};ph.appendChild(o)};
+</script></body></html>

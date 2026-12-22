@@ -1,0 +1,76 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khoản phí và thanh toán trên điện thoại</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#eef1f5;color:#14213d;font:14px/1.45 system-ui,sans-serif}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 10px}p{margin:0 0 8px;color:#56627a}
+button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:6px;max-width:340px}
+.ph{width:340px;height:680px;background:#f7f8fa;border:1px solid #cfd6e0;border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.hd{height:46px;flex:none;background:#fff;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;padding:0 12px;font-weight:600}
+.bd{flex:1;overflow:auto;padding:10px}
+.nv{height:52px;flex:none;background:#fff;border-top:1px solid #e5e9f0;display:flex;justify-content:space-around;align-items:center;font-size:10px;color:#6b7280}
+.bar{flex:none;display:flex;gap:8px;padding:9px 10px;background:#fff;border-top:1px solid #e2e8f0}.bar button:last-child{flex:1}
+.go{background:#3f9d53;border-color:#3f9d53;color:#fff;font-weight:700}.pri{background:#14213d;color:#fff;border-color:#14213d}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:10px}
+.sum b.big{font-size:24px;color:#cb3a31;display:block}.sum div{display:flex;justify-content:space-between;color:#64748b;border-top:1px solid #eef2f7;padding-top:6px;margin-top:6px}.green{color:#2e8b47}
+.th{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.ln{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #f1f5f9}.ln div{flex:1;min-width:0}.ln small{display:block;color:#64748b}.ln b.amt{white-space:nowrap}.ln .m{border:0;padding:4px 6px;font-weight:700}
+.off{color:#a3acb9;text-decoration:line-through}
+.ov{position:absolute;inset:0;background:rgba(15,23,42,.4);display:flex;align-items:flex-end}
+.sh{width:100%;max-height:75%;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px}
+.sh h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:16px}
+label{display:block;font-size:12px;color:#56627a;margin-bottom:10px}
+input,.sel{display:flex;justify-content:space-between;width:100%;margin-top:4px;padding:10px;border:1px solid #d5dce6;border-radius:10px;font:14px system-ui;color:#14213d;background:#fff;text-align:left}
+.two{display:flex;gap:8px}.two button{flex:1}
+.it{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:8px;padding:12px}.it.on{background:#f1faf8;border-left-color:#3d8c84;color:#2f7d70;font-weight:600}.red{color:#cb3a31}
+.s{width:220px;height:380px;font-size:12px}.pick{outline:3px solid #3d8c84;outline-offset:2px}
+table{border-collapse:collapse;font-size:11px}td{border-bottom:1px solid #e2e8f0;padding:7px 4px;vertical-align:top}
+ol{padding-left:18px;max-width:660px}li{margin-bottom:5px}
+</style></head><body>
+<h1>Khoản phí và thanh toán trên điện thoại</h1>
+<p>Lời bạn: "Dựng bản vẽ về UIUX mobile cho màn này." Số tiền lấy theo ảnh, không có tên khách.</p>
+<div class="row">
+<figure><figcaption>Sau · bấm thử "…", "+ Thêm phí", "Ghi nhận thanh toán"</figcaption>
+<div class="ph" id="ph"><div class="hd">Khách sạn A</div>
+<div class="bd">
+<div class="card sum">Còn lại<b class="big">635.636 ₫</b><div><span>Tổng phí</span><b style="color:#14213d">635.636 ₫</b></div><div><span>Đã thanh toán</span><b class="green">635.636 ₫</b></div></div>
+<div class="card"><div class="th"><b>Khoản phí</b><button id="fee">+ Thêm phí</button></div>
+<div class="ln"><div><b>Tiền phòng</b><small>Tiền phòng · 21:38 12/12/26</small></div><b class="amt">635.636 ₫</b><button class="m">…</button></div>
+<div class="ln"><div><b>Suối nhỏ</b><small>Dịch vụ · 08:04 14/12/26</small></div><b class="amt">0 ₫</b><button class="m">…</button></div>
+<div class="ln"><div><b class="off">Suối nhỏ</b><small>Đã huỷ · 11:16 14/12/26</small></div><b class="amt off">0 ₫</b><span style="width:26px"></span></div></div>
+<div class="card"><div class="th"><b>Lịch sử thanh toán</b></div>
+<div class="ln"><div><b>Công nợ</b><small>14:22 13/12/26</small></div><b class="amt green">635.636 ₫</b><button class="m">…</button></div></div></div>
+<div class="bar"><button id="qr">VietQR</button><button class="go" id="pay">Ghi nhận thanh toán</button></div>
+<div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span>Chức năng</span></div></div></figure>
+</div>
+
+<h2>Ba cách hiểu</h2>
+<div class="row">
+<figure><figcaption>A (đề xuất): một trang, mỗi khoản một dòng, nút thu tiền dính đáy</figcaption><div class="ph s pick"><div class="bd"><div class="card"><b>Còn lại 635.636 ₫</b></div><div class="card"><b>Khoản phí</b><div class="ln"><div>Tiền phòng</div>635.636</div></div><div class="card"><b>Thanh toán</b><div class="ln"><div>Công nợ</div>635.636</div></div></div><div class="bar"><button>VietQR</button><button class="go">Ghi nhận</button></div></div></figure>
+<figure><figcaption>B: tách hai tab "Khoản phí" và "Thanh toán"</figcaption><div class="ph s"><div class="bd"><div class="card"><b>Còn lại 635.636 ₫</b></div><div class="two"><button class="pri">Khoản phí</button><button>Thanh toán</button></div><div class="card" style="margin-top:8px"><div class="ln"><div>Tiền phòng</div>635.636</div></div></div></div></figure>
+<figure><figcaption>C: giữ dạng bảng, vuốt ngang để xem cột còn lại</figcaption><div class="ph s"><div class="bd"><div class="card" style="overflow:auto"><table><tr><td>Ngày</td><td>Mô tả</td><td>Loại</td><td>Số tiền</td></tr><tr><td>12/12</td><td>Tiền&nbsp;phòng</td><td>Tiền&nbsp;phòng</td><td>635.636&nbsp;₫</td></tr></table></div></div></div></figure>
+</div>
+
+<h2>Thay đổi (theo A)</h2>
+<ol>
+<li>Ba ô tổng gộp một thẻ, "Còn lại" to nhất.</li>
+<li>Bảng thành dòng: tên, loại và giờ, số tiền. Chữ không còn bị bẻ từng tiếng.</li>
+<li>"Huỷ" nằm trong "…", bấm mở bảng từ dưới lên và hỏi lại, tránh bấm nhầm.</li>
+<li>"VietQR" và "Ghi nhận thanh toán" dính đáy, ngay trên thanh dưới.</li>
+<li>"debt" đổi thành "Công nợ".</li>
+<li>Bản máy tính và cách tính tiền không đổi.</li>
+</ol>
+<p>Cỡ: <b>vừa</b>, đụng màn tiền nên mình đưa nháp ticket trước khi tạo. Các form "Thêm phí", "Ghi nhận thanh toán", "VietQR" là bản phác, chưa mở trên bản thật.</p>
+<script>
+const ph=document.getElementById('ph');
+function sheet(t,h){ph.querySelector('.ov')?.remove();const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="sh"><h3>${t}<button class="x">✕</button></h3>${h}</div>`;o.onclick=e=>{if(e.target===o||e.target.closest('.x'))o.remove()};ph.appendChild(o);return o}
+const foot=ok=>`<div class="two"><button class="x">Huỷ</button><button class="pri x">${ok}</button></div>`;
+let way='Tiền mặt';
+function pay(){const o=sheet('Ghi nhận thanh toán',`<label>Số tiền<input value="635.636"></label><label>Hình thức<button class="sel" id="w"><span>${way}</span><span>⌄</span></button></label><label>Ghi chú<input></label>${foot('Ghi nhận')}`);
+ o.querySelector('#w').onclick=()=>{const s=sheet('Hình thức thanh toán',['Tiền mặt','Chuyển khoản','Thẻ','Công nợ'].map(v=>`<button class="it ${v===way?'on':''}">${v}</button>`).join(''));s.querySelectorAll('.it').forEach(b=>b.onclick=()=>{way=b.textContent;pay()})}}
+document.getElementById('pay').onclick=pay;
+document.getElementById('fee').onclick=()=>sheet('Thêm phí',`<label>Mô tả<input></label><label>Số tiền<input></label>${foot('Thêm')}`);
+document.getElementById('qr').onclick=()=>sheet('VietQR','<p>Mã QR thu 635.636 ₫ hiện ở đây.</p>');
+ph.querySelectorAll('.m').forEach(b=>b.onclick=()=>{const name=b.parentElement.querySelector('b').textContent;const o=sheet(name,'<button class="it red">Huỷ khoản này</button>');o.querySelector('.it').onclick=()=>sheet('Huỷ khoản này?',`<p>Huỷ "${name}"?</p><div class="two"><button class="x">Không</button><button class="x" style="background:#cb3a31;color:#fff">Xác nhận huỷ</button></div>`)});
+</script></body></html>

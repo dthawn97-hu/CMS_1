@@ -1,0 +1,164 @@
+<title>Danh sách đặt phòng</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--hold:#A8761C;--hold-soft:#F8EFDE;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);font-variant-numeric:tabular-nums;padding-inline:18px;padding-block:0 40px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:26px 0 12px;text-wrap:balance}
+h2{font-size:21px;font-weight:700;margin:32px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.strip span{font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.said{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.said b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.said q{font-size:19px;quotes:"“" "”"}
+.mean{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.mopt{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:12px;display:grid;gap:9px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0;align-content:start}
+.mopt[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.mopt .k{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.mopt .lb{font-size:15px;font-weight:650}
+.frames{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px}
+.fcol{flex:0 0 auto;display:grid;gap:8px;align-content:start}
+.flab{font-size:14.5px;font-weight:700;display:flex;gap:8px;align-items:center}
+.flab.b{color:var(--no)}.flab.a{color:var(--ok)}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--hold-soft);color:var(--hold)}
+.web{width:100%;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper)}
+.fcol .web{width:440px}
+.web .u{background:var(--sunk);font-family:var(--mono);font-size:11px;color:var(--mute);padding:6px 9px;border-bottom:1px solid var(--line)}
+.web .b{padding:10px;display:grid;gap:8px;font-size:13px}
+.src{font-size:12.5px;color:var(--mute);max-width:440px}
+ol.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s;display:grid;gap:7px}
+ol.steps li{counter-increment:s;position:relative;padding-left:32px;font-size:17px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--hold);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.note b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hold);margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.btn{font:650 16px var(--sans);padding:11px 20px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{flex:1 1 260px;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.saved{font-size:14px;color:var(--mute)}
+@media (max-width:820px){.mean{grid-template-columns:1fr}}
+
+/* mini booking-table drawings */
+.mt{font-size:10px;line-height:1.3;display:grid;gap:0}
+.mt .r{display:grid;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:6px 2px}
+.mt .h{color:var(--mute);font-size:8.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;padding-block:4px}
+.mt small{display:block;color:var(--mute);font-size:8.5px}
+.mt b{font-weight:650}
+.mt .tr{text-align:right}
+.mt .mono{font-family:var(--mono);font-size:8px;color:var(--mute);word-break:break-all}
+.pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:9px;font-weight:600;background:#F6E7B4;color:#7A5A00;white-space:nowrap}
+.pill.wrap{white-space:normal;text-align:center;border-radius:14px;padding:6px 7px;max-width:52px;line-height:1.2}
+.ch{display:inline-block;padding:0 6px;border-radius:5px;background:var(--acc-soft);color:var(--acc);font-size:8.5px;font-weight:600}
+.old .r{grid-template-columns:12px 1.25fr 1fr .95fr .7fr .72fr .75fr .6fr .62fr;min-height:50px;gap:3px;font-size:8px}
+.old .h{min-height:0}
+.A .r{grid-template-columns:1.5fr 1.15fr .9fr .95fr .8fr}
+.B .it{border-bottom:1px solid var(--line);padding:7px 2px;display:grid;gap:3px}
+.B .it .l1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.B .it .l2{color:var(--mute);font-size:9px;display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center}
+.C{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.C .r{grid-template-columns:1.4fr .8fr}
+.C .r.sel{background:var(--acc-soft);border-radius:4px}
+.C .pn{border:1px solid var(--line);border-radius:7px;padding:7px;display:grid;gap:5px;align-content:start;font-size:9px}
+.C .pn dt{color:var(--mute);font-size:8px}.C .pn dd{margin:0 0 2px}
+.dash{outline:2px dashed var(--ok);outline-offset:1px;border-radius:4px}
+mark{background:var(--ok-soft);color:inherit;outline:2px solid var(--ok);outline-offset:1px;border-radius:4px}
+.tiny{font-size:13px;color:var(--mute);margin:0 0 18px}
+.bar{display:flex;gap:6px;flex-wrap:wrap}
+.bar span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:9px;color:var(--mute)}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop · Extranet</span><span>Đặt phòng → Danh sách đặt phòng</span><span>khách sạn: Mây Sapa Hotel (ảnh bạn gửi)</span><span>kích thước: medium</span><span>làm kỹ: xem ticket trước</span></div>
+
+<h1>Danh sách đặt phòng: bớt dồn ép, mỗi đơn đọc được trong một cái nhìn</h1>
+<div class="said"><b>Bạn nói</b><q>design lại màn này giúp tôi, hiện tại đang có nhiều thông tin bị dồn ép nhìn rất phản cảm</q></div>
+
+<div class="note"><b>Trùng với việc đã duyệt hôm qua</b>IMP-1008-0007 (bạn đã duyệt 08/10) đã định: ẩn cột "Mã đặt phòng" (CX-…), rút gọn mã OTA, làm hàng thấp hơn. Ticket đó chưa làm xong nên màn trong ảnh vẫn cũ. Bản thiết kế dưới đây <b style="display:inline;font-family:inherit;letter-spacing:0;text-transform:none;font-size:inherit;color:inherit">đi xa hơn</b> nhưng giữ đúng những gì bạn đã duyệt. Nếu bạn duyệt, ticket mới thay IMP-1008-0007 (không làm hai lần).</div>
+
+<h2>Bạn chọn một cách · Chọn 1</h2>
+<p class="tiny">Dữ liệu trong hình lấy từ ảnh bạn gửi (Tuấn Hưng Nguyễn · Nguyen Van Tai · Anh Phan). Mã OTA rút gọn là phần đầu và đuôi mã thật.</p>
+<div class="mean">
+  <button type="button" class="mopt" data-mean="a" aria-pressed="true"><span class="k">A — đề xuất</span>
+    <div class="web"><div class="u">Danh sách đặt phòng</div><div class="b"><div class="mt A">
+      <div class="r h"><span>Khách</span><span>Lưu trú</span><span class="tr">Tổng cộng</span><span>Trạng thái</span><span>Đặt lúc</span></div>
+      <div class="r"><span><b>Tuấn Hưng Nguyễn</b><small><span class="ch">Agoda</span> 4878…b50c</small></span><span>06/11 → 08/11/2026<small>2 đêm</small></span><span class="tr"><b>1.382.358 đ</b></span><span><span class="pill">Chờ xử lý</span><small>hết phòng</small></span><span>15:43<small>09/10/2026</small></span></div>
+      <div class="r"><span><b>Nguyen Van Tai</b><small><span class="ch">Booking.com</span> 7c79…1b44</small></span><span>08/10 → 09/10/2026<small>1 đêm</small></span><span class="tr"><b>229.500 đ</b></span><span><span class="pill">Chờ xử lý</span><small>hết phòng</small></span><span>14:50<small>08/10/2026</small></span></div>
+      <div class="r"><span><b>Anh Phan</b><small><span class="ch">Booking.com</span> 7fac…af38</small></span><span>08/10 → 09/10/2026<small>1 đêm</small></span><span class="tr"><b>212.500 đ</b></span><span><span class="pill">Chờ xử lý</span><small>hết phòng</small></span><span>14:38<small>08/10/2026</small></span></div>
+    </div></div></div>
+    <span class="lb">Bảng 5 cột, mỗi đơn hai dòng chữ trong một ô. Kênh bán và mã OTA nằm dưới tên khách. Email dài và mã CX nằm trong phần mở rộng của dòng.</span></button>
+  <button type="button" class="mopt" data-mean="b" aria-pressed="false"><span class="k">B</span>
+    <div class="web"><div class="u">Danh sách đặt phòng</div><div class="b"><div class="mt B">
+      <div class="it"><div class="l1"><b>Tuấn Hưng Nguyễn</b><span class="pill">Chờ xử lý · hết phòng</span></div><div class="l2"><span class="ch">Agoda</span><span>06/11 → 08/11/2026 · 2 đêm</span><span><b style="color:var(--ink)">1.382.358 đ</b></span><span>Đặt 15:43 09/10</span></div></div>
+      <div class="it"><div class="l1"><b>Nguyen Van Tai</b><span class="pill">Chờ xử lý · hết phòng</span></div><div class="l2"><span class="ch">Booking.com</span><span>08/10 → 09/10/2026 · 1 đêm</span><span><b style="color:var(--ink)">229.500 đ</b></span><span>Đặt 14:50 08/10</span></div></div>
+      <div class="it"><div class="l1"><b>Anh Phan</b><span class="pill">Chờ xử lý · hết phòng</span></div><div class="l2"><span class="ch">Booking.com</span><span>08/10 → 09/10/2026 · 1 đêm</span><span><b style="color:var(--ink)">212.500 đ</b></span><span>Đặt 14:38 08/10</span></div></div>
+    </div></div></div>
+    <span class="lb">Mỗi đơn là một khối hai dòng, không còn cột. Rộng rãi, đọc nhanh nhưng xem được ít đơn hơn trên một màn hình, không so cột tiền được thẳng hàng.</span></button>
+  <button type="button" class="mopt" data-mean="c" aria-pressed="false"><span class="k">C</span>
+    <div class="web"><div class="u">Danh sách đặt phòng</div><div class="b"><div class="C">
+      <div class="mt"><div class="r h"><span>Khách</span><span class="tr">Tổng</span></div>
+        <div class="r sel"><span><b>Tuấn Hưng Nguyễn</b><small>Agoda · 06/11 → 08/11</small></span><span class="tr"><b>1.382.358 đ</b></span></div>
+        <div class="r"><span><b>Nguyen Van Tai</b><small>Booking.com · 08/10 → 09/10</small></span><span class="tr"><b>229.500 đ</b></span></div>
+        <div class="r"><span><b>Anh Phan</b><small>Booking.com · 08/10 → 09/10</small></span><span class="tr"><b>212.500 đ</b></span></div></div>
+      <dl class="pn"><b>Chi tiết đơn</b><dt>Trạng thái</dt><dd><span class="pill">Chờ xử lý · hết phòng</span></dd><dt>Mã OTA</dt><dd class="mono">48787704-2ea8-429e-…b50c</dd><dt>Mã CX</dt><dd class="mono">CX-4608B50C</dd><dt>Đặt lúc</dt><dd>15:43 09/10/2026</dd></dl>
+    </div></div></div>
+    <span class="lb">Danh sách gọn bên trái, bấm một đơn thì chi tiết hiện ở khung bên phải. Gọn nhất nhưng thêm một bước bấm để xem mã và trạng thái.</span></button>
+</div>
+
+<h2>Trước và sau</h2>
+<div class="frames">
+  <div class="fcol"><div class="flab b">Trước <span class="chip">Vẽ lại từ ảnh bạn gửi</span></div>
+    <div class="web"><div class="u">Danh sách đặt phòng</div><div class="b"><div class="mt old">
+      <div class="r h"><span>STT</span><span>Tên khách</span><span>Mã ĐP OTA</span><span>Thời gian lưu trú</span><span class="tr">Tổng cộng</span><span>Trạng thái</span><span>Mã đặt phòng</span><span>Kênh bán</span><span>Thời gian đặt</span></div>
+      <div class="r"><span>1</span><span><b>Tuấn Hưng Nguyễn</b><small>05782mva0000001hd6h94vk9mtvw6@agoda-messaging.com</small></span><span class="mono">48787704-2ea8-429e-73544608b50c</span><span>06/11/2026 → 08/11/2026<small>2 đêm</small></span><span class="tr"><b>1.382.358 đ</b></span><span><span class="pill wrap">Chờ xử lý (hết phòng)</span></span><span class="mono">CX-4608B50C</span><span><span class="ch">Agoda</span></span><span>15:43 09/10/2026</span></div>
+      <div class="r"><span>3</span><span><b>Nguyen Van Tai</b><small>ntai.850757@guest.booking.com</small></span><span class="mono">7c794b33-2a97-4af7-9965-e87e20301b44</span><span>08/10/2026 → 09/10/2026<small>1 đêm</small></span><span class="tr"><b>229.500 đ</b></span><span><span class="pill wrap">Chờ xử lý (hết phòng)</span></span><span class="mono">CX-20301B44</span><span><span class="ch">BookingCom</span></span><span>14:50 08/10/2026</span></div>
+    </div></div></div>
+    <div class="src">Ảnh chụp bạn gửi · khách sạn Mây Sapa Hotel · 9 cột chen nhau; mã OTA xuống 3 dòng, nhãn trạng thái xuống 3 dòng, hai cột đều tên "mã đặt phòng", email dài làm dòng tên khách dài</div></div>
+  <div class="fcol"><div class="flab a">Sau (cách A)</div>
+    <div class="web"><div class="u">Danh sách đặt phòng</div><div class="b"><div class="mt A">
+      <div class="r h"><span>Khách</span><span>Lưu trú</span><span class="tr">Tổng cộng</span><span>Trạng thái</span><span>Đặt lúc</span></div>
+      <div class="r"><span><b>Tuấn Hưng Nguyễn</b><small><mark><span class="ch">Agoda</span> 4878…b50c</mark></small></span><span>06/11 → 08/11/2026<small>2 đêm</small></span><span class="tr"><b>1.382.358 đ</b></span><span><mark><span class="pill">Chờ xử lý</span><small>hết phòng</small></mark></span><span>15:43<small>09/10/2026</small></span></div>
+      <div class="r"><span><b>Nguyen Van Tai</b><small><span class="ch">Booking.com</span> 7c79…1b44</small></span><span>08/10 → 09/10/2026<small>1 đêm</small></span><span class="tr"><b>229.500 đ</b></span><span><span class="pill">Chờ xử lý</span><small>hết phòng</small></span><span>14:50<small>08/10/2026</small></span></div>
+    </div></div></div>
+    <div class="src">Hàng cao đều nhau, không rớt dòng. Bấm một đơn để mở rộng: mã OTA đầy đủ (có nút sao chép), mã CX, email.</div></div>
+</div>
+
+<h2>Thay đổi (cách A)</h2>
+<ol class="steps">
+  <li>Từ 9 cột còn 5: Khách · Lưu trú · Tổng cộng · Trạng thái · Đặt lúc.</li>
+  <li>Bỏ cột STT. Cột "Kênh bán" thành nhãn nhỏ dưới tên khách, cạnh mã OTA rút gọn (đầu…đuôi). Rê chuột thấy mã đủ, bấm sao chép lấy mã đủ.</li>
+  <li>Mã CX- (cột "Mã đặt phòng") ẩn mặc định như đã duyệt ở IMP-1008-0007; bật lại ở "Hiển thị thêm". Tên cột còn lại ("Mã đặt phòng OTA") đổi rõ để không còn hai cột trùng tên.</li>
+  <li>Trạng thái một dòng "Chờ xử lý", lý do "hết phòng" ghi nhỏ bên dưới, không còn nhãn rớt 3 dòng.</li>
+  <li>Email dài của kênh (…@agoda-messaging.com, …@guest.booking.com) chuyển vào phần mở rộng của dòng, không nằm dưới tên khách nữa.</li>
+  <li>Ngày lưu trú rút thành "06/11 → 08/11/2026", số đêm ở dòng dưới. Giờ đặt tách hai dòng (giờ / ngày). Số tiền căn phải thẳng hàng.</li>
+  <li>Giữ nguyên: ô nhập mã đặt phòng OTA, Bộ lọc, Xuất Excel, Hiển thị thêm; tìm theo mã OTA đầy đủ vẫn ra; đơn nhiều phòng vẫn hiện rõ "Phòng 1/4" như IMP-1008-0002; bản điện thoại (dưới 840px, dạng thẻ) không đổi.</li>
+</ol>
+
+<div class="note"><b>Đã có sẵn</b>Màn Danh sách đặt phòng đã có; chỉ sắp lại giao diện bảng, không đổi dữ liệu đặt phòng. Liên quan: IMP-1008-0007 (đã duyệt, chưa làm — ticket này thay thế), IMP-1008-0006 (thiết kế lại bộ lọc, đã duyệt, không đổi), IMP-1008-0002 (hiển thị Phòng 1/4, đã lên production — phải giữ nguyên), BUG-1009-0003 (Xuất Excel không theo bộ lọc — lỗi riêng, không nằm trong ticket này). Mọi khách sạn đang bán sẽ thấy thay đổi khi lên production.</div>
+
+<div class="acts">
+  <button type="button" class="btn go" id="ok">✓ Duyệt · xem ticket trước</button>
+  <button type="button" class="btn" id="chg">✎ Sửa</button>
+  <textarea id="note" placeholder="Cần sửa gì"></textarea>
+  <span class="saved" id="saved"></span>
+</div>
+</div>
+<script>
+(function(){
+ var db=null,me=null,DOC="previews/danh-sach-dat-phong",state={};
+ function paint(){var s=document.getElementById("saved");
+  s.textContent=state.at?("đã lưu "+new Date(state.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+(state.verdict==="ok"?" · đã duyệt, cách "+String(state.choice||"").toUpperCase():" · cần sửa")):"";
+  document.getElementById("ok").setAttribute("aria-pressed",String(state.verdict==="ok"));}
+ async function save(v){var t=document.getElementById("note").value;
+  state=Object.assign({},state,{verdict:v,note:t,choice:(document.querySelector('[data-mean][aria-pressed="true"]')||{dataset:{}}).dataset.mean,by:me,at:new Date().toISOString()});
+  paint(); if(db){try{await db.doc(DOC).set(state);}catch(e){}}}
+ document.addEventListener("click",function(e){
+  var m=e.target.closest("[data-mean]"); if(m){document.querySelectorAll("[data-mean]").forEach(function(x){x.setAttribute("aria-pressed",String(x===m));});return;}
+  if(e.target.id==="ok")save("ok"); if(e.target.id==="chg")save("change");});
+ (async function(){var c=window.claude; if(!c||!c.use)return; db=await c.use("db"); var u=await c.use("user");
+  try{me=u?await u.id():null;}catch(e){} if(db)db.doc(DOC).onSnapshot(function(d){if(d.exists){state=d.data();paint();}},function(){});})();
+})();
+</script>

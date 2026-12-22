@@ -1,0 +1,264 @@
+<title>Bán phòng gọn hơn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--no-soft:#FBE9E6;--hold:#A8761C;--hold-soft:#F8EFDE;--dark:#0F1B33;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1512;--hold:#DDAC55;--hold-soft:#241C0C;--dark:#E3E9F2}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1512;--hold:#DDAC55;--hold-soft:#241C0C;--dark:#E3E9F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);font-variant-numeric:tabular-nums;padding-inline:18px;padding-block:0 40px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:26px 0 12px}
+h2{font-size:21px;font-weight:700;margin:34px 0 12px}
+h3{font-size:17px;font-weight:700;margin:18px 0 8px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.strip span{font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.said,.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.said b,.note b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.said q{font-size:18px;quotes:"“" "”";display:block;margin-bottom:6px}
+.note{border-left-color:var(--hold)}.note b{color:var(--hold)}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.mean{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.mopt{border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:12px;display:grid;gap:9px;text-align:left;font:inherit;cursor:pointer;align-content:start}
+.mopt[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.mopt .k{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.mopt .lb{font-size:15px;font-weight:650}
+.mopt .sm{font-size:13.5px;color:var(--mute);font-weight:400}
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sunk)}
+.shot img{display:block;width:100%;height:auto}
+.fcol{display:grid;gap:8px;min-width:0;margin-bottom:22px}
+.flab{font-size:14.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.flab.b{color:var(--no)}.flab.a{color:var(--ok)}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
+.chip.sk{background:var(--hold-soft);color:var(--hold)}
+.src{font-size:13px;color:var(--mute)}
+/* mini */
+.mini{border:1px solid var(--line);border-radius:8px;background:var(--sunk);padding:8px;display:grid;gap:3px;align-content:start;min-height:130px}
+.mr{display:grid;grid-template-columns:34% repeat(5,1fr);gap:2px;align-items:center}
+.mr i{height:9px;border-radius:2px;background:var(--line)}
+.mr .nm{background:var(--mute);opacity:.55}
+.mr .ok{background:var(--ok);opacity:.8}.mr .cl{background:var(--no)}
+.mr em{font:700 8px var(--mono);text-align:center;font-style:normal;color:var(--no)}
+/* readable table */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table.g{border-collapse:collapse;width:100%;min-width:820px;font-size:14.5px}
+table.g th,table.g td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center}
+table.g th:first-child,table.g td:first-child{text-align:left;padding-left:14px;min-width:250px}
+table.g thead th{font-weight:600;font-size:12.5px;color:var(--mute);line-height:1.25}
+table.g thead th b{display:block;font-size:15.5px;color:var(--ink)}
+table.g tr.rm td{font-weight:700;background:var(--sunk)}
+table.g tr.rm td:first-child{color:var(--acc)}
+table.g tr.rm td:first-child small{display:block;color:var(--ink);font-weight:500;font-size:13px}
+table.g tr.pg td{background:var(--acc-soft);font-weight:650;font-size:13px;color:var(--acc);text-align:left}
+table.g tr.pr td:first-child{font-weight:600;padding-left:22px}
+table.g tr.pr td{font-weight:600}
+table.g tr.sb td:first-child{padding-left:38px;color:var(--mute);font-size:13.5px}
+table.g tr.sb.closed td{background:var(--hold-soft)}
+.st{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-weight:800;font-size:15px}
+.st.o{background:var(--ok-soft);color:var(--ok)}
+.st.c{background:var(--no-soft);color:var(--no);border:1px solid var(--no)}
+.tag{font-size:11.5px;font-weight:600;border-radius:99px;padding:1px 8px;margin-left:6px;background:var(--sunk);color:var(--mute)}
+.tag.warn{background:var(--no-soft);color:var(--no)}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--mute);padding:10px 14px;border-top:1px solid var(--line)}
+.lg span{display:flex;gap:6px;align-items:center}
+.flt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px;font-size:13px}
+.flt small{display:block;color:var(--mute);margin-bottom:3px}
+.flt b{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-weight:500;background:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* menus */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.side{background:#14213D;color:#D7E0F0;border-radius:12px;padding:14px 12px;font-size:14px;display:grid;gap:3px;align-content:start;min-width:0}
+.side .gl{font:600 10.5px var(--mono);letter-spacing:.12em;color:#8FA2C6;margin:10px 4px 4px}
+.side .it{padding:6px 10px;border-radius:7px;white-space:nowrap}
+.side .it.l1{}
+.side .it.l2{padding-left:26px}
+.side .it.l3{padding-left:42px}
+.side .it.on{background:#223562;color:#fff;font-weight:600}
+.side .it.hd{font-weight:600;color:#fff}
+.side .cap{font:600 11px var(--mono);color:#FFB4A8;margin-top:8px}
+.side .cap.g{color:#8DE0B2}
+.tabs{display:flex;gap:6px;margin:0 0 10px;font-size:14px}
+.tabs b{font-weight:600;padding:6px 14px;border-radius:8px;border:1px solid var(--line);color:var(--mute);background:var(--paper)}
+.tabs b.on{color:var(--ink);border-color:var(--acc);background:var(--acc-soft)}
+.spec{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 18px}
+.spec th,.spec td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.spec th{background:var(--sunk);font-weight:600}
+ol.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s;display:grid;gap:7px}
+ol.steps li{counter-increment:s;position:relative;padding-left:32px;font-size:16.5px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.btn{font:650 16px var(--sans);padding:11px 20px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.go2{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{flex:1 1 260px;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.saved{font-size:14px;color:var(--mute)}
+@media (max-width:820px){.mean{grid-template-columns:1fr}.flt{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop Extranet</span><span>Lịch phòng › Bán phòng · menu trái · khoảng cách và cỡ chữ</span><span>kích thước: large (ba việc, nên tách ticket)</span><span>làn: kỹ (màn lõi của mọi khách sạn)</span></div>
+
+<h1>Bán phòng gọn hơn, thấy kênh nào đóng, kênh nào mở</h1>
+<div class="said"><b>Bạn nói</b>
+<q>Hiện đang khóa hạng STD, SUP, DLX ở các kênh Ctrip, Airbnb và Direct; Agoda, Booking.com, Expedia, Traveloka vẫn mở. Làm sao xem được hạng đó kênh nào đang đóng, kênh nào đang mở? Ở EzCloud, hạng STD đóng kênh Tiket là tích đỏ, các kênh còn lại mở là tích xanh.</q>
+<q>Thanh menu của EzCloud chỉ có 1 tầng, bấm xổ xuống là ra; mình có tới 2, 3 tầng.</q>
+<q>Màn thao tác chính của EzCloud rõ ràng hơn, khoảng cách và cỡ chữ tốt hơn. Làm sao để Bellhop gọn gàng và quy củ hơn?</q></div>
+
+<h2>1. Đang thế nào · ảnh của bạn</h2>
+<div class="fcol">
+ <div class="flab b">Bellhop: Bán phòng <span class="chip">Ảnh chụp thật</span></div>
+ <div class="shot"><img src="/_blob/aeec0d32a3d44c56e0a72a0ea95caafb" alt="Bán phòng của Bellhop: nhiều kênh dưới chính sách Giá OTA nhưng chỉ có một dòng Ngừng bán"></div>
+ <div class="src">Dưới chính sách "Giá OTA" có Expedia, Booking.com, Traveloka, Ctrip/Trip.com, Agoda, mỗi kênh một dòng giá, nhưng chỉ có <b>một dòng "Ngừng bán · Giá OTA"</b> cho cả nhóm. Không biết kênh nào đóng, kênh nào mở. Chữ nhãn kênh và các chip rất nhỏ, ô giá có hai số chồng nhau.</div>
+</div>
+<div class="fcol">
+ <div class="flab a">EzCloud: Bán phòng theo kênh <span class="chip">Ảnh chụp thật</span></div>
+ <div class="shot"><img src="/_blob/8a2377f7b28cce9d34444b76eaf07835" alt="EzCloud: mỗi kênh một khối hai dòng Giá bán và Ngừng bán, kênh đóng nền cam và dấu đỏ"></div>
+ <div class="src">Mỗi kênh một khối hai dòng: <b>"Giá bán" và "Ngừng bán"</b>. Kênh mở có dấu ✓ xanh. Kênh đóng (Tiket.com) cả dòng nền cam và dấu ✗ đỏ. Chữ to, hàng cao, có đường kẻ giữa các kênh. Thanh tab trên cùng chỉ có một tầng.</div>
+</div>
+<div class="note"><b>Mình thấy ba vấn đề</b>
+<p>1. Bellhop gộp "Ngừng bán" của nhiều kênh vào một dòng theo chính sách giá, nên không thấy kênh nào đóng, kênh nào mở.</p>
+<p>2. Menu trái có tới 3 tầng (Bellhop Extranet › Lịch phòng › Bán phòng). EzCloud để các màn con thành thẻ tab ngang ở đầu trang.</p>
+<p>3. Màn Bán phòng nén nhiều thứ vào hàng thấp: chữ nhãn, chip và số giá đều nhỏ, khó quét bằng mắt.</p></div>
+
+<h2>2. Xem kênh nào đóng, kênh nào mở · Chọn 1</h2>
+<div class="mean">
+  <button type="button" class="mopt" data-mean="a" aria-pressed="true"><span class="k">A — đề xuất</span>
+    <div class="mini">
+      <div class="mr"><i class="nm"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mr"><i class="nm"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div>
+      <div class="mr"><i class="nm"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div>
+      <div class="mr"><i class="nm"></i><i class="cl"></i><i class="cl"></i><i class="cl"></i><i class="cl"></i><i class="cl"></i></div>
+      <div class="mr"><i class="nm"></i><i class="cl"></i><i class="cl"></i><i class="cl"></i><i class="cl"></i><i class="cl"></i></div></div>
+    <span class="lb">Mỗi kênh một dòng "Ngừng bán" riêng, như EzCloud. Mở là ✓ xanh, đóng là ✗ đỏ và dòng nền cam.</span>
+    <span class="sm">Nhìn một lần biết kênh nào đóng. Thêm dòng nên bảng dài hơn, nhưng đúng điều bạn cần.</span></button>
+  <button type="button" class="mopt" data-mean="b" aria-pressed="false"><span class="k">B</span>
+    <div class="mini">
+      <div class="mr"><i class="nm"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mr"><i class="nm"></i><em>3/7</em><em>3/7</em><em>3/7</em><em>3/7</em><em>3/7</em></div></div>
+    <span class="lb">Giữ một dòng "Ngừng bán" cho cả chính sách, mỗi ngày ghi "đóng 3/7 kênh". Bấm vào mới xổ ra từng kênh.</span>
+    <span class="sm">Gọn, ít dòng; nhưng phải bấm mới biết kênh nào, hay bị bỏ sót.</span></button>
+  <button type="button" class="mopt" data-mean="c" aria-pressed="false"><span class="k">C</span>
+    <div class="mini">
+      <div class="mr"><i class="nm"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mr"><i class="nm"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div>
+    <span class="lb">Không thêm dòng. Muốn xem kênh nào thì chọn kênh đó ở ô "Kênh bán", mỗi lần một kênh.</span>
+    <span class="sm">Giữ bảng như hiện nay; nhưng không thấy các kênh cạnh nhau, phải đổi bộ lọc liên tục.</span></button>
+</div>
+
+<h3>Sau khi sửa (cách A), vẽ ở cỡ đọc được</h3>
+<div class="fcol">
+ <div class="flab a">Bán phòng: Phòng Tiêu Chuẩn, chính sách Giá OTA <span class="chip sk">Phác thảo, dữ liệu ví dụ</span></div>
+ <div class="flt"><div><small>Loại phòng</small><b>Phòng Tiêu Chuẩn Cửa Sổ</b></div><div><small>Kênh bán</small><b>Tất cả 7</b></div><div><small>Chính sách giá</small><b>Giá OTA</b></div><div><small>Hiển thị thêm</small><b>Giá bán, Ngừng bán</b></div></div>
+ <div class="scroll">
+ <table class="g">
+  <thead><tr><th>LOẠI PHÒNG / KÊNH</th><th>CN<b>15</b></th><th>T2<b>16</b></th><th>T3<b>17</b></th><th>T4<b>18</b></th><th>T5<b>19</b></th><th>T6<b>20</b></th><th>T7<b>21</b></th></tr></thead>
+  <tbody>
+   <tr class="rm"><td>Phòng Tiêu Chuẩn Cửa Sổ<small>12 phòng · còn 6</small></td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+   <tr class="pg"><td colspan="8">Giá OTA · Giá thông minh</td></tr>
+   <tr class="pr"><td>Expedia</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td></tr>
+   <tr class="sb"><td>Ngừng bán</td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td></tr>
+   <tr class="pr"><td>Booking.com</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td></tr>
+   <tr class="sb"><td>Ngừng bán</td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td><td><i class="st o">✓</i></td></tr>
+   <tr class="pr"><td>Ctrip/Trip.com <span class="tag warn">Đang đóng</span></td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td></tr>
+   <tr class="sb closed"><td>Ngừng bán</td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td></tr>
+   <tr class="pr"><td>Airbnb <span class="tag warn">Đang đóng</span></td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td><td>16.666.667</td></tr>
+   <tr class="sb closed"><td>Ngừng bán</td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td><td><i class="st c">✗</i></td></tr>
+  </tbody>
+ </table>
+ <div class="lg"><span><i class="st o">✓</i> Mở bán</span><span><i class="st c">✗</i> Đang đóng (nền cam)</span><span>Bấm vào ô để đóng hoặc mở đúng kênh đó, đúng ngày đó</span></div>
+ </div>
+ <div class="src">Dữ liệu trên bản vẽ là ví dụ theo mô tả của bạn: Ctrip và Airbnb đóng, các kênh còn lại mở (bản vẽ chỉ có 5 kênh cho gọn, Agoda, Traveloka, Direct tương tự). Nhãn "Đang đóng" nhỏ cạnh tên kênh hiện khi cả dải ngày đang xem đều đóng. Dòng giá và dòng Ngừng bán đứng cạnh nhau cho từng kênh, như EzCloud.</div>
+</div>
+<div class="note"><b>Mình nêu ra, không tự quyết</b>
+<p>1. <b>Đổi nghĩa dấu tick.</b> Hiện ở Bellhop, ✓ nghĩa là ĐÃ NGỪNG BÁN và ô trống là mở (BUG-1028-0021, BUG-1101-0001). Bạn muốn theo EzCloud: ✓ xanh là MỞ, ✗ đỏ là ĐÓNG. Hai cách đọc ngược nhau, người đã quen sẽ nhầm lúc đầu. Mình đề xuất đổi theo EzCloud ở màn Bán phòng và ghi chú rõ trong chú thích. Cập nhật hàng loạt vẫn là ô "Ngừng bán" (tick là áp dụng ngừng bán), mình không đổi.</p>
+<p>2. <b>Đóng mở theo từng kênh có tồn tại không.</b> Theo quy tắc bạn chốt 13/11, một chính sách có thể dùng chung một gói cho nhiều kênh. Nếu Bellhop chỉ lưu đóng/mở theo gói (không theo kênh) thì các kênh chung một gói luôn cùng đóng hoặc cùng mở, và cách A chỉ khác nhau khi kênh có gói riêng. Dev cần báo lại: hiện Bellhop lưu và gửi đóng/mở theo kênh hay theo gói. Đây cũng là chỗ BUG-1030-0007 (đã đóng) từng vướng. Mình chưa kiểm chứng.</p>
+<p>3. <b>Ticket BUG-1101-0001 (đã ở backlog)</b> đã duyệt "mỗi chính sách giá một dòng Ngừng bán". Bản này mở rộng thành "mỗi kênh một dòng". Mình đề xuất gộp vào BUG-1101-0001 hoặc làm ngay sau.</p></div>
+
+<h2>3. Menu trái: tối đa 2 tầng</h2>
+<div class="two">
+ <div class="side">
+  <div class="cap">HIỆN TẠI · 3 TẦNG</div>
+  <div class="gl">CMS - KÊNH BÁN OTA</div>
+  <div class="it l1 hd">▾ Bellhop Extranet</div>
+  <div class="it l2 hd">▾ Lịch phòng</div>
+  <div class="it l3 on">Bán phòng</div>
+  <div class="it l3">Cập nhật hàng loạt</div>
+  <div class="it l2">Đặt phòng</div>
+  <div class="it l2">Đồng bộ CMS</div>
+  <div class="it l2">▸ Quản lý doanh thu</div>
+  <div class="it l2">Nhật ký hoạt động</div>
+  <div class="gl">CẤU HÌNH &amp; CÀI ĐẶT</div>
+  <div class="it l1 hd">▾ Phòng &amp; Giá</div>
+  <div class="it l2">Cấu hình Phòng &amp; Giá</div>
+  <div class="it l2">Chính sách giá</div>
+  <div class="it l1">Tài khoản</div>
+ </div>
+ <div class="side">
+  <div class="cap g">ĐỀ XUẤT · TỐI ĐA 2 TẦNG</div>
+  <div class="gl">CMS - KÊNH BÁN OTA</div>
+  <div class="it l1 on">Lịch phòng</div>
+  <div class="it l1">Đặt phòng</div>
+  <div class="it l1">Đồng bộ CMS</div>
+  <div class="it l1 hd">▸ Quản lý doanh thu</div>
+  <div class="it l1">Nhật ký hoạt động</div>
+  <div class="gl">CẤU HÌNH &amp; CÀI ĐẶT</div>
+  <div class="it l1 hd">▸ Phòng &amp; Giá</div>
+  <div class="it l1">Tài khoản</div>
+  <div class="it l1">Khách sạn</div>
+  <div class="it l1">Phân quyền</div>
+ </div>
+</div>
+<div class="fcol">
+ <div class="flab a">Màn con của Lịch phòng thành thẻ tab ngang ở đầu trang <span class="chip sk">Phác thảo</span></div>
+ <div class="tabs"><b class="on">Bán phòng</b><b>Cập nhật hàng loạt</b></div>
+ <div class="src">Bấm "Lịch phòng" ở menu thì vào thẳng màn Bán phòng; "Cập nhật hàng loạt" nằm ở thẻ tab bên cạnh, giống tab "Bán phòng theo kênh / theo loại phòng / Lịch phòng" của EzCloud. Menu trái bớt một tầng. Tên "Bellhop Extranet" làm nhãn nhóm chứ không phải một mục bấm xổ nữa.</div>
+</div>
+<div class="note"><b>Mình nêu ra, không tự quyết</b>
+<p>Menu trái mới 5 nhóm đang nằm ở ticket tổng IMP-1026-0002 (needs_decision). Mình đề xuất làm phần menu ở đó hoặc ticket con của nó, không tạo ticket menu riêng, để không đè lên nhau.</p></div>
+
+<h2>4. Khoảng cách và cỡ chữ: quy chuẩn chung</h2>
+<table class="spec">
+ <tr><th>Thành phần</th><th>Hiện tại (từ ảnh)</th><th>Đề xuất</th></tr>
+ <tr><td>Chữ trong bảng</td><td>khoảng 10 đến 12px</td><td>14px, số giá 15px đậm vừa</td></tr>
+ <tr><td>Nhãn kênh, tên chính sách</td><td>nhỏ, chip chen sát</td><td>14px đậm vừa, chip 12px, chỉ hiện chip khi cần ("Chưa kết nối", "Đang đóng")</td></tr>
+ <tr><td>Chiều cao hàng</td><td>không đều, hàng giá thấp</td><td>hàng giá và hàng Ngừng bán cùng cao 44 đến 48px</td></tr>
+ <tr><td>Phân nhóm</td><td>không có đường phân</td><td>mỗi chính sách một dải tiêu đề màu nhạt; mỗi kênh một khối hai dòng, có đường kẻ giữa các kênh</td></tr>
+ <tr><td>Khoảng trắng quanh bảng</td><td>sát mép</td><td>lề 16 đến 24px, khoảng cách giữa các khối 16px</td></tr>
+ <tr><td>Chiều rộng cột trái</td><td>nhãn bị cắt</td><td>rộng khoảng 260px, cố định khi cuộn ngang</td></tr>
+ <tr><td>Màu</td><td>nhiều màu nhỏ rải rác</td><td>chỉ 3 màu có nghĩa: xanh (mở), đỏ (đóng), nền cam (dòng đang đóng); còn lại là xám trung tính</td></tr>
+</table>
+<div class="note"><b>Mình nêu ra, không tự quyết</b>
+<p>1. Các con số là đề xuất để dev chỉnh vài px cho vừa, mình chưa đo trên màn thật.</p>
+<p>2. Ô giá hiện có <b>hai số chồng nhau</b>, số thứ hai nhỏ và màu đỏ (ví dụ "16.666.667" kèm "16.666.667"). Mình không biết ý nghĩa. Dev ghi rõ trên màn (nhãn nhỏ) hoặc bỏ nếu thừa.</p>
+<p>3. Quy chuẩn này nên áp cho mọi màn bảng của Extranet (Bán phòng, Cập nhật hàng loạt, Đặt phòng...), làm ở khung chung. Ticket đầu chỉ làm màn Bán phòng và đặt khuôn mẫu cho các màn sau.</p></div>
+
+<h2>Thay đổi, nếu bạn duyệt</h2>
+<ol class="steps">
+<li>Màn Bán phòng: dưới mỗi chính sách giá, mỗi kênh có hai dòng "Giá" và "Ngừng bán". Mở là ✓ xanh, đóng là ✗ đỏ, dòng đóng nền cam. Bấm ô chỉ đổi đúng kênh và đúng ngày đó.</li>
+<li>Chọn "Kênh bán" thì chỉ hiện các kênh đã chọn (theo BUG-1101-0003).</li>
+<li>Chú thích màu sửa theo nghĩa mới của ✓ và ✗.</li>
+<li>Menu trái tối đa 2 tầng; "Cập nhật hàng loạt" thành thẻ tab của Lịch phòng (làm ở IMP-1026-0002).</li>
+<li>Quy chuẩn cỡ chữ, chiều cao hàng, khoảng cách và màu cho màn Bán phòng; áp dần cho các màn bảng khác ở các ticket sau.</li>
+<li>Giữ nguyên: bộ lọc, cách lưu, cách gửi sang kênh, Hoàn tác và Lưu thay đổi.</li>
+</ol>
+<div class="note" style="border-left-color:var(--ok)"><b style="color:var(--ok)">Đã có sẵn</b>BUG-1101-0001 (mỗi chính sách một dòng Ngừng bán, đã duyệt), BUG-1101-0003 (lọc Kênh bán, đã duyệt) và IMP-1026-0002 (menu trái 5 nhóm, đang chờ quyết). Bản này mở rộng và nối ba việc đó, không tạo thêm quy tắc đối lập.</div>
+
+<div class="acts">
+  <button type="button" class="btn go2" id="ok">✓ Duyệt · xem ticket trước</button>
+  <button type="button" class="btn" id="chg">✎ Sửa</button>
+  <textarea id="note" placeholder="Cần sửa gì (ví dụ giữ ✓ là ngừng bán, đổi cỡ chữ)"></textarea>
+  <span class="saved" id="saved"></span>
+</div>
+</div>
+<script>
+(function(){
+ var db=null,me=null,DOC="previews/ban-phong-kenh-menu",state={};
+ function paint(){document.getElementById("saved").textContent=state.at?("đã lưu "+new Date(state.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})):"";}
+ async function save(v){var t=document.getElementById("note").value;
+  state=Object.assign({},state,{verdict:v,note:t,choice:(document.querySelector('[data-mean][aria-pressed="true"]')||{dataset:{}}).dataset.mean,by:me,at:new Date().toISOString()});
+  paint(); if(db){try{await db.doc(DOC).set(state);}catch(e){}}}
+ document.addEventListener("click",function(e){
+  var m=e.target.closest("[data-mean]"); if(m){document.querySelectorAll("[data-mean]").forEach(function(x){x.setAttribute("aria-pressed",String(x===m));});return;}
+  if(e.target.id==="ok")save("ok"); if(e.target.id==="chg")save("change");});
+ (async function(){var c=window.claude; if(!c||!c.use)return; db=await c.use("db"); var u=await c.use("user");
+  try{me=u?await u.id():null;}catch(e){} if(db)db.doc(DOC).onSnapshot(function(d){if(d.exists){state=d.data();paint();}},function(){});})();
+})();
+</script>

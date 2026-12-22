@@ -1,0 +1,142 @@
+<title>Nhà hàng (điện thoại)</title>
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--hold:#A8761C;--hold-soft:#F8EFDE;--dark:#0F1B33;--sky:#E6F3F5;--skyi:#1D7480}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--hold:#DDAC55;--hold-soft:#241C0C;--dark:#E3E9F2;--sky:#10272B;--skyi:#6CC3CF}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--hold:#DDAC55;--hold-soft:#241C0C;--dark:#E3E9F2;--sky:#10272B;--skyi:#6CC3CF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-inline:18px;padding-block:0 48px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.02em;margin:26px 0 12px}
+h2{font-size:20px;margin:34px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.strip span{font-size:13.5px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--hold);border-radius:12px;padding:12px 16px;margin:0 0 20px}
+.note b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--hold);margin-bottom:4px}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.opt{border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:14px;display:grid;gap:10px;min-width:0}
+.opt.rec{border-color:var(--ok);background:var(--ok-soft)}
+.k{font-weight:700;font-size:14px}.opt .t{font-size:14.5px;font-weight:650}.opt .s{font-size:13.5px;color:var(--mute)}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:300px;background:var(--sunk)}
+.shot img{display:block;width:100%}
+.flab{font-weight:700;margin:0 0 6px}.flab.a{color:var(--ok)}.flab.b{color:var(--no)}
+.row3{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;color:var(--mute);max-width:280px;margin-top:6px}
+.ph{width:280px;height:560px;border:2px solid var(--line);border-radius:26px;background:var(--bg);position:relative;overflow:hidden;font-size:12px;line-height:1.35;flex:none;margin-inline:auto}
+.ph.sm{height:230px}
+.ph .in{padding:12px 10px 10px;display:grid;gap:8px;align-content:start;height:100%;overflow:hidden}
+.sw{display:inline-flex;align-items:center;gap:6px;background:var(--sky);color:var(--skyi);border-radius:10px;padding:6px 12px;font-weight:700;justify-self:start}
+.chips{display:flex;gap:6px;overflow:hidden;white-space:nowrap}
+.chips span{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 10px;font-weight:600;color:var(--mute)}
+.chips span.on{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+.tabsline{display:flex;gap:14px;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-weight:600;color:var(--mute)}
+.tabsline span{padding:6px 0}.tabsline span.on{color:var(--skyi);border-bottom:2px solid var(--skyi)}
+.bar{display:flex;gap:6px}
+.bar b{border-radius:8px;padding:7px 10px;font-weight:700;border:1px solid var(--line);background:var(--paper);text-align:center}
+.bar b.d{background:var(--dark);color:var(--paper);border-color:var(--dark);flex:1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:grid;gap:4px}
+.card .n{font-weight:750;font-size:13px}.card .m{color:var(--mute);font-size:11px}
+.tag{display:inline-block;font-size:10px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--dark);color:var(--paper);justify-self:start}
+.tag.g{background:var(--ok-soft);color:var(--ok)}.tag.h{background:var(--hold-soft);color:var(--hold)}
+.hd{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}.am{font-weight:750;white-space:nowrap}
+.srch{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:7px 10px;color:var(--mute)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.st div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.st small{color:var(--mute);font-size:10.5px;display:block}.st b{font-size:15px}
+.menu{position:absolute;left:10px;top:46px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);padding:4px;width:170px}
+.menu div{padding:8px 10px;border-radius:8px;font-weight:600}.menu div.on{background:var(--sky);color:var(--skyi)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.25)}
+.foot{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:8px 10px}
+ol.steps{margin:0 0 22px;padding-left:22px;display:grid;gap:6px}
+.ask{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;font-weight:650}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop Extranet</span><span>Điện thoại · Chức năng › Nhà hàng</span><span>kích thước: medium</span><span>làn kỹ: có gọi món và thanh toán</span></div>
+<h1>Nhà hàng trên điện thoại: cả 4 tab</h1>
+<div class="note"><b>Bạn nói</b><p>"Tạo bản vẽ Mobile cho Nhà hàng ở cả 4 tabs" (Sơ đồ bàn, Đơn hàng, Thực đơn, Nguyên vật liệu).</p></div>
+
+<h2>Đang có gì</h2>
+<div class="row3">
+ <div><p class="flab b">Bản vẽ có sẵn: chỉ có Sơ đồ bàn</p><div class="shot"><img src="preview-nh-ban-ve-cu.jpg" alt="Bản vẽ Sơ đồ bàn hiện có"></div>
+  <p class="cap">Nút "Bản đồ bàn ˅", nhãn lọc có số, nút làm mới và "+ Thêm bàn", thẻ bàn 2 cột. Ba tab còn lại chưa có bản vẽ.</p></div>
+ <div style="flex:1;min-width:260px;max-width:560px"><p class="flab b">Bản thật trên điện thoại (đã xem ngày 21/12)</p>
+  <ol class="steps"><li>Tiêu đề lớn "F&amp;B — Nhà hàng", mô tả hai dòng, 4 tab xếp 2 hàng.</li>
+  <li>Thực đơn: hai cột kiểu máy tính, cột bên phải bị ép hẹp nên chữ rớt từng từ.</li>
+  <li>Nguyên vật liệu: tiêu đề lớn, mô tả 3 dòng, nút "Thêm nguyên vật liệu" bị cắt mép phải, 5 ô thống kê, bảng 4 cột.</li>
+  <li>Đơn hàng: chưa thấy danh sách thật, khách sạn đang xem chưa có đơn, bàn, thực đơn hay nguyên vật liệu.</li></ol></div>
+</div>
+
+<h2>Cách chuyển giữa 4 tab · chọn 1</h2>
+<div class="grid">
+ <div class="opt rec"><div class="k">A — đề xuất</div>
+  <div class="ph sm"><div class="in"><span class="sw">Sơ đồ bàn ˅</span><div class="chips"><span class="on">Tất cả 3</span><span>Trống 0</span><span>Có khách 3</span></div></div><div class="dim"></div><div class="menu"><div class="on">Sơ đồ bàn</div><div>Đơn hàng</div><div>Thực đơn</div><div>Nguyên vật liệu</div></div></div>
+  <div class="t">Nút "Sơ đồ bàn ˅" ở đầu trang, bấm mở danh sách 4 mục.</div><div class="s">Đúng bản vẽ đã có và cùng kiểu nút "Lịch ˅"; tiết kiệm chỗ nhất. Mỗi lần đổi tab mất một lần chạm.</div></div>
+ <div class="opt"><div class="k">B</div>
+  <div class="ph sm"><div class="in"><div class="tabsline"><span class="on">Sơ đồ bàn</span><span>Đơn hàng</span><span>Thực đơn</span><span>Nguyên v…</span></div><div class="chips"><span class="on">Tất cả 3</span><span>Trống 0</span><span>Có khách 3</span></div></div></div>
+  <div class="t">Một hàng tab gạch chân, vuốt ngang được.</div><div class="s">Thấy ngay mình đang ở tab nào, đổi tab một chạm; nhưng chiếm một hàng và tab cuối bị cắt khi màn hẹp.</div></div>
+ <div class="opt"><div class="k">C</div>
+  <div class="ph sm"><div class="in"><div class="chips"><span class="on">Bàn</span><span>Đơn</span><span>Thực đơn</span><span>NVL</span></div><div class="chips"><span class="on">Tất cả 3</span><span>Trống 0</span><span>Có khách 3</span></div></div></div>
+  <div class="t">Một hàng nhãn viên thuốc, tên rút gọn.</div><div class="s">Gọn và vừa một hàng; nhưng tên bị rút gọn ("NVL") khác với bản máy tính và dễ nhầm với hàng nhãn trạng thái bên dưới.</div></div>
+</div>
+
+<h2>Bốn màn theo cách A</h2>
+<div class="row3">
+ <div><p class="flab a">1. Sơ đồ bàn</p>
+  <div class="ph"><div class="in"><span class="sw">Sơ đồ bàn ˅</span>
+   <div class="chips"><span class="on">Tất cả 3</span><span>Trống 0</span><span>Có khách 3</span><span>Đã đặt 0</span></div>
+   <div class="bar"><b>⟳</b><b class="d">+ Thêm bàn</b></div>
+   <div class="g2">
+    <div class="card"><div class="hd"><div class="n">Bàn 01</div></div><div class="m">4 chỗ</div><span class="tag">Có khách</span><div class="am">54.000đ</div></div>
+    <div class="card"><div class="n">Bàn 02</div><div class="m">4 chỗ</div><span class="tag">Có khách</span><div class="am">0đ</div></div>
+    <div class="card"><div class="n">Bàn 03</div><div class="m">4 chỗ</div><span class="tag">Có khách</span><div class="am">0đ</div></div>
+    <div class="card"><div class="n">Bàn 04</div><div class="m">2 chỗ</div><span class="tag g">Trống</span><div class="am">–</div></div>
+   </div></div></div>
+  <div class="cap">Giữ đúng bản vẽ có sẵn. Tên và màu trạng thái lấy theo hệ thống.</div></div>
+
+ <div><p class="flab a">2. Đơn hàng</p>
+  <div class="ph"><div class="in"><span class="sw">Đơn hàng ˅</span>
+   <div class="chips"><span class="on">Đang mở 2</span><span>Gửi bếp 1</span><span>Bếp xong 1</span></div>
+   <div class="card"><div class="hd"><div class="n">Bàn 01</div><div class="am">54.000đ</div></div><div class="m">3 món · mở 12:10</div><span class="tag h">Gửi bếp</span></div>
+   <div class="card"><div class="hd"><div class="n">Bàn 03</div><div class="am">120.000đ</div></div><div class="m">5 món · mở 12:25</div><span class="tag g">Bếp xong</span></div>
+  </div></div>
+  <div class="cap">Mỗi đơn đang mở là một thẻ: bàn, số món, giờ mở, tổng tiền, trạng thái. Chạm thẻ mở đơn như hôm nay. Khi không có đơn: dòng "Không có đơn hàng đang mở."</div></div>
+
+ <div><p class="flab a">3. Thực đơn</p>
+  <div class="ph"><div class="in"><span class="sw">Thực đơn ˅</span>
+   <div class="chips"><span class="on">Khai vị</span><span>Món chính</span><span>Đồ uống</span><span>+</span></div>
+   <div class="bar"><b class="d">+ Thêm món</b></div>
+   <div class="card"><div class="hd"><div class="n">Gỏi cuốn</div><div class="am">45.000đ</div></div><div class="m">Khai vị</div></div>
+   <div class="card"><div class="hd"><div class="n">Súp cua</div><div class="am">60.000đ</div></div><div class="m">Khai vị</div></div>
+   <div class="card"><div class="hd"><div class="n">Chả giò</div><div class="am">50.000đ</div></div><div class="m">Khai vị</div></div>
+  </div></div>
+  <div class="cap">Danh mục thành hàng nhãn vuốt ngang ("+" để thêm danh mục), món thành thẻ bên dưới. Bỏ bố cục hai cột của máy tính.</div></div>
+
+ <div><p class="flab a">4. Nguyên vật liệu</p>
+  <div class="ph"><div class="in"><span class="sw">Nguyên vật liệu ˅</span>
+   <div class="bar"><b>Tạo phiếu báo hàng</b><b class="d">+ Thêm</b></div>
+   <div class="st"><div><small>Tổng NVL</small><b>12</b></div><div><small>Trong công thức</small><b>9</b></div><div><small>Đã có hao hụt</small><b>4</b></div><div><small>Cần báo hàng</small><b style="color:var(--no)">2</b></div></div>
+   <div class="srch">Tìm theo tên nguyên vật liệu...</div>
+   <div class="card"><div class="hd"><div class="n">Thịt bò</div><span class="tag h">Cần báo hàng</span></div><div class="m">Đơn vị: kg · Hao hụt đã bán: 1,2 · Ngưỡng cảnh báo: 5</div></div>
+   <div class="card"><div class="n">Rau xà lách</div><div class="m">Đơn vị: kg · Hao hụt đã bán: 0,4 · Ngưỡng cảnh báo: 3</div></div>
+  </div></div>
+  <div class="cap">Bỏ tiêu đề lớn và mô tả; hai nút một hàng; ô thống kê 2 cột (ô "Hao hụt nhiều nhất" xem trong chi tiết); bảng đổi thành thẻ, không cắt cột.</div></div>
+</div>
+
+<h2>Thay đổi chính</h2>
+<ol class="steps">
+<li>Bỏ tiêu đề lớn "F&amp;B — Nhà hàng" và mô tả; dùng nút "… ˅" để chuyển giữa 4 tab, tên tab giữ như hệ thống (Sơ đồ bàn, Đơn hàng, Thực đơn, Nguyên vật liệu).</li>
+<li>Mọi danh sách thành thẻ gọn, không cuộn ngang, không còn hai cột kiểu máy tính.</li>
+<li>Nút chính ("+ Thêm bàn", "+ Thêm món", "+ Thêm") luôn thấy trọn, không bị cắt.</li>
+<li>Giữ nguyên: cách gọi món, thanh toán, trừ kho, công thức và cách tính hao hụt.</li>
+</ol>
+
+<div class="note"><b>Mình nêu ra, không tự quyết</b>
+<p>1. Tên và số liệu trong bản vẽ (Bàn 01, món, nguyên vật liệu, giờ mở, trạng thái "Gửi bếp / Bếp xong") chỉ là mẫu. Trạng thái đơn mình lấy theo luồng "Gửi bếp → Bếp xong → Thanh toán" ghi ở IMP-1215-0005; nếu hệ thống gọi khác thì theo hệ thống.</p>
+<p>2. Khách sạn đang xem chưa có dữ liệu nên Đơn hàng và Thực đơn mình suy ra từ bản máy tính, chưa thấy thẻ thật; cần kiểm lại khi làm.</p>
+<p>3. Mình chưa vẽ bảng gọi món "Đơn hàng — Bàn X" (Gửi bếp, Thanh toán) vì liên quan tiền và chưa thấy bản thật trên điện thoại. Bạn có muốn vẽ thêm màn này sau không?</p></div>
+
+<div class="ask">Bạn chọn A, B hay C cho cách chuyển tab. Sau khi bạn chọn, mình vẽ 4 màn thành trang trong bộ thiết kế điện thoại (như Duyệt yêu cầu) rồi mới soạn ticket Nhà hàng.</div>
+</div>

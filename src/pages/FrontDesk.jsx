@@ -5,14 +5,14 @@ import expediaLogo from '../assets/ota/expedia.png';
 import airbnbLogo from '../assets/ota/airbnb.png';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeftRight, BedDouble, Brush, Calendar, CalendarClock, ClipboardList, Copy, Eye, Info, LogOut, Printer, ShoppingBasket, MessageSquareText, Check, CheckCircle2, Clock, Phone, SprayCan, ChevronDown, ChevronLeft, ChevronRight, CloudUpload, FileText, ImagePlus, Minus, MoreHorizontal, MoreVertical, Plus, RefreshCw, Search, X, XCircle, LogIn, Wrench, Users } from 'lucide-react';
+import { ArrowLeftRight, BedDouble, Brush, Calendar, CalendarClock, ClipboardList, Copy, Eye, Info, LogOut, Printer, ShoppingBasket, MessageSquareText, Check, CheckCircle2, Clock, Phone, SprayCan, ChevronDown, ChevronLeft, ChevronRight, CloudUpload, FileText, ImagePlus, Minus, MoreHorizontal, MoreVertical, Plus, RefreshCw, Search, X, XCircle, LogIn, Wrench, Users, Gift, Lock } from 'lucide-react';
 import { addDays, money, useDB, ymd } from '../store.jsx';
 import { Btn, Card, SheetTabs, ask, toast } from '../ui.jsx';
 import Shift from './ShiftPage.jsx';
 import { MaintModal, fdt } from './RoomMaint.jsx';
 import { useMaint } from '../maintStore.js';
 import { useFin } from '../finStore.js';
-import { usePlan } from '../planStore.js';
+import { PLAN_IDS, usePlan } from '../planStore.js';
 import { useBookingCfg } from '../bookingStore.js';
 import { GROUPS, SRC_TREE } from './RoomMapSettings.jsx';
 import { useCharges } from '../posStore.js';
@@ -430,6 +430,7 @@ function Drawer({ dlg, onClose, st, bks, setBks, setSt }) {
           <Lbl l="Số điện thoại"><input className="field" placeholder="0901234567" value={f.phone} onChange={e => set({ phone: e.target.value })} /></Lbl>
         </div>
         <p className="text-xs text-slate-400 -mt-2">Không chọn khách cũ thì tạo khách mới theo tên này khi đặt phòng.</p>
+        <PromoField v={f.promo || ''} set={set} />
         <Lbl l="Ghi chú"><textarea rows={2} className="field" placeholder="Ghi chú đặc biệt (tùy chọn)..." value={f.note} onChange={e => set({ note: e.target.value })} /></Lbl>
         <div className="rounded-xl border p-4 space-y-3"><div className="font-semibold text-ink text-xs uppercase tracking-wide text-slate-500">Giấy tờ tùy thân</div>
           <div className="grid grid-cols-2 max-md:grid-cols-1 gap-3"><Lbl l="Quốc tịch"><select className="field" value={f.nat} onChange={e => set({ nat: e.target.value })}>{Object.keys(FLAGS).map(n => <option key={n} value={n}>{FLAGS[n]} {n}</option>)}</select></Lbl><Lbl l="Loại giấy tờ"><select className="field" value={f.docType} onChange={e => set({ docType: e.target.value })}>{['CCCD', 'CMND', 'Hộ chiếu'].map(n => <option key={n}>{n}</option>)}</select></Lbl>
@@ -448,37 +449,47 @@ function Drawer({ dlg, onClose, st, bks, setBks, setSt }) {
 }
 
 /* Wizard nhận phòng: Phòng → Giấy tờ → Đặt cọc → Xác nhận */
+// ô mã khuyến mãi: từ gói Nâng cao; gói thấp hơn thấy ô khoá, bấm vào mở trang giới thiệu để nâng cấp
+// ponytail: mã chỉ nhập, chưa trừ vào giá — nối với Quản lý khuyến mãi khi có API
+function PromoField({ v, set }) {
+  const nav = useNavigate(), ok = PLAN_IDS.indexOf(usePlan()) >= 2;
+  return <Lbl l="Mã khuyến mãi">{ok ? <input className="field uppercase" placeholder="Nhập mã (tuỳ chọn)" value={v} onChange={e => set({ promo: e.target.value })} />
+    : <button type="button" onClick={() => nav('/upgrade/quan-ly-khuyen-mai')} className="field w-full flex items-center gap-2 text-left text-slate-500 bg-slate-50 hover:border-amber-400"><Gift className="w-4 h-4 shrink-0" /><span className="flex-1 truncate">Giữ khách quay lại bằng mã khuyến mãi</span><span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-100 text-amber-700 text-[11px] font-semibold px-2 py-0.5"><Lock className="w-3 h-3" />Từ gói Nâng cao</span></button>}</Lbl>;
+}
 const CI_NATS = [['Việt Nam', '🇻🇳'], ['Trung Quốc', '🇨🇳'], ['Hàn Quốc', '🇰🇷'], ['Nhật Bản', '🇯🇵'], ['Mỹ', '🇺🇸'], ['Pháp', '🇫🇷'], ['Úc', '🇦🇺'], ['Anh', '🇬🇧'], ['Đức', '🇩🇪'], ['Thái Lan', '🇹🇭'], ['Khác', '🌐']];
+// Check-in dạng drawer bên phải: xem nhanh đặt phòng, bổ sung giấy tờ / thu cọc ngay tại chỗ rồi nhận phòng
 function CheckInModal({ b, onClose, onDone }) {
-  const [step, setStep] = useState(0), [doc, setDoc] = useState({ nat: CI_NATS.some(n => n[0] === b.nat) ? b.nat : 'Việt Nam', docType: 'CCCD', docNo: '', dob: '', name: '', sex: '', prov: '', ward: '', addr: '', oldAddr: '' }), [dep, setDep] = useState(''), [pay, setPay] = useState('Tiền mặt');
-  const hasRoom = b.room !== 'N/A', nights = Math.max(1, Math.round((new Date(b.depD) - new Date(b.arrD)) / 864e5)), T = ['Phòng', 'Giấy tờ', 'Đặt cọc', 'Xác nhận'], last = step === 3;
-  const row = ([k, v]) => <div key={k} className="flex justify-between gap-6"><dt className="text-slate-500">{k}</dt><dd className="font-semibold text-ink text-right">{v}</dd></div>;
-  const base = [['Check-in', b.arrD], ['Check-out', b.depD], ['Số đêm', `${nights} đêm`]];
-  const [busy, setBusy] = useState(false);
+  const [doc, setDoc] = useState({ nat: CI_NATS.some(n => n[0] === b.nat) ? b.nat : 'Việt Nam', docType: 'CCCD', docNo: '', dob: '', name: '', sex: '', prov: '', ward: '', addr: '', oldAddr: '' }), [dep, setDep] = useState(''), [pay, setPay] = useState('Tiền mặt'), [sec, setSec] = useState(null);
+  const hasRoom = b.room !== 'N/A', nights = Math.max(1, Math.round((new Date(b.depD) - new Date(b.arrD)) / 864e5)), dn = doc.docNo.trim();
+  const [busy, setBusy] = useState(false), noScan = usePlan() === 'free', nav = useNavigate(), tog = k => setSec(sec === k ? null : k);
   const scan = async e => { const file = e.target.files[0]; e.target.value = ''; if (!file) return; setBusy(true);
     try { const r = await scanId(file); if (!r.docNo) toast('Không đọc được giấy tờ — thử ảnh rõ nét hơn (CCCD nên chụp mặt có mã QR) hoặc nhập tay', true); else { setDoc(d => ({ ...d, ...r, old: undefined })); toast(r.old ? 'Đã đọc giấy tờ — địa chỉ cũ đã quy đổi theo địa giới mới' : `Đã đọc ${r.docType} ${r.docNo}`); } }
     catch { toast('Không quét được ảnh — kiểm tra kết nối mạng rồi thử lại', true); } setBusy(false); };
-  const go = () => last ? onDone({ doc: { ...doc, docNo: doc.docNo.trim() }, dep: +dep || 0, pay }) : setStep(step + 1);
-  return <div className="fixed inset-0 z-50 grid place-items-center max-md:place-items-end bg-black/50 anim-fade" onMouseDown={e => e.target === e.currentTarget && onClose()}>
-    <div className="w-[600px] max-w-[92vw] max-md:!w-full max-md:!max-w-none max-md:rounded-b-none bg-white rounded-2xl shadow-2xl anim-pop overflow-hidden">
-      <div className="flex items-start justify-between px-6 pt-5 pb-4"><div><h3 className="text-lg font-semibold text-ink">Check-in</h3><div className="text-sm text-slate-400">{b.code} · {b.guest}</div></div><button type="button" title="Đóng" onClick={onClose}><X className="w-5 h-5 text-slate-500" /></button></div>
-      <div className="flex border-t border-b">{T.map((t, i) => <div key={t} className={`flex-1 text-center py-3 text-sm font-semibold border-b-2 -mb-px ${i === step ? 'border-brand text-brand-dark' : i < step ? 'border-green-500 text-green-600' : 'border-transparent text-slate-400'}`}>{t}</div>)}</div>
-      <div className="px-6 py-5 space-y-4 max-h-[60vh] overflow-y-auto"><div className="text-xs font-semibold tracking-wider text-slate-400">{['PHÂN CÔNG PHÒNG', 'GIẤY TỜ TÙY THÂN', 'ĐẶT CỌC', 'XÁC NHẬN CHECK-IN'][step]}</div>
-        {step === 0 && <dl className="rounded-xl border border-green-200 bg-green-50 p-5 space-y-3 text-sm">{[['Phòng đã xác nhận', hasRoom ? b.room : 'Chưa gán'], ...base].map(row)}</dl>}
-        {step === 1 && <><label className={`flex items-center justify-center gap-2 h-11 rounded-lg border border-dashed text-sm font-medium cursor-pointer hover:border-brand ${busy ? 'opacity-60 pointer-events-none' : ''}`}><ImagePlus className="w-4 h-4" />{busy ? 'Đang đọc giấy tờ…' : 'Quét giấy tờ (chụp / chọn ảnh)'}<input type="file" hidden accept="image/*" capture="environment" onChange={scan} /></label>
-          <Lbl l="Quốc tịch"><select className="field" value={doc.nat} onChange={e => setDoc({ ...doc, nat: e.target.value })}>{CI_NATS.map(([n, f]) => <option key={n} value={n}>{f} {n}</option>)}</select></Lbl>
-          <Lbl l="Loại giấy tờ"><select className="field" value={doc.docType} onChange={e => setDoc({ ...doc, docType: e.target.value })}>{['CCCD', 'CMND', 'Hộ chiếu'].map(n => <option key={n}>{n}</option>)}</select></Lbl>
-          <Lbl l="Số giấy tờ"><input className="field" placeholder="012345678901" value={doc.docNo} onChange={e => setDoc({ ...doc, docNo: e.target.value })} /></Lbl>
-          <Lbl l="Họ tên trên giấy tờ"><input className="field" value={doc.name} onChange={e => setDoc({ ...doc, name: e.target.value })} /></Lbl>
-          <Lbl l="Ngày sinh (tuỳ chọn)"><input type="date" className="field" value={doc.dob} onChange={e => setDoc({ ...doc, dob: e.target.value })} /></Lbl><div className="text-xs font-semibold tracking-wider text-slate-400 pt-1">ĐỊA CHỈ THƯỜNG TRÚ (THEO ĐỊA GIỚI MỚI)</div>{doc.oldAddr && <p className="text-xs text-slate-500 rounded-lg bg-slate-50 px-3 py-2">Trên giấy tờ: {doc.oldAddr}<br />Đã quy đổi tỉnh/thành theo địa giới sau sáp nhập (bỏ cấp huyện); phường/xã hãy đối chiếu lại.</p>}
-          <Lbl l="Tỉnh/Thành phố"><input className="field" value={doc.prov} onChange={e => setDoc({ ...doc, prov: e.target.value })} /></Lbl><Lbl l="Phường/Xã/Đặc khu"><input className="field" value={doc.ward} onChange={e => setDoc({ ...doc, ward: e.target.value })} /></Lbl><Lbl l="Địa chỉ chi tiết"><input className="field" value={doc.addr} onChange={e => setDoc({ ...doc, addr: e.target.value })} /></Lbl><p className="text-xs text-slate-400">Bỏ qua bước này nếu chưa có giấy tờ.</p></>}
-        {step === 2 && <><Lbl l="Số tiền cọc (VND)"><input inputMode="numeric" className="field" placeholder="0 (bỏ qua nếu không cọc)" value={dep ? money(+dep) : ''} onChange={e => setDep(e.target.value.replace(/\D/g, ''))} /></Lbl>
-          <Lbl l="Hình thức thanh toán"><select className="field" value={pay} onChange={e => setPay(e.target.value)}>{['Tiền mặt', 'Chuyển khoản', 'Thẻ', 'VNPay', 'MoMo'].map(n => <option key={n}>{n}</option>)}</select></Lbl>{pay === 'Chuyển khoản' && <QrShare amount={+dep || 0} content={b.code} />}</>}
-        {step === 3 && <><dl className="rounded-xl border p-5 space-y-3 text-sm">{[['Khách', b.guest], ['Phòng', hasRoom ? b.room : 'Chưa gán'], ...base, ['Giá/đêm', vnd(Math.round((b.est || 0) / nights))], ...(doc.docNo.trim() ? [['Giấy tờ', `${doc.docType} ${doc.docNo.trim()}`]] : []), ...(+dep ? [['Đặt cọc', `${vnd(+dep)} (${pay})`]] : [])].map(row)}</dl>
-          <p className="rounded-xl border border-green-200 bg-green-50 text-green-700 text-sm px-4 py-3">Nhấn “Xác nhận” để check-in, mở folio và ghi nhận đặt cọc (nếu có).</p></>}
-        {!hasRoom && step === 0 && <p className="text-sm text-red-600">Đơn chưa được gán phòng — hãy gán phòng trước khi nhận phòng.</p>}</div>
-      <div className="flex gap-3 px-6 py-4 border-t"><button type="button" className="flex-1 h-11 rounded-lg border font-medium" onClick={() => step ? setStep(step - 1) : onClose()}>{step ? 'Quay lại' : 'Huỷ'}</button>
-        <button type="button" disabled={!hasRoom} className={`flex-1 h-11 rounded-lg text-white font-semibold disabled:opacity-40 ${last ? 'bg-green-600' : 'bg-brand-dark'}`} onClick={go}>{last ? 'Xác nhận check-in' : 'Tiếp theo'}</button></div></div></div>;
+  const sd = p => setDoc({ ...doc, ...p }), AddBtn = ({ k, children }) => <button type="button" onClick={() => tog(k)} className="shrink-0 h-8 px-3 rounded-lg bg-brand/10 text-brand-dark text-sm font-medium">{sec === k ? 'Thu gọn' : children}</button>;
+  const info = [['Gói giá', b.rate], ['Nhóm nguồn', b.srcGrp], ['Nguồn', b.src], ['Thị trường', b.market || b.nat], ['Khách', b.guest], ['Điện thoại', b.phone], ['Ghi chú', b.note]];
+  return <div className="fixed inset-0 z-50 bg-black/60 anim-fade" onMouseDown={e => e.target === e.currentTarget && onClose()}><div className="absolute right-0 top-0 h-full drawer-w bg-white flex flex-col anim-slide">
+    <div className="flex items-start gap-3 px-5 py-4 border-b"><button type="button" title="Đóng" onClick={onClose} className="mt-0.5"><X className="w-5 h-5 text-slate-500" /></button>
+      <div className="flex-1 min-w-0"><h3 className="text-lg font-semibold text-ink">Xác nhận nhận phòng</h3><div className="text-sm text-slate-500 truncate">{b.code} · {b.guest}</div></div>
+      <span className="shrink-0 rounded-lg bg-brand/10 text-brand-dark text-sm font-semibold px-3 py-1">{hasRoom ? [b.room, b.rtype].filter(Boolean).join(' · ') : 'Chưa gán phòng'}</span></div>
+    <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+      <div className="rounded-xl bg-slate-50 p-4 text-sm"><div className="flex items-start justify-between gap-3"><div className="space-y-3"><div><div className="text-slate-500">Check-in</div><b className="text-ink text-base">{b.arrD} {b.arrT}</b></div><div><div className="text-slate-500">Check-out</div><b className="text-ink text-base">{b.depD} {b.depT}</b></div></div><span className="rounded-lg bg-white px-3 py-1.5 font-semibold text-ink shadow-sm">{nights} đêm</span></div>
+        <div className="mt-3 pt-3 border-t text-slate-600">{b.ad} người lớn{b.kid ? `, ${b.kid} trẻ em` : ''}</div></div>
+      <div className="rounded-xl border divide-y">
+        <div className="p-4"><div className="flex items-center justify-between gap-3"><div className="min-w-0"><div className="text-sm text-slate-500">Giấy tờ</div><div className={`truncate ${dn ? 'text-ink font-medium' : 'text-slate-400'}`}>{dn ? `${doc.docType} ${dn}` : 'Chưa bổ sung'}</div></div><AddBtn k="doc">{dn ? 'Sửa' : '+ Thêm'}</AddBtn></div>
+          {sec === 'doc' && <div className="mt-4 space-y-3"><label className={`flex items-center justify-center gap-2 h-11 rounded-lg border border-dashed text-sm font-medium cursor-pointer hover:border-brand ${busy || noScan ? 'opacity-60 pointer-events-none' : ''}`} title={noScan ? 'Quét CCCD/Passport từ gói Cơ bản' : undefined}><ImagePlus className="w-4 h-4" />{busy ? 'Đang đọc giấy tờ…' : noScan ? 'Quét CCCD/Passport — từ gói Cơ bản' : 'Quét giấy tờ (chụp / chọn ảnh)'}<input type="file" hidden accept="image/*" capture="environment" onChange={scan} /></label>{noScan && <button type="button" className="text-sm font-semibold text-brand-dark underline" onClick={() => nav('/plans/checkout/pro?y=1&r=10')}>Nâng cấp để quét CCCD/Passport tự động</button>}
+            <Lbl l="Quốc tịch"><select className="field" value={doc.nat} onChange={e => sd({ nat: e.target.value })}>{CI_NATS.map(([n, f]) => <option key={n} value={n}>{f} {n}</option>)}</select></Lbl>
+            <div className="grid grid-cols-2 gap-3"><Lbl l="Loại giấy tờ"><select className="field" value={doc.docType} onChange={e => sd({ docType: e.target.value })}>{['CCCD', 'CMND', 'Hộ chiếu'].map(n => <option key={n}>{n}</option>)}</select></Lbl><Lbl l="Số giấy tờ"><input className="field" placeholder="012345678901" value={doc.docNo} onChange={e => sd({ docNo: e.target.value })} /></Lbl></div>
+            <Lbl l="Họ tên trên giấy tờ"><input className="field" value={doc.name} onChange={e => sd({ name: e.target.value })} /></Lbl><Lbl l="Ngày sinh (tuỳ chọn)"><input type="date" className="field" value={doc.dob} onChange={e => sd({ dob: e.target.value })} /></Lbl>
+            <div className="text-xs font-semibold tracking-wider text-slate-400">ĐỊA CHỈ THƯỜNG TRÚ (THEO ĐỊA GIỚI MỚI)</div>{doc.oldAddr && <p className="text-xs text-slate-500 rounded-lg bg-slate-50 px-3 py-2">Trên giấy tờ: {doc.oldAddr}<br />Đã quy đổi tỉnh/thành theo địa giới sau sáp nhập (bỏ cấp huyện); phường/xã hãy đối chiếu lại.</p>}
+            <Lbl l="Tỉnh/Thành phố"><input className="field" value={doc.prov} onChange={e => sd({ prov: e.target.value })} /></Lbl><Lbl l="Phường/Xã/Đặc khu"><input className="field" value={doc.ward} onChange={e => sd({ ward: e.target.value })} /></Lbl><Lbl l="Địa chỉ chi tiết"><input className="field" value={doc.addr} onChange={e => sd({ addr: e.target.value })} /></Lbl></div>}</div>
+        <div className="p-4"><div className="flex items-center justify-between gap-3"><div className="min-w-0"><div className="text-sm text-slate-500">Đặt cọc</div><div className={`truncate ${+dep ? 'text-ink font-medium' : 'text-slate-400'}`}>{+dep ? `${vnd(+dep)} (${pay})` : 'Chưa thu cọc'}</div></div><AddBtn k="dep">{+dep ? 'Sửa' : '+ Thu cọc'}</AddBtn></div>
+          {sec === 'dep' && <div className="mt-4 space-y-3"><Lbl l="Số tiền cọc (VND)"><input inputMode="numeric" className="field" placeholder="0 (bỏ qua nếu không cọc)" value={dep ? money(+dep) : ''} onChange={e => setDep(e.target.value.replace(/\D/g, ''))} /></Lbl>
+            <Lbl l="Hình thức thanh toán"><select className="field" value={pay} onChange={e => setPay(e.target.value)}>{['Tiền mặt', 'Chuyển khoản', 'Thẻ', 'VNPay', 'MoMo'].map(n => <option key={n}>{n}</option>)}</select></Lbl>{pay === 'Chuyển khoản' && <QrShare amount={+dep || 0} content={b.code} />}</div>}</div></div>
+      <dl className="space-y-2.5 text-sm">{info.map(([k, v]) => <div key={k} className="flex justify-between gap-6"><dt className="text-slate-500">{k}</dt><dd className="font-medium text-ink text-right">{v || '—'}</dd></div>)}</dl>
+      {!hasRoom && <p className="text-sm text-red-600">Đơn chưa được gán phòng — hãy gán phòng trước khi nhận phòng.</p>}</div>
+    <div className="border-t px-5 pt-3 pb-4"><div className="flex justify-between items-center mb-3"><b className="text-ink">Ước tính:</b><b className="text-brand-dark">{vnd(b.est || 0)}</b></div>
+      <div className="flex gap-3"><button type="button" className="flex-1 h-12 rounded-lg border font-medium" onClick={onClose}>Huỷ</button>
+        <button type="button" disabled={!hasRoom} className="flex-1 h-12 rounded-lg bg-emerald-500 text-white font-semibold disabled:opacity-40" onClick={() => onDone({ doc: { ...doc, docNo: dn }, dep: +dep || 0, pay })}>Nhận phòng</button></div></div></div></div>;
 }
 
 /* ---------------- Front Desk ---------------- */

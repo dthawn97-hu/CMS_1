@@ -8,7 +8,7 @@ import { usePlan } from '../planStore.js';
 // ponytail: giá & tính năng là dữ liệu mẫu — thay bằng bảng giá thật khi chốt
 export const PLANS = [
   { id: 'free', name: 'Miễn phí', tag: 'Dùng thử & cơ sở nhỏ', price: 0, note: 'Miễn phí trọn đời', cta: 'Dùng miễn phí ngay',
-    perks: ['Sơ đồ phòng trực quan thời gian thực', 'Check-in, Check-out, Đặt cọc', 'Bàn giao ca & Thu chi tiền mặt', 'Quản lý buồng phòng, dọn phòng', '5 tài khoản để quản lý', 'Mobile App quản lý từ xa', 'Hỗ trợ tài liệu & video hướng dẫn'] },
+    perks: ['Sơ đồ phòng trực quan thời gian thực', 'Check-in, Check-out, Đặt cọc', 'Bàn giao ca & Thu chi tiền mặt', 'Quản lý buồng phòng, dọn phòng', '4 tài khoản để quản lý', 'Mobile App quản lý từ xa', 'Hỗ trợ tài liệu & video hướng dẫn'] },
   { id: 'pro', name: 'Cơ bản', tag: 'Homestay, 1–2 sao & nghỉ giờ', price: 15000, note: '', cta: 'Đăng ký gói Cơ bản', diff: 'Vận hành khách sạn trọn vẹn (PMS): kho, nhà hàng, tài chính, báo cáo. Bán phòng nhập tay hoặc trực tiếp, chưa kết nối OTA.', lack: ['Quản lý kênh OTA (Bellhop CMS)', 'Đồng bộ 2 chiều & chống Overbooking'],
     perks: ['Toàn bộ tính năng gói Miễn phí', 'Không giới hạn người dùng', 'Kho hàng hóa, Nhà hàng, minibar tại phòng', 'Chính sách giá giờ, đêm, ngày, tuần', 'Báo cáo doanh thu & ca trực chuyên sâu', 'Hỗ trợ Hotline & Zalo 24/7', 'Tài chính, Bàn giao ca, Phân tích'] },
   { id: 'max', name: 'Nâng cao', tag: '2–3 sao & đa kênh', price: 39000, note: '', cta: 'Chọn gói Nâng cao', hot: true, diff: 'Thêm bán phòng đa kênh (CMS): kết nối 50+ OTA, đồng bộ tồn phòng & giá tự động, chống trùng phòng.', lack: ['Booking Engine website & thanh toán online', 'Quản trị chuỗi nhiều chi nhánh'],
@@ -24,7 +24,7 @@ function Cost({ p, dk }) {
   return <><div className="flex items-end gap-1.5 flex-wrap"><span className="text-4xl max-md:text-3xl font-bold leading-none">{money(per)}</span><span className={`text-sm ${mut}`}>₫{p.price ? ' / phòng' : ''} / tháng</span></div>
     {p.price > 0 && <div className="mt-2 flex items-center gap-2 flex-wrap"><span className={`text-sm line-through ${dk ? 'text-slate-300' : 'text-slate-400'}`}>{money(mon)} ₫</span><span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">-{Math.round(SAVE * 100)}%</span></div>}
     <div className="mt-2 text-sm font-medium text-emerald-600">{p.price ? `Tiết kiệm ${Math.round(SAVE * 100)}% khi thanh toán theo năm` : 'Miễn phí trọn đời'}</div>
-    <div className={`text-xs mt-1 ${mut}`}>{p.price ? `Tối thiểu ${MIN_ROOMS} phòng / cơ sở` : 'Tối đa 5 tài khoản'}</div></>;
+    <div className={`text-xs mt-1 ${mut}`}>{p.price ? `Tối thiểu ${MIN_ROOMS} phòng / cơ sở` : 'Tối đa 4 tài khoản'}</div></>;
 }
 const MOB = { free: { chip: 'Cá nhân', I: Compass, cta: ArrowRight }, pro: { chip: 'Phổ biến', I: null, cta: Lock }, max: { chip: 'Phổ biến nhất', I: Zap, cta: ArrowUp }, ent: { chip: 'Tập đoàn', I: Building2, cta: Headset } };
 const P = PLANS.map(p => p.id);
@@ -35,13 +35,15 @@ const T = true, F = false;
 const GROUPS = [
   ['PMS — Vận hành', [
     ['Sơ đồ phòng trực quan thời gian thực', T, T, T, T], ['Check-in, Check-out, Đặt cọc', T, T, T, T], ['Bàn giao ca & Thu chi tiền mặt', T, T, T, T], ['Quản lý buồng phòng, dọn phòng', T, T, T, T],
-    ['Kho hàng hóa, Nhà hàng, minibar tại phòng', F, T, T, T], ['Chính sách giá giờ, đêm, ngày, tuần', F, T, T, T]]],
+    ['Quét CCCD/Passport', F, T, T, T], ['Phân công buồng phòng', F, T, T, T], ['Thông báo lưu trú & Duyệt yêu cầu', F, T, T, T],
+    ['Xuất nhập kho, Tồn kho', T, T, T, T], ['Quản lý kho: báo hàng, nhập hàng, kiểm soát tồn', F, T, T, T], ['Nhà hàng (F&B), minibar tại phòng', F, F, T, T], ['Chính sách giá giờ, đêm, ngày, tuần', F, T, T, T],
+    ['Khách hàng thân thiết & Khuyến mãi', F, F, T, T]]],
   ['Tài chính & Báo cáo', [
-    ['Tài chính, Bàn giao ca, Phân tích', F, T, T, T], ['Báo cáo doanh thu & ca trực chuyên sâu', F, T, T, T], ['Đồng bộ kế toán MISA (Bellhop Finance)', F, F, F, T]]],
+    ['Hóa đơn & Công nợ', F, T, T, T], ['Phân tích: báo cáo từng phòng ban', F, F, T, T], ['Báo cáo doanh thu & ca trực chuyên sâu', F, T, T, T], ['Trích xuất data & xuất thông tin đặt phòng', F, T, T, T], ['Bellhop Invoice', F, F, T, T], ['Đồng bộ kế toán MISA (Bellhop Finance)', F, F, F, T]]],
   ['CMS — Kênh bán OTA', [
-    ['Quản lý kênh OTA (Bellhop CMS)', F, F, T, T], ['Kết nối 50+ OTA', F, F, T, T], ['Đồng bộ 2 chiều tự động trong 2s', F, F, T, T], ['Chống Overbooking (trùng phòng) 100%', F, F, T, T], ['Giá thông minh theo mùa', F, F, T, T], ['Chuyên viên đồng hành kết nối OTA', F, F, T, T]]],
+    ['Quản lý kênh OTA (Bellhop CMS)', F, F, T, T], ['Kết nối 50+ OTA', F, F, T, T], ['Đồng bộ 2 chiều tự động trong 2s', F, F, T, T], ['Chống Overbooking (trùng phòng) 100%', F, F, T, T], ['Giá thông minh theo mùa (Dynamic Pricing)', F, F, F, T], ['Quản lý đánh giá khách hàng', F, F, F, T], ['Quét giá', F, F, F, T], ['Chuyên viên đồng hành kết nối OTA', F, F, T, T]]],
   ['Bán trực tiếp & Chuỗi', [
-    ['Booking Engine website & Fanpage', F, F, F, T], ['Cổng thanh toán online (Bellhop Payment)', F, F, F, T], ['Trợ lý AI Concierge phản hồi 24/7', F, F, F, T], ['Quản trị chuỗi nhiều chi nhánh', F, F, F, T]]],
+    ['Booking Engine website & Fanpage', F, F, T, T], ['Cổng thanh toán online (Bellhop Payment)', F, F, T, T], ['Bellhop Website Marketing', F, F, F, T], ['Trợ lý AI Concierge phản hồi 24/7', F, F, F, T], ['Quản trị chuỗi nhiều chi nhánh', F, F, F, T]]],
   ['Ứng dụng & Hỗ trợ', [
     ['Mobile App quản lý từ xa', T, T, T, T], ['Hỗ trợ tài liệu & video hướng dẫn', T, T, T, T], ['Hỗ trợ Hotline & Zalo 24/7', F, T, T, T], ['Đào tạo trực tiếp & SLA cam kết', F, F, F, T]]],
 ];
@@ -109,7 +111,7 @@ export default function Plans() {
         <div className="mt-5 grid grid-cols-5 gap-3">{missing.slice(0, 10).map(n => { const FI = FICON[n] || Sparkles; return <div key={n} className="flex items-center gap-2.5 rounded-xl bg-white/10 px-3 py-2.5 text-sm"><span className="w-8 h-8 shrink-0 rounded-lg bg-white/15 grid place-items-center text-amber-300"><FI className="w-4 h-4" /></span><span className="leading-tight">{n}</span></div>; })}</div></div>
       <div className="relative text-center px-4"><div className="text-sm text-slate-300">Chỉ từ</div><div className="text-4xl font-bold mt-1">{price(nextP)}</div><div className="text-sm text-slate-300">mỗi phòng / tháng</div>
         <button type="button" onClick={() => pick(nextP)} className="mt-4 h-12 px-7 rounded-xl bg-amber-400 text-navy-900 font-bold inline-flex items-center gap-2 shadow-lg hover:bg-amber-300">Nâng cấp ngay<ArrowUp className="w-4 h-4" /></button></div></div>}
-    <div className="grid grid-cols-4 gap-5 items-stretch">{PLANS.map((p, i) => { const on = p.id === cur, up = i > curIdx, a = ACC[p.id], I = a.I, hot = p.hot;
+    <div className="grid grid-cols-4 gap-5 items-stretch pt-6">{PLANS.map((p, i) => { const on = p.id === cur, up = i > curIdx, a = ACC[p.id], I = a.I, hot = p.hot;
       return <div key={p.id} className={`relative flex flex-col rounded-2xl border p-6 pt-7 transition ${hot ? 'bg-navy-900 text-white border-transparent shadow-2xl -translate-y-3' : 'bg-white border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1'} ${on ? 'ring-2 ring-brand' : ''}`}>
         <span className={`absolute inset-x-8 top-0 h-1 rounded-b-full ${a.bar}`} />
         {hot && <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber-400 px-3.5 py-1 text-xs font-bold text-navy-900 shadow">★ Được chọn nhiều nhất</span>}

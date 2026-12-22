@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
+import { usePlan } from './planStore.js';
 import { ArrowLeft, Clock, Hammer, ChevronDown, ChevronLeft, ChevronRight, Plus, Search, X } from 'lucide-react';
 
 /* ---------- toast ---------- */
@@ -33,6 +34,8 @@ export function useForm(init) {
 const KINDS = { dark: 'bg-ink text-white', ghost: 'bg-white border border-slate-200 text-slate-700', gray: 'bg-slate-400 text-white', brand: 'bg-brand-dark text-white' };
 export const Btn = ({ kind = 'dark', type = 'button', className = '', ...p }) =>
   <button type={type} {...p} className={`${KINDS[kind]} rounded-lg px-4 py-2.5 font-semibold text-sm hover:opacity-90 hover:shadow-sm disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap ${className}`} />;
+// Nút xuất dữ liệu: gói Miễn phí bị khoá (xuất/trích xuất data từ gói Cơ bản)
+export const ExportBtn = p => { const ok = usePlan() !== 'free', nav = useNavigate(); return ok ? <Btn kind="ghost" {...p} /> : <Btn kind="ghost" {...p} onClick={() => nav('/plans/checkout/pro?y=1&r=10')} title="Xuất dữ liệu từ gói Cơ bản — bấm để nâng cấp" />; };
 // Trang danh sách: bỏ tiêu đề (giống Bán phòng), chỉ giữ nút hành động bên phải. Trang form dùng keep để giữ tiêu đề.
 // Tên trang nay hiện ở thanh trên cùng (theo menu đang chọn) nên Title chỉ còn giữ phần nút bên phải
 export const Title = ({ right }) => right ? <div className="flex justify-end mb-4 max-md:mb-3">{right}</div> : null;

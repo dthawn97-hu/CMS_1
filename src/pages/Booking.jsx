@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, Copy, Download, Filter, Search, X } from 'lucide-react';
 import { useDB, addDays, money, ymd } from '../store.jsx';
-import { Btn, Title, Card, Tabs, toast } from '../ui.jsx';
+import { ExportBtn, Btn, Title, Card, Tabs, toast } from '../ui.jsx';
 
 /* Dữ liệu giả để xem giao diện — chưa nối kênh bán / PMS thật */
 const TODAY = ymd(new Date());
@@ -58,7 +58,7 @@ const lbl = 'text-[11px] font-semibold tracking-wide text-slate-400 uppercase mb
       <div className="relative flex items-center gap-3 mb-4">
         <div className="relative flex-1 max-w-md"><Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" /><input className="field !pl-10" placeholder="Nhập mã đặt phòng OTA" value={q} onChange={e => setQ(e.target.value)} /></div>
         <Btn kind="ghost" onClick={() => { setDraft(f); setOpen(o => !o); }}><Filter className="w-4 h-4 inline mr-1.5 -mt-0.5" />Bộ lọc</Btn>
-        {tab === 'report' && <Btn kind="ghost" onClick={exportCsv}><Download className="w-4 h-4 inline mr-1.5 -mt-0.5" />Xuất Excel</Btn>}
+        {tab === 'report' && <ExportBtn onClick={exportCsv}><Download className="w-4 h-4 inline mr-1.5 -mt-0.5" />Xuất Excel</ExportBtn>}
         {open && <><div className="md:hidden fixed inset-0 z-40 bg-slate-900/40" onClick={() => setOpen(false)} /><div className="absolute z-30 left-0 top-full mt-2 w-[660px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-290px)] min-h-[320px] flex flex-col bg-white border border-slate-200 rounded-xl shadow-2xl max-md:fixed max-md:z-50 max-md:inset-x-0 max-md:bottom-0 max-md:top-auto max-md:mt-0 max-md:w-auto max-md:max-w-none max-md:min-h-0 max-md:max-h-[88dvh] max-md:rounded-b-none">
           <div className="overflow-y-auto overflow-x-hidden min-h-0 p-5 pb-1">
           <div className={lbl}>Lọc theo ngày</div>

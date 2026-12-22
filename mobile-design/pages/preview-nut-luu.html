@@ -1,0 +1,77 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thanh lưu trên điện thoại</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#eef1f5;color:#14213d;font:14px/1.45 system-ui,sans-serif}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 10px}p{margin:0 0 8px;color:#56627a}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.ph{width:300px;height:600px;background:#f7f8fa;border:1px solid #cfd6e0;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.s{width:220px;height:400px;font-size:12px}
+.hd{height:46px;flex:none;background:#fff;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;padding:0 12px;font-weight:600}
+.bd{flex:1;overflow:auto;padding:10px}
+.nv{height:52px;flex:none;background:#fff;border-top:1px solid #e5e9f0;display:flex;justify-content:space-around;align-items:center;font-size:10px;color:#6b7280}
+label{display:block;font-size:12px;color:#56627a;margin-bottom:10px}
+input{display:block;width:100%;margin-top:3px;padding:9px;border:1px solid #d5dce6;border-radius:9px;font:inherit;background:#fff}
+.bar{flex:none;display:flex;align-items:center;gap:8px;padding:9px 10px;background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -4px 14px #14213d14}
+.bar small{flex:1;font-weight:700;color:#b45309;font-size:11.5px}
+b.btn{display:inline-block;font-size:12.5px;padding:9px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;white-space:nowrap}
+b.btn.pri{background:#14213d;color:#fff;border-color:#14213d}b.btn.dim{opacity:.4}
+.chat{position:absolute;right:10px;bottom:62px;width:44px;height:44px;border-radius:50%;background:#8a441c}
+.has .chat{bottom:122px}
+.float{position:absolute;left:10px;width:215px;bottom:220px;background:#fff;border-radius:14px;box-shadow:0 6px 24px #0003;padding:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.float small{width:100%;color:#64748b}
+.ov{position:absolute;inset:0;background:rgba(15,23,42,.4);display:flex;align-items:flex-end}
+.sh{width:100%;background:#fff;border-radius:20px 20px 0 0;padding:14px}
+.two{display:flex;gap:8px}.two b{flex:1;text-align:center}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:6px;max-width:300px}
+.pick{outline:3px solid #3d8c84;outline-offset:2px}
+ol{padding-left:18px;max-width:640px}li{margin-bottom:5px}
+</style></head><body>
+<h1>Thanh lưu trên điện thoại: một kiểu cho cả hệ thống</h1>
+<p>Lời bạn: "Các nút lưu đang ở ngay giữa màn, rất khó chịu." Dữ liệu trong bản vẽ là mẫu.</p>
+
+<h2>Trước và Sau</h2>
+<div class="row">
+<figure><figcaption>Trước (vẽ lại theo ảnh bạn gửi)</figcaption>
+<div class="ph"><div class="hd">Khách sạn A</div><div class="bd">
+<label>Tên khách sạn<input value="Khách sạn A"></label><label>Loại hình<input value="Khách sạn"></label><label>Số điện thoại<input value="0900 000 000"></label><label>Email liên hệ<input placeholder="contact@hotel.com"></label><label>Website<input></label></div>
+<div class="float"><small>Chưa có thay đổi</small><b class="btn dim">Hoàn tác</b><b class="btn pri dim">Lưu thay đổi</b></div>
+<div class="chat"></div><div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span>Chức năng</span></div></div></figure>
+
+<figure><figcaption>Sau · gõ vào một ô để thấy thanh hiện ra</figcaption>
+<div class="ph" id="live"><div class="hd">Khách sạn A</div><div class="bd">
+<label>Tên khách sạn<input value="Khách sạn A"></label><label>Loại hình<input value="Khách sạn"></label><label>Số điện thoại<input value="0900 000 000"></label><label>Email liên hệ<input placeholder="contact@hotel.com"></label><label>Website<input></label><label>Địa chỉ<input></label><label>Tỉnh / Thành phố<input></label><label>Mã bưu điện<input></label></div>
+<div class="bar" id="bar" hidden><small>Chưa lưu</small><b class="btn" id="undo">Hoàn tác</b><b class="btn pri" id="save">Lưu thay đổi</b></div>
+<div class="chat"></div><div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span>Chức năng</span></div></div></figure>
+
+<figure><figcaption>Form trượt lên (Thêm / Sửa): hai nút chia đôi ở đáy bảng</figcaption>
+<div class="ph"><div class="hd">Khách sạn A</div><div class="bd"></div><div class="ov"><div class="sh"><p><b>Thêm nhóm dịch vụ</b></p><label>Tên nhóm *<input></label><div class="two"><b class="btn">Huỷ</b><b class="btn pri">Lưu</b></div></div></div></div></figure>
+</div>
+
+<h2>Ba cách hiểu</h2>
+<div class="row">
+<figure><figcaption>A (đề xuất): sát trên thanh dưới, chỉ hiện khi có sửa</figcaption>
+<div class="ph s pick has"><div class="hd">Khách sạn A</div><div class="bd"><label>Tên<input></label><label>Điện thoại<input></label></div><div class="bar"><small>Chưa lưu</small><b class="btn">Hoàn tác</b><b class="btn pri">Lưu</b></div><div class="nv"><span>Tổng quan</span><span>Lịch</span><span>Chức năng</span></div></div></figure>
+<figure><figcaption>B: sát trên thanh dưới, luôn hiện (mờ khi chưa sửa)</figcaption>
+<div class="ph s"><div class="hd">Khách sạn A</div><div class="bd"><label>Tên<input></label><label>Điện thoại<input></label></div><div class="bar"><small></small><b class="btn dim">Hoàn tác</b><b class="btn pri dim">Lưu</b></div><div class="nv"><span>Tổng quan</span><span>Lịch</span><span>Chức năng</span></div></div></figure>
+<figure><figcaption>C: nút Lưu ở góc trên bên phải</figcaption>
+<div class="ph s"><div class="hd">Khách sạn A<b class="btn pri" style="margin-left:auto">Lưu</b></div><div class="bd"><label>Tên<input></label><label>Điện thoại<input></label></div><div class="nv"><span>Tổng quan</span><span>Lịch</span><span>Chức năng</span></div></div></figure>
+</div>
+
+<h2>Quy tắc chung (theo A)</h2>
+<ol>
+<li>Màn có ô sửa: thanh lưu nằm sát ngay trên thanh dưới, rộng hết màn, không bao giờ nổi giữa màn.</li>
+<li>Chưa sửa gì thì không hiện thanh, để có thêm chỗ. Sửa thì hiện "Chưa lưu · Hoàn tác · Lưu thay đổi".</li>
+<li>Màn tạo mới: cùng thanh đó, ghi "Huỷ · Tạo ...", luôn hiện.</li>
+<li>Form trượt lên: "Huỷ · Lưu" chia đôi, dính đáy bảng.</li>
+<li>Nút chat tự nhích lên trên thanh, không che nút Lưu.</li>
+<li>Nội dung cuối trang cuộn lên được trên thanh, không bị che.</li>
+<li>Máy tính không đổi.</li>
+</ol>
+<p>Cỡ: <b>lớn</b> (đụng nhiều màn). Đã có trước đó: BUG-1202-0002 (sửa thanh lưu bị thanh dưới che), mẫu thanh đáy ở Bán phòng và Cập nhật hàng loạt.</p>
+<script>
+const $=i=>document.getElementById(i),ins=[...document.querySelectorAll('#live input')];
+const set=d=>{$('bar').hidden=!d;$('live').classList.toggle('has',d)};
+ins.forEach(i=>i.oninput=()=>set(ins.some(x=>x.value!==x.defaultValue)));
+$('undo').onclick=()=>{ins.forEach(x=>x.value=x.defaultValue);set(false)};
+$('save').onclick=()=>{ins.forEach(x=>x.defaultValue=x.value);set(false)};
+</script></body></html>

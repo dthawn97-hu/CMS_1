@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Brush, Calendar, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Droplets, LayoutGrid, MoreVertical, Plus, RefreshCw, Search, Sparkles, SprayCan, X } from 'lucide-react';
 import { addDays, ymd } from '../store.jsx';
 import { Btn, Card, Title, toast } from '../ui.jsx';
 import { dmy, Modal } from './FinanceFunds.jsx';
 import { BK0 } from './FrontDesk.jsx';
+import { usePlan } from '../planStore.js';
 
 // ponytail: dữ liệu phòng mẫu, chỉ nằm trong state của trang (PMS chưa có backend) — nối API buồng phòng khi có PMS
 const T1 = 'Phòng Tiêu chuẩn', T2 = 'Phòng Deluxe', T3 = 'Superior King Room';
@@ -147,10 +149,12 @@ function Detail({ rooms, staff, setStaff, ov, setOv }) {
   const [d, setD] = useState(addDays(TODAY, 1)), P = rooms.map(r => ({ r, ...planOf(r.no, d, ov) })), set = (no, p) => setOv(o => ({ ...o, [`${no}|${d}`]: { ...o[`${no}|${d}`], ...p } }));
   const groups = [...KINDS.map(k => [k, P.filter(x => x.kind === k)]), ['Phòng trống — không cần dọn', P.filter(x => !x.kind)]];
   const kindSel = x => <select className="field !py-1.5 !text-sm" value={x.kind || ''} onChange={e => set(x.r.no, { kind: e.target.value })}>{!x.kind && <option value="">— Không có —</option>}{KINDS.map(k => <option key={k}>{k}</option>)}</select>;
-  const staffSel = x => <select className="field !py-1.5 !text-sm" value={staff[x.r.no] ?? ''} onChange={e => setStaff({ ...staff, [x.r.no]: e.target.value })}><option value="">— Chưa phân công —</option>{STAFF.map(s => <option key={s}>{s}</option>)}</select>;
+  const free = usePlan() === 'free', staffSel = x => <select disabled={free} title={free ? 'Phân công buồng phòng từ gói Cơ bản' : undefined} className="field !py-1.5 !text-sm disabled:bg-slate-50" value={staff[x.r.no] ?? ''} onChange={e => setStaff({ ...staff, [x.r.no]: e.target.value })}><option value="">— Chưa phân công —</option>{STAFF.map(s => <option key={s}>{s}</option>)}</select>;
   const noteIn = x => <input className="w-full bg-transparent text-sm outline-none placeholder:italic placeholder:text-slate-300" placeholder="Yêu cầu của khách / ghi chú..." value={x.note} onChange={e => set(x.r.no, { note: e.target.value })} />;
   const who = x => x.b ? <div><div className="text-slate-700">{x.b.guest}</div><div className="text-xs text-slate-400">{x.hint.split(' · ').slice(1).join(' · ') || `trả phòng ${x.b.depT}`}</div></div> : '—', mod = x => x.auto && x.kind !== x.auto && <span className="ml-2 text-[11px] text-amber-600">Đã chỉnh theo yêu cầu (gợi ý: {x.auto})</span>;
+  const nav = useNavigate();
   return <div className="space-y-6">
+    {free && <p className="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-800">Phân công nhân viên dọn phòng có từ gói Cơ bản. <button type="button" className="font-semibold underline" onClick={() => nav('/plans/checkout/pro?y=1&r=10')}>Nâng cấp ngay</button></p>}
     <div className="flex items-center gap-3 flex-wrap"><div className="inline-flex bg-slate-100 rounded-lg p-0.5">{[[TODAY, 'Hôm nay'], [addDays(TODAY, 1), 'Ngày mai']].map(([v, l]) => <button key={v} type="button" onClick={() => setD(v)} className={`px-3 h-9 rounded-md text-sm ${d === v ? 'bg-ink text-white font-semibold' : 'text-slate-600'}`}>{l}</button>)}</div>
       <input type="date" className="field !w-44 !h-9 !py-0" value={d} onChange={e => e.target.value && setD(e.target.value)} />
       <p className="text-xs text-slate-500 flex-1 min-w-[260px]">Quy tắc tự động: trả phòng → <b>dọn trả phòng</b> · ngày ở thứ 2 → <b>bổ sung nước, khăn</b> · ngày ở thứ 3 → <b>dọn đầy đủ</b>, rồi lặp lại. Có thể đổi từng phòng theo yêu cầu khách.</p></div>
