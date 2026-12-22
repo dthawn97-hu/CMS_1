@@ -1,0 +1,42 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duyệt yêu cầu khi trống</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#eef1f5;color:#14213d;font:14px/1.45 system-ui,sans-serif}
+h1{font-size:19px;margin:0 0 4px}p{margin:0 0 12px;color:#56627a}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;border-radius:10px;padding:8px 14px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:6px}
+.ph{width:340px;height:680px;background:#f7f8fa;border:1px solid #cfd6e0;border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.hd{height:48px;flex:none;background:#fff;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:600}
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px}
+.tabs button{color:#64748b}.tabs .on{background:#e6f1f2;color:#2f7080}
+.chips button{background:#eef1f5;border-radius:99px;padding:6px 14px}.chips .on{background:#3a7a89;color:#fff}
+.empty{background:#fff;border:1px dashed #d5dce6;border-radius:14px;padding:38px 16px;text-align:center;color:#98a2b3}
+.full{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.ic{width:64px;height:64px;border-radius:50%;background:#e6f1f2;color:#2f7080;display:flex;align-items:center;justify-content:center;font-size:28px}
+.full b{color:#14213d;font-size:16px}.full button{margin-top:8px;border:1px solid #d5dce6;background:#fff;color:#14213d}
+.nv{height:54px;flex:none;background:#fff;border-top:1px solid #e5e9f0;display:flex;justify-content:space-around;align-items:center;font-size:10px;color:#6b7280}
+</style></head><body>
+<h1>Duyệt yêu cầu khi không có yêu cầu nào</h1>
+<p>Bấm "Xem đã xử lý", các tab và các nút lọc bên "Sau" để thử.</p>
+<div class="row">
+<figure><figcaption>Trước (vẽ lại theo ảnh)</figcaption><div class="ph"><div class="hd">Khách sạn A<span>🔔</span></div><div class="bd">
+<div class="tabs"><button class="on">Chờ duyệt (0)</button><button>Đã xử lý</button></div><div class="chips"><button class="on">Tất cả 0</button> <button>Thu chi 0</button> <button>Phòng 0</button></div>
+<div class="empty">Không có yêu cầu chờ duyệt</div></div><div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span>Chức năng</span></div></div></figure>
+<figure><figcaption>Sau · khung trống cao hết màn</figcaption><div class="ph"><div class="hd">Khách sạn A<span>🔔</span></div><div class="bd" id="app">
+<div class="tabs"><button class="on" id="t0">Chờ duyệt (0)</button><button id="t1">Đã xử lý</button></div><div class="chips"><button class="on">Tất cả 0</button> <button>Thu chi 0</button> <button>Phòng 0</button></div>
+<div class="empty full"><div class="ic">✓</div><b id="h"></b><span id="s"></span><button id="go"></button></div></div><div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span>Chức năng</span></div></div></figure>
+</div>
+<script>
+const $=id=>document.getElementById(id);let tab=0,kind='Tất cả';
+function draw(){
+ $('t0').className=tab?'':'on';$('t1').className=tab?'on':'';
+ const k=kind==='Tất cả'?'':' '+kind.toLowerCase();
+ $('h').textContent=`Không có yêu cầu${k} ${tab?'đã xử lý':'chờ duyệt'}`;
+ $('s').textContent=tab?'Yêu cầu đã duyệt hoặc từ chối sẽ hiện ở đây.':'Yêu cầu mới sẽ hiện ở đây.';
+ $('go').textContent=tab?'Về chờ duyệt':'Xem đã xử lý';
+}
+$('t0').onclick=()=>{tab=0;draw()};$('t1').onclick=()=>{tab=1;draw()};$('go').onclick=()=>{tab=1-tab;draw()};
+document.querySelectorAll('#app .chips button').forEach(b=>b.onclick=()=>{b.parentElement.querySelector('.on').className='';b.className='on';kind=b.textContent.replace(' 0','');draw()});
+draw();
+</script></body></html>

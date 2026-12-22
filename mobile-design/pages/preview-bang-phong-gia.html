@@ -1,0 +1,155 @@
+<title>Bảng Cấu hình Phòng và Giá</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--no-soft:#FBE7E4;--hold:#A8761C;--hold-soft:#F8EFDE;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1311;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1311;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);font-variant-numeric:tabular-nums;padding-inline:18px;padding-block:0 40px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:26px 0 12px;text-wrap:balance}
+h2{font-size:21px;font-weight:700;margin:32px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.strip span{font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.said{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.said b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.said q{font-size:19px;quotes:"“" "”"}
+.mean{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:10px}
+.mopt{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:12px;display:grid;gap:9px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0;align-content:start}
+.mopt[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.mopt .k{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.mopt .lb{font-size:15px;font-weight:650}
+.web{width:100%;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper);min-width:0}
+.web .u{background:var(--sunk);font-family:var(--mono);font-size:11px;color:var(--mute);padding:6px 9px;border-bottom:1px solid var(--line)}
+.web .b{padding:10px;font-size:13px;overflow-x:auto}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--hold-soft);color:var(--hold)}
+.flab{font-size:14.5px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.flab.b{color:var(--no)}.flab.a{color:var(--ok)}
+.src{font-size:12.5px;color:var(--mute);margin-top:6px}
+ol.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s;display:grid;gap:7px}
+ol.steps li{counter-increment:s;position:relative;padding-left:32px;font-size:17px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--hold);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.note b.t{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hold);margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.btn{font:650 16px var(--sans);padding:11px 20px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{flex:1 1 260px;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.saved{font-size:14px;color:var(--mute)}
+.tiny{font-size:13px;color:var(--mute);margin:0 0 18px}
+
+/* room table drawings */
+.rt{min-width:700px;font-size:11.5px;line-height:1.3;display:grid}
+.rt .r{display:grid;align-items:center;gap:0 8px;border-bottom:1px solid var(--line);padding:7px 6px;min-height:46px}
+.rt .h{color:var(--mute);font-size:9px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;min-height:0;padding-block:6px}
+.rt .num{text-align:right;font-weight:650}
+.rt .ctr{text-align:center}
+.rt small{display:block;color:var(--mute);font-size:9.5px}
+.rt .mono{font-family:var(--mono);font-size:9px;color:var(--mute)}
+.rt .nm{font-weight:650}
+.rt .nm.link{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.rt .st{display:inline-block;padding:1px 9px;border-radius:99px;font-size:9.5px;font-weight:600;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.rt .kn{display:inline-block;padding:0 8px;border-radius:99px;font-size:9px;border:1px solid var(--ok);color:var(--ok)}
+.rt .ic{display:inline-block;width:12px;height:12px;border:1.5px solid var(--mute);border-radius:3px;margin-inline:4px;vertical-align:middle}
+.rt .ic.del{border-color:var(--no)}
+.rt .sua{font-weight:650;margin-right:6px}
+.rt .gap{background:repeating-linear-gradient(45deg,var(--no-soft),var(--no-soft) 4px,transparent 4px,transparent 8px);outline:1.5px dashed var(--no);outline-offset:-1px;align-self:stretch;margin-block:-7px}
+.old .r{grid-template-columns:14px 90px 150px 60px 60px 60px 60px 70px 70px 70px 66px 60px 80px}
+/* A */
+.A .r{grid-template-columns:14px minmax(150px,1.5fr) 82px 82px 82px 80px 56px minmax(104px,1fr) 56px}
+/* B */
+.B .r{grid-template-columns:14px 82px minmax(110px,1fr) 70px 70px 70px 48px 44px 48px 70px 76px 52px}
+/* C */
+.C .r{grid-template-columns:14px minmax(150px,1.4fr) minmax(110px,1fr) 80px 56px minmax(104px,1fr) 56px}
+.C .gp{display:grid;gap:1px;font-size:10.5px}
+.C .gp span{display:flex;justify-content:space-between;gap:8px}
+.C .gp i{font-style:normal;color:var(--mute);font-size:9px}
+mark{background:var(--ok-soft);color:inherit;outline:2px solid var(--ok);outline-offset:1px;border-radius:4px}
+.gr{color:var(--mute);font-size:10px;letter-spacing:1px}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop · Extranet</span><span>Cấu hình → Cấu hình Phòng &amp; Giá</span><span>khách sạn: Mei Living (ảnh bạn gửi)</span><span>kích thước: small đến medium</span><span>ghi thêm vào BUG-1012-0008</span></div>
+
+<h1>Bảng hạng phòng: cân lại khoảng cách, bỏ nút Sửa, vừa khung laptop</h1>
+<div class="said"><b>Bạn nói</b><q>Khoảng cách giữa Tên phòng và Giá thường, Giá C.tuần và Giá lễ đang hơi nhiều khoảng trắng, trông không cân bằng. Cột thao tác bỏ nút sửa vì bấm vào tên vẫn ra detail để sửa thông tin. Tôi cần design trước.</q></div>
+
+<div class="note"><b class="t">Em lấy từ ảnh của bạn</b>Ba chỗ khoanh đỏ: (1) khoảng trống giữa cột Tên phòng và Giá thường, (2) khoảng trống giữa Giá C.tuần và Giá lễ, (3) cột Hành động có chữ "Sửa". Cộng yêu cầu cũ ở BUG-1012-0008: bảng vừa khung laptop (1280–1440 px), không phải kéo ngang. Hình vẽ lại theo ảnh, dữ liệu là 3 dòng đầu (Bống Studio, Gấm Studio, Chung Cư B.1020).</div>
+
+<h2>Bạn chọn một cách · Chọn 1</h2>
+<p class="tiny">Cả ba cách đều bỏ chữ "Sửa" (còn biểu tượng sao chép và xoá), tên phòng bấm được để vào chi tiết (có gạch chân nhẹ khi rê chuột), và ba cột giá đứng sát nhau. Khác nhau ở cách gom các cột còn lại để bảng vừa khung.</p>
+<div class="mean">
+
+  <button type="button" class="mopt" data-mean="a" aria-pressed="true"><span class="k">A — đề xuất</span>
+    <div class="web"><div class="u">Cấu hình Phòng &amp; Giá · vừa khung 1280 px</div><div class="b"><div class="rt A">
+      <div class="r h"><span></span><span>Hạng phòng</span><span class="num">Giá thường</span><span class="num">Giá C.tuần</span><span class="num">Giá lễ</span><span class="ctr">Khách</span><span class="ctr">Số phòng</span><span>Trạng thái</span><span class="ctr">Hành động</span></div>
+      <div class="r"><span class="gr">⋮⋮</span><span><span class="nm link">Bống Studio</span><small>Bống Studio · <span class="mono">BONG-STU</span></small></span><span class="num">0 ₫</span><span class="num">—</span><span class="num">—</span><span class="ctr">2 NL · 0 TE</span><span class="ctr">1</span><span><span class="st">Hoạt động</span><small>✓ Đã kết nối</small></span><span class="ctr"><i class="ic"></i><i class="ic del"></i></span></div>
+      <div class="r"><span class="gr">⋮⋮</span><span><span class="nm">Gấm Studio</span><small>Gấm Studio · <span class="mono">GAM-STU</span></small></span><span class="num">0 ₫</span><span class="num">—</span><span class="num">—</span><span class="ctr">2 NL · 0 TE</span><span class="ctr">1</span><span><span class="st">Hoạt động</span><small>✓ Đã kết nối</small></span><span class="ctr"><i class="ic"></i><i class="ic del"></i></span></div>
+      <div class="r"><span class="gr">⋮⋮</span><span><span class="nm">Chung Cư B.1020</span><small>Chung Cư B.1020 · <span class="mono">B-1020</span></small></span><span class="num">0 ₫</span><span class="num">—</span><span class="num">—</span><span class="ctr">6 NL · 0 TE</span><span class="ctr">1</span><span><span class="st">Hoạt động</span><small>✓ Đã kết nối</small></span><span class="ctr"><i class="ic"></i><i class="ic del"></i></span></div>
+    </div></div></div>
+    <span class="lb">Gộp <b>Mã vào dưới tên phòng</b>, <b>Người lớn + Trẻ em thành cột "Khách"</b>, <b>Kết nối xuống dưới nhãn Trạng thái</b>. Từ 11 cột còn 8. Tên phòng chiếm phần dư, ba cột giá sát nhau, số canh phải. Vừa khung 1280 px, không cuộn ngang. Thông tin vẫn đủ, chỉ xếp lại.</span></button>
+
+  <button type="button" class="mopt" data-mean="b" aria-pressed="false"><span class="k">B</span>
+    <div class="web"><div class="u">Cấu hình Phòng &amp; Giá · đủ cột, chỉ co khoảng cách</div><div class="b"><div class="rt B">
+      <div class="r h"><span></span><span>Mã</span><span>Tên phòng</span><span class="num">Giá thường</span><span class="num">Giá C.tuần</span><span class="num">Giá lễ</span><span class="ctr">Người lớn</span><span class="ctr">Trẻ em</span><span class="ctr">Số phòng</span><span>Trạng thái</span><span>Kết nối</span><span class="ctr">Hành động</span></div>
+      <div class="r"><span class="gr">⋮⋮</span><span class="mono">BONG-STU</span><span><span class="nm link">Bống Studio</span><small>Bống Studio</small></span><span class="num">0 ₫</span><span class="num">—</span><span class="num">—</span><span class="ctr">2</span><span class="ctr">0</span><span class="ctr">1</span><span><span class="st">Hoạt động</span></span><span><span class="kn">✓ Đã kết nối</span></span><span class="ctr"><i class="ic"></i><i class="ic del"></i></span></div>
+      <div class="r"><span class="gr">⋮⋮</span><span class="mono">GAM-STU</span><span><span class="nm">Gấm Studio</span><small>Gấm Studio</small></span><span class="num">0 ₫</span><span class="num">—</span><span class="num">—</span><span class="ctr">2</span><span class="ctr">0</span><span class="ctr">1</span><span><span class="st">Hoạt động</span></span><span><span class="kn">✓ Đã kết nối</span></span><span class="ctr"><i class="ic"></i><i class="ic del"></i></span></div>
+      <div class="r"><span class="gr">⋮⋮</span><span class="mono">B-1020</span><span><span class="nm">Chung Cư B.1020</span><small>Chung Cư B.1020</small></span><span class="num">0 ₫</span><span class="num">—</span><span class="num">—</span><span class="ctr">6</span><span class="ctr">0</span><span class="ctr">1</span><span><span class="st">Hoạt động</span></span><span><span class="kn">✓ Đã kết nối</span></span><span class="ctr"><i class="ic"></i><i class="ic del"></i></span></div>
+    </div></div></div>
+    <span class="lb">Giữ <b>đủ 11 cột như hiện nay</b>, chỉ co khoảng cách, bỏ "Sửa". Giống bản cũ nhất, nhưng ở màn 1280 px vẫn <b>phải kéo ngang</b> (chỉ vừa từ khoảng 1440 px trở lên), trái với yêu cầu không cuộn ngang.</span></button>
+
+  <button type="button" class="mopt" data-mean="c" aria-pressed="false"><span class="k">C</span>
+    <div class="web"><div class="u">Cấu hình Phòng &amp; Giá · ba giá xếp dọc trong một ô</div><div class="b"><div class="rt C">
+      <div class="r h"><span></span><span>Hạng phòng</span><span>Giá</span><span class="ctr">Khách</span><span class="ctr">Số phòng</span><span>Trạng thái</span><span class="ctr">Hành động</span></div>
+      <div class="r"><span class="gr">⋮⋮</span><span><span class="nm link">Bống Studio</span><small>Bống Studio · <span class="mono">BONG-STU</span></small></span><span class="gp"><span><i>Thường</i><b>0 ₫</b></span><span><i>C.tuần</i><b>—</b></span><span><i>Lễ</i><b>—</b></span></span><span class="ctr">2 NL · 0 TE</span><span class="ctr">1</span><span><span class="st">Hoạt động</span><small>✓ Đã kết nối</small></span><span class="ctr"><i class="ic"></i><i class="ic del"></i></span></div>
+      <div class="r"><span class="gr">⋮⋮</span><span><span class="nm">Gấm Studio</span><small>Gấm Studio · <span class="mono">GAM-STU</span></small></span><span class="gp"><span><i>Thường</i><b>0 ₫</b></span><span><i>C.tuần</i><b>—</b></span><span><i>Lễ</i><b>—</b></span></span><span class="ctr">2 NL · 0 TE</span><span class="ctr">1</span><span><span class="st">Hoạt động</span><small>✓ Đã kết nối</small></span><span class="ctr"><i class="ic"></i><i class="ic del"></i></span></div>
+      <div class="r"><span class="gr">⋮⋮</span><span><span class="nm">Chung Cư B.1020</span><small>Chung Cư B.1020 · <span class="mono">B-1020</span></small></span><span class="gp"><span><i>Thường</i><b>0 ₫</b></span><span><i>C.tuần</i><b>—</b></span><span><i>Lễ</i><b>—</b></span></span><span class="ctr">6 NL · 0 TE</span><span class="ctr">1</span><span><span class="st">Hoạt động</span><small>✓ Đã kết nối</small></span><span class="ctr"><i class="ic"></i><i class="ic del"></i></span></div>
+    </div></div></div>
+    <span class="lb">Ba giá <b>xếp dọc trong một ô "Giá"</b> có nhãn Thường / C.tuần / Lễ. Hẹp nhất, hết khoảng trắng giữa các giá. Nhưng mỗi dòng cao hơn và so sánh giá giữa các hạng phòng theo hàng ngang khó hơn.</span></button>
+</div>
+
+<h2>Trước và sau</h2>
+<div class="flab b">Trước (hiện tại) <span class="chip">Vẽ lại từ ảnh bạn gửi</span></div>
+<div class="web"><div class="u">Cấu hình Phòng &amp; Giá · các chỗ khoanh đỏ</div><div class="b"><div class="rt old">
+  <div class="r h"><span></span><span>Mã</span><span>Tên phòng</span><span class="num gap">&nbsp;</span><span class="num">Giá thường</span><span class="num">Giá C.tuần</span><span class="num gap">&nbsp;</span><span class="num">Giá lễ</span><span class="ctr">NL</span><span class="ctr">TE</span><span class="ctr">Số phòng</span><span>Kết nối</span><span class="ctr">Hành động</span></div>
+  <div class="r"><span class="gr">⋮⋮</span><span class="mono">BONG-STU</span><span><span class="nm">Bống Studio</span><small>Bống Studio</small></span><span class="num gap">&nbsp;</span><span class="num">0 ₫</span><span class="num">—</span><span class="num gap">&nbsp;</span><span class="num">—</span><span class="ctr">2</span><span class="ctr">0</span><span class="ctr">1</span><span><span class="kn">✓ Đã kết nối</span></span><span class="ctr"><span class="sua">Sửa</span><i class="ic"></i><i class="ic del"></i></span></div>
+  <div class="r"><span class="gr">⋮⋮</span><span class="mono">B-1020</span><span><span class="nm">Chung Cư B.1020</span><small>Chung Cư B.1020</small></span><span class="num gap">&nbsp;</span><span class="num">0 ₫</span><span class="num">—</span><span class="num gap">&nbsp;</span><span class="num">—</span><span class="ctr">6</span><span class="ctr">0</span><span class="ctr">1</span><span><span class="kn">✓ Đã kết nối</span></span><span class="ctr"><span class="sua">Sửa</span><i class="ic"></i><i class="ic del"></i></span></div>
+</div></div></div>
+<div class="src">Ảnh bạn gửi · Mei Living · vùng kẻ chéo đỏ là khoảng trắng thừa; cột Hành động còn chữ "Sửa"; bảng rộng hơn khung nên có thanh cuộn ngang. (Rút gọn tiêu đề "Người lớn/Trẻ em/Trạng thái" cho vừa hình vẽ.)</div>
+
+<h2>Thay đổi (cách A)</h2>
+<ol class="steps">
+  <li>Bỏ khoảng trắng thừa giữa Tên phòng và Giá thường, giữa Giá C.tuần và Giá lễ: Tên phòng nhận phần dư, ba cột giá sát nhau, số canh phải, cách đều.</li>
+  <li>Cột Hành động bỏ chữ "Sửa", giữ biểu tượng Sao chép và Xoá. Bấm vào <b>tên phòng</b> mở chi tiết để sửa (đã có); tên có gạch chân nhẹ khi rê chuột để biết bấm được.</li>
+  <li>Mã hạng phòng xuống dòng dưới tên, cạnh tên tiếng Anh; bỏ cột Mã riêng.</li>
+  <li>Người lớn và Trẻ em gộp thành cột "Khách" (ví dụ 2 NL · 0 TE).</li>
+  <li>"Kết nối" gộp xuống dưới nhãn "Trạng thái" (nhãn "Đã kết nối" nhỏ); lỗi hoặc chưa kết nối vẫn tô nổi.</li>
+  <li>Bảng vừa khung ở màn laptop 1280–1440 px, không cuộn ngang; màn hẹp hơn thì cuộn ngang nằm trong bảng.</li>
+</ol>
+
+<div class="note"><b class="t">Đã có sẵn và lưu ý</b>Chỉ đổi cách xếp bảng, không đổi dữ liệu hạng phòng, giá hay kết nối. Ô tìm kiếm, phân trang, công tắc ẩn hạng phòng, kéo thả thứ tự và tab "Đơn giá" giữ nguyên. Việc này <b style="display:inline;font-family:inherit;letter-spacing:0;text-transform:none;font-size:inherit;color:inherit">ghi thêm vào BUG-1012-0008</b>, không tạo ticket mới. Bỏ nút "Sửa" chỉ an toàn khi bấm tên phòng luôn mở chi tiết; dev kiểm tra điều này ở mọi hạng phòng, kể cả hạng ngừng hoạt động.</div>
+
+<div class="acts">
+  <button type="button" class="btn go" id="ok">✓ Duyệt · ghi vào BUG-1012-0008</button>
+  <button type="button" class="btn" id="chg">✎ Sửa</button>
+  <textarea id="note" placeholder="Cần sửa gì"></textarea>
+  <span class="saved" id="saved"></span>
+</div>
+</div>
+<script>
+(function(){
+ var db=null,me=null,DOC="previews/bang-phong-gia",state={};
+ function paint(){var s=document.getElementById("saved");
+  s.textContent=state.at?("đã lưu "+new Date(state.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+(state.verdict==="ok"?" · đã duyệt, cách "+String(state.choice||"").toUpperCase():" · cần sửa")):"";
+  document.getElementById("ok").setAttribute("aria-pressed",String(state.verdict==="ok"));}
+ async function save(v){var t=document.getElementById("note").value;
+  state=Object.assign({},state,{verdict:v,note:t,choice:(document.querySelector('[data-mean][aria-pressed="true"]')||{dataset:{}}).dataset.mean,by:me,at:new Date().toISOString()});
+  paint(); if(db){try{await db.doc(DOC).set(state);}catch(e){}}}
+ document.addEventListener("click",function(e){
+  var m=e.target.closest("[data-mean]"); if(m){document.querySelectorAll("[data-mean]").forEach(function(x){x.setAttribute("aria-pressed",String(x===m));});return;}
+  if(e.target.id==="ok")save("ok"); if(e.target.id==="chg")save("change");});
+ (async function(){var c=window.claude; if(!c||!c.use)return; db=await c.use("db"); var u=await c.use("user");
+  try{me=u?await u.id():null;}catch(e){} if(db)db.doc(DOC).onSnapshot(function(d){if(d.exists){state=d.data();paint();}},function(){});})();
+})();
+</script>

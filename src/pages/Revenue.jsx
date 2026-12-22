@@ -73,7 +73,7 @@ export function Dynamic() {
   </>;
 }
 const DAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-const numIn = 'field !py-2 w-24 max-md:w-full';
+const numIn = 'field !py-2 w-24 max-md:!w-[4.5rem] max-md:!px-2';
 export function DynamicForm() {
   const { id } = useParams(), { db } = useDB(), dy = useCrud('dynamics'), t = ymd(new Date());
   const f = useForm(id ? dy.get(id) : { ten_mau_gia_linh_dong: '', goi: '', mo_ta: '', kich_hoat: true, tc: 'Số lượng phòng trống', dt: 'Từng hạng phòng', from: t, to: t, bw: false, bwEnds: [], dates: [{ from: t, to: t }], byDay: false, days: [], rooms: [], cfg: {} });
@@ -123,7 +123,7 @@ export function DynamicForm() {
               <div className={`grid max-md:hidden bg-slate-50 px-3 py-2 font-semibold text-xs ${g}`}>{v.bw && <span>Booking Window</span>}<span>Số lượng phòng trống</span><span>Công thức linh động</span></div>
               {sl.map((s, i) => <div key={i} className={`grid gap-3 px-3 py-3 items-start border-t first:border-t-0 max-md:grid-cols-1 ${g}`}>
                 {v.bw && <span className="text-slate-500 text-xs">Còn lại (T &gt; {ends.length ? ends[ends.length - 1] : 0})</span>}
-                <div><div className="flex items-center gap-2 flex-wrap">Từ <input type="number" className={numIn + ' !w-20'} value={s.a} readOnly={i > 0} onChange={e => setSlot(r, i, { a: e.target.value })} /> đến nhỏ hơn <input type="number" className={numIn + ' !w-20'} min={+s.a + 1} max={max} value={s.b} onChange={e => setSlot(r, i, { b: e.target.value })} /></div><div className="text-xs text-slate-400 mt-1">Tối đa {max} phòng</div></div>
+                <div><div className="flex items-center gap-2 flex-wrap">Từ <input type="number" className={numIn + ' !w-20 max-md:!w-[4.5rem]'} value={s.a} readOnly={i > 0} onChange={e => setSlot(r, i, { a: e.target.value })} /> đến nhỏ hơn <input type="number" className={numIn + ' !w-20 max-md:!w-[4.5rem]'} min={+s.a + 1} max={max} value={s.b} onChange={e => setSlot(r, i, { b: e.target.value })} /></div><div className="text-xs text-slate-400 mt-1">Tối đa {max} phòng</div></div>
                 <div className="flex items-center gap-2 flex-wrap">D = (B + <input type="number" className={numIn} value={s.d1} onChange={e => setSlot(r, i, { d1: e.target.value })} /> VND) × <input type="number" step="any" className={numIn + ' !w-20'} value={s.k} onChange={e => setSlot(r, i, { k: e.target.value })} /> + <input type="number" className={numIn} value={s.d2} onChange={e => setSlot(r, i, { d2: e.target.value })} /> VND{sl.length > 1 && <button type="button" title="Xoá" className="text-red-500 p-1" onClick={() => setRoom(r.id, { slots: sl.filter((_, j) => j !== i) })}><X className="w-4 h-4" /></button>}</div></div>)}
               <div className="flex items-center gap-2 flex-wrap px-3 py-2 border-t text-xs text-slate-500">
                 {full ? <span>Đã đến số phòng tối đa của hạng này</span> : <button type="button" className={mini} onClick={() => setRoom(r.id, { slots: [...sl, { a: last.b, b: max, d1: 0, k: 1, d2: 0 }] })}>+ Thêm khoảng</button>}

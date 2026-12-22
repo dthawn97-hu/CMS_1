@@ -1,0 +1,157 @@
+<title>Luồng nhận lời mời</title>
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;--acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--no-soft:#FBE7E4;--hold:#A8761C;--hold-soft:#F8EFDE;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1311;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1311;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);padding:0 18px 40px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:26px 0 12px;text-wrap:balance}
+h2{font-size:21px;font-weight:700;margin:32px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.strip span{font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.said,.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.note{border-left-color:var(--hold)}
+.said q{font-size:19px}
+.tiny{font-size:13px;color:var(--mute);margin:0 0 14px}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--hold-soft);color:var(--hold)}
+.cases{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.case{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px;display:grid;gap:8px;align-content:start}
+.case .cap{font-size:14px;font-weight:700}
+.case .cap i{font-style:normal;display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font:700 13px/22px var(--sans);margin-right:6px}
+.case .when{font-size:13.5px;color:var(--mute)}
+.scr{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:14px 12px;text-align:center;font-size:12.5px;line-height:1.45;display:grid;gap:6px;justify-items:center}
+.scr b.t{font-size:14.5px}
+.scr .btn2{background:#111A1D;color:#fff;border-radius:8px;padding:6px 14px;font-weight:650;width:100%}
+.scr .btn3{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 14px;font-weight:650;width:100%}
+.scr .err{color:var(--no);font-weight:600}
+.scr .okx{color:var(--ok);font-weight:600}
+.scr .inp{border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:5px 9px;width:100%;text-align:left;color:var(--mute)}
+.scr small{color:var(--mute);font-size:11px}
+.arrow{text-align:center;color:var(--mute);font-size:13px}
+.mean{display:grid;gap:12px}
+.mopt{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:12px;display:grid;gap:9px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0;align-content:start}
+.mopt[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.mopt .k{font-size:12.5px;color:var(--mute);font-weight:600}
+.mopt .lb{font-size:15px}
+.web{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper)}
+.web .u{background:var(--sunk);font-size:11px;color:var(--mute);padding:6px 9px;border-bottom:1px solid var(--line)}
+.web .b{padding:10px;overflow-x:auto}
+.app{display:grid;grid-template-columns:150px 1fr;min-height:150px;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:11.5px;line-height:1.4;background:#fff;color:#111A1D}
+.app .sd{background:#101A33;color:#cfd7ea;padding:8px;display:grid;gap:5px;align-content:start}
+.app .sd .lab{font-size:9px;letter-spacing:.1em;color:#8a97b5}
+.app .sd .sel{background:#1b2a4d;border-radius:6px;padding:4px 7px;color:#fff}
+.app .sd .opt{padding:3px 7px;border-radius:5px}
+.app .sd .opt.on{background:#2b4a85;color:#fff}
+.app .mn{padding:9px;display:grid;gap:7px;align-content:start}
+.app .ban{border-radius:7px;padding:6px 9px}
+.app .ban.ok{background:#E4F2EA;color:#0B6B40}
+.app .ban.in{background:#E8EEF7;color:#1B3763}
+.app .cards{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.app .cd{border:1px solid #DCE4E4;border-radius:8px;padding:8px;display:grid;gap:3px}
+ol.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s;display:grid;gap:7px}
+ol.steps li{counter-increment:s;position:relative;padding-left:32px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.btn{font:650 16px var(--sans);padding:11px 20px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{flex:1 1 260px;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.saved{font-size:14px;color:var(--mute)}
+mark{background:var(--ok-soft);color:inherit;outline:2px solid var(--ok);outline-offset:1px;border-radius:4px}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop · Extranet</span><span>Lời mời nhân viên → Nhận lời mời (tài khoản đã có, khách sạn thứ 2)</span><span>kích thước: medium</span><span>làm kỹ: đụng quyền truy cập</span></div>
+<h1>Luồng nhận lời mời vào khách sạn thứ 2</h1>
+<div class="said"><q>Design giúp tôi trước workflow này.</q></div>
+<div class="note"><b>Em hiểu:</b> anh/chị muốn vẽ trước <b>luồng người đã có tài khoản bấm nhận lời mời vào khách sạn thứ 2</b> (lỗi anh/chị vừa báo), để dev làm theo, rồi mới tạo ticket. Luồng dùng đúng logic đã duyệt 6/10 (BUG-1006-0007): <b>chỉ khi bấm nhận thì khách sạn mới được thêm</b>; lời mời thu hồi hay hết hạn thì không dùng được; người chưa có tài khoản đi đường đăng ký như cũ (FEAT-0925-0005). Em dùng "Khách sạn A" (đang có) và "Khách sạn B" (được mời) thay tên thật.</div>
+
+<h2>Các màn trong luồng (giống nhau ở cả ba cách)</h2>
+<p class="tiny">Chỗ "Trước" là các màn anh/chị chụp, vẽ lại. Chỗ "Sau" là màn đề xuất. Chữ nội dung trên màn để dev dùng nguyên văn.</p>
+<div class="cases">
+
+ <div class="case"><div class="cap"><i>1</i>Đã đăng nhập đúng email được mời</div><div class="when">Mở link trong trình duyệt đang đăng nhập bằng chính email đó.</div>
+  <div class="chip" style="justify-self:start">Trước: báo đỏ "Không có quyền truy cập", không giải thích</div>
+  <div class="scr"><b class="t">Nhận lời mời</b><span>Bạn được mời tham gia <b>Khách sạn B</b></span><span>Nhóm quyền: <b>Quản trị hệ thống</b></span><small>Đang đăng nhập bằng fruvoulunitti-1707@yopmail.com</small><div class="btn2"><mark>Nhận lời mời</mark></div></div></div>
+
+ <div class="case"><div class="cap"><i>2</i>Chưa đăng nhập, email đã có tài khoản</div><div class="when">Mở link ở trình duyệt khác / chưa đăng nhập.</div>
+  <div class="chip" style="justify-self:start">Trước: đăng nhập rồi lỗi nhận lời mời</div>
+  <div class="scr"><b class="t">Đăng nhập để nhận lời mời</b><span>Email này đã có tài khoản Bellhop.</span><div class="inp">fruvoulunitti-1707@yopmail.com</div><div class="inp">Mật khẩu</div><div class="btn2">Đăng nhập</div><small>Đăng nhập xong tự sang màn 1, không bấm lại link</small></div></div>
+
+ <div class="case"><div class="cap"><i>3</i>Đang đăng nhập bằng email khác</div><div class="when">Link gửi cho email này nhưng trình duyệt đang là tài khoản khác.</div>
+  <div class="chip" style="justify-self:start">Trước: chưa có màn riêng</div>
+  <div class="scr"><b class="t">Sai tài khoản</b><span class="err">Lời mời này gửi cho fruvoulunitti-1707@yopmail.com.</span><span>Bạn đang đăng nhập bằng <b>email khác</b>.</span><div class="btn2">Đăng xuất và đăng nhập đúng email</div></div></div>
+
+ <div class="case"><div class="cap"><i>4</i>Lời mời không dùng được</div><div class="when">Đã thu hồi, hết hạn hoặc đã nhận rồi.</div>
+  <div class="chip" style="justify-self:start">Trước: lỗi chung hoặc văng ra đăng nhập</div>
+  <div class="scr"><b class="t">Lời mời không còn dùng được</b><span class="err">Lời mời đã hết hạn hoặc đã bị thu hồi.</span><span>Hãy nhờ người mời gửi lại lời mời mới.</span><div class="btn3">Về trang đăng nhập</div></div></div>
+
+ <div class="case"><div class="cap"><i>5</i>Email chưa có tài khoản</div><div class="when">Giữ nguyên, không đổi.</div>
+  <div class="chip" style="justify-self:start">Giữ nguyên (FEAT-0925-0005)</div>
+  <div class="scr"><b class="t">Tạo tài khoản</b><div class="inp">Họ và tên</div><div class="inp">Số điện thoại</div><div class="inp">Giới tính</div><div class="btn2">Nhận lời mời</div><small>Email Gmail có thêm đường đăng nhập Google</small></div></div>
+
+ <div class="case"><div class="cap"><i>6</i>Sau khi bấm "Nhận lời mời" (màn 1)</div><div class="when">Bước này đang lỗi. Ba cách chọn ở dưới.</div>
+  <div class="chip" style="justify-self:start">Trước: lỗi, không thêm khách sạn</div>
+  <div class="scr"><span class="okx">✓ Đã tham gia Khách sạn B</span><small>Dòng thành viên ở Phân quyền → "Đã tham gia"</small></div></div>
+</div>
+
+<h2>Sau khi nhận lời mời, người dùng thấy gì · Chọn 1</h2>
+<div class="mean">
+
+<button type="button" class="mopt" data-mean="a" aria-pressed="true"><span class="k">A — đề xuất</span>
+ <div class="web"><div class="b"><div class="app">
+  <div class="sd"><span class="lab">KHÁCH SẠN</span><span class="sel">Khách sạn B ▾</span><span class="opt">Lịch phòng</span><span class="opt">Đặt phòng</span><span class="opt">Cấu hình</span></div>
+  <div class="mn"><div class="ban ok">✓ Đã thêm <b>Khách sạn B</b> với nhóm quyền Quản trị hệ thống. Đổi khách sạn ở ô KHÁCH SẠN bên trái.</div><b>Lịch phòng</b><span style="color:#6B7A7E">(màn đầu tiên nhóm quyền ở Khách sạn B được xem)</span></div>
+ </div></div></div>
+ <span class="lb">Nhận xong <b>vào thẳng Khách sạn B</b>, có thông báo ngắn. Ô <b>KHÁCH SẠN</b> hiện ngay với đủ hai khách sạn, tích chọn khách sạn đang xem. Người được mời thường muốn vào nơi vừa được mời nên ít bước nhất.</span></button>
+
+<button type="button" class="mopt" data-mean="b" aria-pressed="false"><span class="k">B</span>
+ <div class="web"><div class="b"><div class="app">
+  <div class="sd"><span class="lab">KHÁCH SẠN</span><span class="sel">Khách sạn A ▾</span><span class="opt">Lịch phòng</span><span class="opt">Đặt phòng</span></div>
+  <div class="mn"><div class="ban in">Bạn vừa được thêm <b>Khách sạn B</b>. <u>Chuyển sang Khách sạn B</u></div><b>Lịch phòng</b><span style="color:#6B7A7E">(vẫn ở Khách sạn A, nhóm Lễ Tân)</span></div>
+ </div></div></div>
+ <span class="lb">Nhận xong <b>quay về Khách sạn A</b> đang dùng, có dải thông báo mời chuyển. Không bị bất ngờ đổi khách sạn giữa chừng, nhưng <b>thêm một bước bấm</b>.</span></button>
+
+<button type="button" class="mopt" data-mean="c" aria-pressed="false"><span class="k">C</span>
+ <div class="web"><div class="b"><div class="app" style="grid-template-columns:1fr">
+  <div class="mn" style="padding:14px;text-align:center"><b>Chọn khách sạn để vào</b>
+   <div class="cards"><div class="cd"><b>Khách sạn A</b><span style="color:#6B7A7E">Lễ Tân</span></div><div class="cd" style="border-color:#0B7A48;background:#E4F2EA"><b>Khách sạn B</b><span style="color:#6B7A7E">Quản trị hệ thống · mới thêm</span></div></div></div>
+ </div></div></div>
+ <span class="lb">Nhận xong hiện <b>màn chọn khách sạn</b> hai thẻ, kèm nhóm quyền. Rõ ràng nhất, nhưng là <b>màn mới</b> phải làm thêm, và cũng thêm một bước.</span></button>
+</div>
+
+<h2>Thay đổi (cách A)</h2>
+<ol class="steps">
+ <li><b>Màn 1</b>: người đang đăng nhập đúng email thấy nút "Nhận lời mời" kèm tên khách sạn và nhóm quyền, hết báo "Không có quyền truy cập" trống.</li>
+ <li><b>Màn 2</b>: chưa đăng nhập thì đăng nhập (email điền sẵn), xong <b>tự sang màn 1</b>.</li>
+ <li><b>Màn 3 (mới)</b>: đăng nhập sai email thì báo rõ lời mời gửi cho email nào, có nút đăng xuất.</li>
+ <li><b>Màn 4</b>: lời mời đã thu hồi, hết hạn hay đã nhận thì báo bằng tiếng Việt, không lỗi chung, không văng ra đăng nhập.</li>
+ <li>Bấm "Nhận lời mời" <b>phải thêm khách sạn vào tài khoản</b> (không còn lỗi 403/404); chưa bấm thì khách sạn chưa xuất hiện.</li>
+ <li>Nhận xong <b>vào thẳng khách sạn mới</b> với thông báo ngắn; ô KHÁCH SẠN hiện đủ khách sạn (tài khoản từ 2 khách sạn trở lên); nhóm quyền hiển thị đúng từng nơi.</li>
+ <li>Người chưa có tài khoản giữ đường đăng ký cũ; không đổi quyền đang có ở khách sạn khác.</li>
+</ol>
+
+<div class="note"><b>Đã có sẵn</b>Luồng nhận lời mời, ô KHÁCH SẠN và nhóm quyền theo từng khách sạn đã deployed (FEAT-0928-0002, FEAT-0928-0001, FEAT-0928-0004, BUG-1006-0007, BUG-1009-0008), nhưng lần thử 13/10 vẫn lỗi ở màn 1 và bước nhận. Vì đụng quyền truy cập nên em để <b>làm kỹ</b>: bạn duyệt xong em soạn ticket lỗi cho bạn xem trước khi tạo. Em chưa kiểm tra được trang hiển thị trong trình duyệt.</div>
+
+<div class="acts">
+ <button type="button" class="btn go" id="ok">✓ Duyệt · xem ticket trước</button>
+ <button type="button" class="btn" id="chg">✎ Sửa</button>
+ <textarea id="note" placeholder="Cần sửa gì"></textarea>
+ <span class="saved" id="saved"></span>
+</div>
+</div>
+<script>
+(function(){
+ var db=null,me=null,DOC="previews/luong-nhan-loi-moi",state={};
+ function paint(){var s=document.getElementById("saved");
+  s.textContent=state.at?("đã lưu "+new Date(state.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+(state.verdict==="ok"?" · đã duyệt, cách "+String(state.choice||"").toUpperCase():" · cần sửa")):"";}
+ async function save(v){var t=document.getElementById("note").value;
+  state=Object.assign({},state,{verdict:v,note:t,choice:(document.querySelector('[data-mean][aria-pressed="true"]')||{dataset:{}}).dataset.mean,by:me,at:new Date().toISOString()});
+  paint(); if(db){try{await db.doc(DOC).set(state);}catch(e){}}}
+ document.addEventListener("click",function(e){
+  var m=e.target.closest("[data-mean]"); if(m){document.querySelectorAll("[data-mean]").forEach(function(x){x.setAttribute("aria-pressed",String(x===m));});return;}
+  if(e.target.id==="ok")save("ok"); if(e.target.id==="chg")save("change");});
+ (async function(){var c=window.claude; if(!c||!c.use)return; db=await c.use("db"); var u=await c.use("user");
+  try{me=u?await u.id():null;}catch(e){} if(db)db.doc(DOC).onSnapshot(function(d){if(d.exists){state=d.data();paint();}},function(){});})();
+})();
+</script>

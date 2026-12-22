@@ -1,0 +1,268 @@
+<title>Chi tiết đặt phòng gọn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--no-soft:#FBE7E4;--hold:#A8761C;--hold-soft:#F8EFDE;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1311;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1311;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);font-variant-numeric:tabular-nums;padding-inline:18px;padding-block:0 40px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:26px 0 12px;text-wrap:balance}
+h2{font-size:21px;font-weight:700;margin:32px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.strip span{font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.said{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.said b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.said q{font-size:19px;quotes:"“" "”"}
+.mean{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:10px}
+.mopt{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:12px;display:grid;gap:9px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0;align-content:start}
+.mopt[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.mopt .k{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.mopt .lb{font-size:15px;font-weight:650}
+.web{width:100%;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper);min-width:0}
+.web .u{background:var(--sunk);font-family:var(--mono);font-size:11px;color:var(--mute);padding:6px 9px;border-bottom:1px solid var(--line)}
+.web .b{padding:10px;font-size:13px;overflow-x:auto}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--hold-soft);color:var(--hold)}
+.flab{font-size:14.5px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.flab.b{color:var(--no)}.flab.a{color:var(--ok)}
+.src{font-size:12.5px;color:var(--mute);margin-top:6px}
+ol.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s;display:grid;gap:7px}
+ol.steps li{counter-increment:s;position:relative;padding-left:32px;font-size:17px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--hold);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.note b.t{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hold);margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.btn{font:650 16px var(--sans);padding:11px 20px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{flex:1 1 260px;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.saved{font-size:14px;color:var(--mute)}
+.tiny{font-size:13px;color:var(--mute);margin:0 0 18px}
+
+/* drawer drawings */
+.dr{max-width:760px;margin:0 auto;font-size:11.5px;line-height:1.4;display:grid;gap:8px}
+.dr small{color:var(--mute);font-size:9.5px}
+.dr .sum{border:1px solid var(--line);border-radius:9px;padding:9px 11px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;background:var(--sunk)}
+.dr .sum .l{display:grid;gap:3px}
+.dr .sum .big{font-size:17px;font-weight:750;text-align:right}
+.dr .ch{display:inline-block;padding:0 6px;border-radius:5px;background:var(--acc-soft);color:var(--acc);font-size:9px;font-weight:600}
+.dr .pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:9.5px;font-weight:600;background:#F6E7B4;color:#7A5A00}
+.dr .pl{display:inline-block;padding:0 7px;border-radius:5px;border:1px solid var(--ok);color:var(--ok);font-size:9px;font-weight:600}
+.dr h4{margin:2px 0 0;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);display:flex;justify-content:space-between}
+.dr table{border-collapse:collapse;width:100%}
+.dr th{font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);font-weight:700}
+.dr td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.dr .r{text-align:right}
+.dr tr.sub td{border-bottom:1px dashed var(--line);color:var(--mute);font-size:10.5px;padding-left:22px}
+.dr tr.tot td{font-weight:700;border-bottom:0;background:var(--sunk)}
+.dr .acc{border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:flex;justify-content:space-between;color:var(--mute)}
+.dr .acc b{color:var(--ink);font-weight:650}
+.dr .tabs{display:flex;gap:3px;border-bottom:1px solid var(--line)}
+.dr .tabs span{padding:5px 10px;font-size:10.5px;color:var(--mute);border-bottom:2px solid transparent}
+.dr .tabs span.on{color:var(--ink);font-weight:700;border-color:var(--acc)}
+.dr .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dr .card{border:1px solid var(--line);border-radius:8px;padding:7px 9px;display:grid;gap:2px}
+.dr .card .hd{display:flex;justify-content:space-between;font-weight:650}
+.dr .cols{display:grid;grid-template-columns:.9fr 1.4fr;gap:10px}
+.dr .kv{display:grid;grid-template-columns:78px 1fr;gap:2px 8px}
+.dr .kv span:nth-child(odd){color:var(--mute)}
+.dr .box{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:4px;align-content:start}
+.old .bar{border:1px solid var(--line);border-radius:6px;padding:4px 8px;display:flex;justify-content:space-between;color:var(--mute);font-size:10.5px}
+.old .bar.tall{padding-block:22px;background:var(--sunk);color:var(--ink)}
+.old .bar.dup{border-color:var(--no);color:var(--no);background:var(--no-soft)}
+.old .bar.emp{color:var(--mute)}
+.old .sec{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700;margin-top:3px}
+mark{background:var(--ok-soft);color:inherit;outline:2px solid var(--ok);outline-offset:1px;border-radius:4px}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop · Extranet</span><span>Đặt phòng → Chi tiết đặt phòng</span><span>đơn Agoda Minh Ngoc Nguyen, 4 phòng (ảnh bạn gửi)</span><span>kích thước: medium</span><span>làm kỹ: xem ticket trước</span></div>
+
+<h1>Chi tiết đặt phòng: nhìn là biết có những phòng nào, giá ra sao</h1>
+<div class="said"><b>Bạn nói</b><q>Design giúp tôi: Chi tiết đặt phòng để dễ nhìn hơn, dễ nhận biết có những phòng nào, giá ra sao.</q></div>
+
+<div class="note"><b class="t">Em thấy gì trong 6 ảnh của bạn (đơn CX-D510E23F-4, 4 phòng, 2.178.720 ₫)</b>
+• <b>Rất dài</b>: mỗi phòng một khối cao (bảng Ngày / Gói giá / Số tiền, Cộng phòng, Số khách, Khuyến mãi), <b>4 khối giống hệt nhau</b> chiếm gần hết hai màn hình đầu; tổng đơn nằm ở mục "Chi phí đơn" cách xa phần phòng.<br>
+• <b>Thông tin lặp</b>: mã đặt phòng, kênh, ngày đặt, trạng thái, khách xuất hiện ở <b>ba chỗ</b> (Thông tin chính, A. Đặt phòng bản tin gốc, C. Thông tin đặt phòng).<br>
+• <b>Hai bộ A–D trùng chữ cái</b> ("A. Đặt phòng (bản tin gốc)" và "A. Thông tin liên hệ khách", B, C, D lặp lại) và <b>nhiều mục chỉ ghi "—"</b> (C. Phòng, D. Yêu cầu đặc biệt, E. Chính sách huỷ, F. Tiền).<br>
+• Mã kỹ thuật dài (mã đặt phòng dạng UUID, mã phiên bản, RUID) nằm lẫn với thông tin khách sạn cần đọc.</div>
+
+<h2>Bạn chọn một cách · Chọn 1</h2>
+<p class="tiny">Cả ba cách đều: <b>danh sách phòng nằm ngay đầu</b>, mỗi phòng <b>một dòng</b> (hạng phòng · gói giá · khách · giá), <b>tổng đơn một chỗ</b>, giá từng đêm <b>mở ra khi cần</b>, bỏ các mục chỉ ghi "—". Khác nhau ở cách sắp xếp phần còn lại. Số liệu lấy đúng như ảnh.</p>
+<div class="mean">
+
+  <button type="button" class="mopt" data-mean="a" aria-pressed="true"><span class="k">A — đề xuất</span>
+    <div class="web"><div class="u">Chi tiết đặt phòng · CX-D510E23F-4</div><div class="b"><div class="dr">
+      <div class="sum"><div class="l"><span><b>AGO-1783234064</b> ⧉ &nbsp;<span class="ch">Agoda</span> &nbsp;<span class="pill">Chờ xử lý</span> <small>(hết phòng)</small></span><span>07/10 → 08/10/2026 · 1 đêm · <b>4 phòng</b> · 4 người lớn</span><small>Đặt lúc 21:38 07/10/2026 · Mã OTA 1783234064</small></div><div class="big"><mark>2.178.720 ₫</mark><small style="display:block;font-weight:400">tổng đơn</small></div></div>
+      <h4><span>Phòng (4)</span><span>▾ mở từng đêm</span></h4>
+      <table>
+        <tr><th>Phòng</th><th>Hạng phòng · Gói giá</th><th>Khách</th><th class="r">Giá phòng</th><th></th></tr>
+        <tr><td><b>1/4</b></td><td>Standard Triple Room · <span class="pl">STD – Agoda</span></td><td>1 NL</td><td class="r"><b>544.680 ₫</b></td><td class="r">▾</td></tr>
+        <tr class="sub"><td colspan="3">07/10/2026 · STD – Agoda · Super Saver</td><td class="r">544.680 ₫</td><td></td></tr>
+        <tr><td><b>2/4</b></td><td>Standard Triple Room · <span class="pl">STD – Agoda</span></td><td>1 NL</td><td class="r"><b>544.680 ₫</b></td><td class="r">▸</td></tr>
+        <tr><td><b>3/4</b></td><td>Standard Triple Room · <span class="pl">STD – Agoda</span></td><td>1 NL</td><td class="r"><b>544.680 ₫</b></td><td class="r">▸</td></tr>
+        <tr><td><b>4/4</b></td><td>Standard Triple Room · <span class="pl">STD – Agoda</span></td><td>1 NL</td><td class="r"><b>544.680 ₫</b></td><td class="r">▸</td></tr>
+        <tr class="tot"><td colspan="3">Tổng đơn <small>(= 4 × 544.680 ₫)</small></td><td class="r">2.178.720 ₫</td><td></td></tr>
+      </table>
+      <div class="acc"><b>Khách</b><span>Minh Ngoc Nguyen · 84 3****16 · 04***@agoda-messaging.com ▸</span></div>
+      <div class="acc"><b>Thanh toán</b><span>Hình thức —  · Tiền cọc — · Lịch sử thanh toán (0) ▸</span></div>
+      <div class="acc"><b>Lịch sử đặt phòng</b><span>Đặt phòng được tạo 21:38 07/10/2026 ▸</span></div>
+      <div class="acc"><b>Thông tin kỹ thuật</b><span>mã hệ thống, mã phiên bản, RUID, bản tin gốc ▸</span></div>
+    </div></div></div>
+    <span class="lb">Một khung <b>tóm tắt ở đầu</b> (mã, kênh, trạng thái, lưu trú, số phòng, <b>tổng đơn chữ lớn</b>), rồi <b>bảng phòng</b> mỗi phòng một dòng, có tổng và công thức. Khách, thanh toán, lịch sử, kỹ thuật <b>gập lại</b>, mở khi cần. Cuộn ít nhất, thấy ngay đủ phòng và giá.</span></button>
+
+  <button type="button" class="mopt" data-mean="b" aria-pressed="false"><span class="k">B</span>
+    <div class="web"><div class="u">Chi tiết đặt phòng · CX-D510E23F-4 · các thẻ tab</div><div class="b"><div class="dr">
+      <div class="sum"><div class="l"><span><b>AGO-1783234064</b> ⧉ &nbsp;<span class="ch">Agoda</span> &nbsp;<span class="pill">Chờ xử lý</span></span><span>07/10 → 08/10/2026 · 1 đêm · 4 phòng</span></div><div class="big">2.178.720 ₫</div></div>
+      <div class="tabs"><span>Tổng quan</span><span class="on">Phòng &amp; giá (4)</span><span>Khách</span><span>Tiền &amp; lịch sử</span><span>Bản tin gốc</span></div>
+      <div class="grid2">
+        <div class="card"><div class="hd"><span>Phòng 1/4</span><span>544.680 ₫</span></div><span>Standard Triple Room</span><small><span class="pl">STD – Agoda</span> · Super Saver · 1 NL</small><small>07/10 · 544.680 ₫</small></div>
+        <div class="card"><div class="hd"><span>Phòng 2/4</span><span>544.680 ₫</span></div><span>Standard Triple Room</span><small><span class="pl">STD – Agoda</span> · Super Saver · 1 NL</small><small>07/10 · 544.680 ₫</small></div>
+        <div class="card"><div class="hd"><span>Phòng 3/4</span><span>544.680 ₫</span></div><span>Standard Triple Room</span><small><span class="pl">STD – Agoda</span> · Super Saver · 1 NL</small><small>07/10 · 544.680 ₫</small></div>
+        <div class="card"><div class="hd"><span>Phòng 4/4</span><span>544.680 ₫</span></div><span>Standard Triple Room</span><small><span class="pl">STD – Agoda</span> · Super Saver · 1 NL</small><small>07/10 · 544.680 ₫</small></div>
+      </div>
+      <div class="acc"><b>Tổng đơn</b><span>4 × 544.680 ₫ = <b>2.178.720 ₫</b></span></div>
+    </div></div></div>
+    <span class="lb">Chia thành <b>5 thẻ tab</b>; thẻ "Phòng &amp; giá" hiện mỗi phòng một <b>thẻ nhỏ</b>, hai cột. Gọn trong từng tab, nhưng <b>phải bấm tab</b> mới thấy khách, tiền, lịch sử; so sánh nhiều thông tin cùng lúc khó hơn.</span></button>
+
+  <button type="button" class="mopt" data-mean="c" aria-pressed="false"><span class="k">C</span>
+    <div class="web"><div class="u">Chi tiết đặt phòng · CX-D510E23F-4 · hai cột</div><div class="b"><div class="dr">
+      <div class="cols">
+        <div class="box"><b>AGO-1783234064</b> ⧉<span><span class="ch">Agoda</span> <span class="pill">Chờ xử lý</span></span>
+          <div class="kv"><span>Lưu trú</span><span>07/10 → 08/10/2026, 1 đêm</span><span>Phòng</span><span>4 phòng · 4 NL</span><span>Đặt lúc</span><span>21:38 07/10/2026</span><span>Khách</span><span>Minh Ngoc Nguyen<br><small>84 3****16 · 04***@agoda-messaging.com</small></span><span>Thanh toán</span><span>—</span></div>
+          <div style="font-size:17px;font-weight:750;margin-top:4px">2.178.720 ₫</div><small>tổng đơn = 4 × 544.680 ₫</small>
+          <div class="acc"><b>Lịch sử</b><span>1 ▸</span></div><div class="acc"><b>Kỹ thuật</b><span>▸</span></div></div>
+        <div class="box"><h4><span>Phòng (4)</span><span>▾ mở từng đêm</span></h4>
+          <table>
+            <tr><th>Phòng</th><th>Gói giá</th><th class="r">Giá</th></tr>
+            <tr><td><b>1/4</b> Standard Triple Room<br><small>1 NL · Super Saver</small></td><td><span class="pl">STD – Agoda</span></td><td class="r"><b>544.680 ₫</b></td></tr>
+            <tr><td><b>2/4</b> Standard Triple Room<br><small>1 NL · Super Saver</small></td><td><span class="pl">STD – Agoda</span></td><td class="r"><b>544.680 ₫</b></td></tr>
+            <tr><td><b>3/4</b> Standard Triple Room<br><small>1 NL · Super Saver</small></td><td><span class="pl">STD – Agoda</span></td><td class="r"><b>544.680 ₫</b></td></tr>
+            <tr><td><b>4/4</b> Standard Triple Room<br><small>1 NL · Super Saver</small></td><td><span class="pl">STD – Agoda</span></td><td class="r"><b>544.680 ₫</b></td></tr>
+          </table></div>
+      </div>
+    </div></div></div>
+    <span class="lb">Chia <b>hai cột</b>: trái là thông tin đơn, khách, thanh toán, tổng; phải là <b>danh sách phòng và giá</b>. Thấy mọi thứ cùng một màn hình lớn, nhưng <b>cần khung rộng</b> (trên điện thoại và màn hẹp tự xếp thành một cột như A).</span></button>
+</div>
+
+<h2>Trước (hiện tại)</h2>
+<div class="flab b">Chi tiết đặt phòng <span class="chip">Vẽ lại từ ảnh bạn gửi</span></div>
+<div class="web"><div class="u">Chi tiết đặt phòng · 6 ảnh = 6 lần cuộn</div><div class="b"><div class="dr old" style="max-width:520px">
+  <div class="sec">Thông tin chính</div>
+  <div class="bar"><span>Mã đặt phòng · Mã OTA · Kênh · Ngày đặt · Lưu trú · Khách</span><span>6 dòng</span></div>
+  <div class="bar"><span>Tổng tiền</span><b style="color:var(--ink)">2.178.720 ₫</b></div>
+  <div class="sec">Phòng</div>
+  <div class="bar tall"><span>Phòng 1/4 · Standard Triple Room — bảng ngày / gói giá / số tiền, cộng phòng, số khách, khuyến mãi</span><b>544.680 ₫</b></div>
+  <div class="bar tall"><span>Phòng 2/4 · giống hệt</span><b>544.680 ₫</b></div>
+  <div class="bar tall"><span>Phòng 3/4 · giống hệt</span><b>544.680 ₫</b></div>
+  <div class="bar tall"><span>Phòng 4/4 · giống hệt</span><b>544.680 ₫</b></div>
+  <div class="sec">Chi phí đơn</div>
+  <div class="bar"><span>Tổng tiền = 544.680 × 4 · Thu tiền — · Tiền cọc —</span><span></span></div>
+  <div class="sec">A. Đặt phòng (bản tin gốc)</div>
+  <div class="bar dup"><span>Mã đặt phòng OTA · Giờ đến — · Bảo lãnh —</span><span>lặp</span></div>
+  <div class="sec">B. Khách (bản tin gốc)</div>
+  <div class="bar emp"><span>Người liên hệ — · SĐT — · Email — · Quốc gia — · Số khách —</span><span>trống</span></div>
+  <div class="sec">C. Phòng · D. Yêu cầu đặc biệt · E. Chính sách huỷ</div>
+  <div class="bar emp"><span>— &nbsp; — &nbsp; —</span><span>trống</span></div>
+  <div class="sec">F. Tiền (bản tin gốc)</div>
+  <div class="bar emp"><span>Tổng sau thuế — · Thuế — · Hoa hồng OTA —</span><span>trống</span></div>
+  <div class="sec">A. Thông tin liên hệ khách · B. Thông tin khách sạn · C. Thông tin đặt phòng · D. Thông tin phòng</div>
+  <div class="bar dup"><span>Tên · SĐT · Email · Loại phòng · Mã hệ thống · Mã OTA UUID · Mã phiên bản · RUID · Trạng thái · Kênh · Ngày đặt · Lưu trú · Số khách</span><span>lặp</span></div>
+  <div class="bar emp"><span>Bảng "Thông tin phòng": Giá gốc — · Thuế — · Hoa hồng — · Thực nhận —</span><span>trống</span></div>
+  <div class="sec">Lịch sử thanh toán · Lịch sử đặt phòng</div>
+  <div class="bar"><span>Chưa có dữ liệu · Đặt phòng được tạo 21:38 07/10/2026</span><span></span></div>
+</div></div></div>
+<div class="src">Màu đỏ = thông tin <b>lặp</b> ở nhiều mục; xám = mục <b>chỉ ghi "—"</b>; khối xám cao = 4 khối phòng giống hệt nhau. Ảnh bạn gửi · khách sạn Mây Sapa.</div>
+
+<h2>Các mục còn lại, khi bấm mở (theo cách A)</h2>
+<p class="tiny">Bạn gửi thêm 4 ảnh các mục dưới phòng. Em vẽ lại <b>từng mục sau khi mở ra</b>; số liệu lấy đúng ảnh (đơn CX-D510E23F-4). Mục nào <b>không có dữ liệu thì không hiện</b> (ví dụ ở đơn này: Yêu cầu đặc biệt, Chính sách huỷ, Tiền bản tin gốc).</p>
+<div class="web"><div class="u">Chi tiết đặt phòng · phần dưới bảng Phòng, mở hết các mục <span class="chip">Vẽ lại từ ảnh bạn gửi</span></div><div class="b"><div class="dr" style="max-width:760px">
+
+  <div class="acc" style="border-color:var(--acc)"><b>1 · Khách</b><span>▾</span></div>
+  <div class="grid2">
+    <div class="box"><div class="kv"><span>Tên khách</span><b>Minh Ngoc Nguyen</b><span>Điện thoại</span><span>84 3****16</span><span>Email</span><span>04***@agoda-messaging.com</span></div></div>
+    <div class="box"><div class="kv"><span>Số khách</span><span>1 người lớn</span><span>Quốc tịch</span><span style="color:var(--mute)">ẩn khi trống</span><span>Giờ đến dự kiến</span><span style="color:var(--mute)">ẩn khi trống</span></div></div>
+  </div>
+
+  <div class="acc" style="border-color:var(--acc)"><b>2 · Thanh toán</b><span>▾</span></div>
+  <div class="grid2">
+    <div class="box"><div class="kv"><span>Tổng đơn</span><b>2.178.720 ₫</b><span>Công thức</span><span>4 × 544.680 ₫</span><span>Thu tiền</span><span>—</span><span>Tiền cọc</span><span>—</span></div></div>
+    <div class="box"><small>Chỉ hiện khi kênh gửi số liệu</small><div class="kv"><span>Tổng sau thuế</span><span>—</span><span>Thuế</span><span>—</span><span>Hoa hồng OTA</span><span>—</span></div><small>Hiện tại đơn này: 3 dòng đều "—" → <b>ẩn</b></small></div>
+  </div>
+  <div class="box"><h4><span>Lịch sử thanh toán</span><span>0</span></h4><small>Chưa có dữ liệu lịch sử thanh toán (một dòng, không chiếm khung lớn)</small></div>
+
+  <div class="acc" style="border-color:var(--acc)"><b>3 · Ghi chú đặt phòng</b><span>chỉ hiện khi có nội dung</span></div>
+  <div class="grid2">
+    <div class="box"><h4><span>Yêu cầu đặc biệt</span></h4><small>ví dụ: "Phòng tầng cao, đến muộn 22:00" · đơn này trống → ẩn</small></div>
+    <div class="box"><h4><span>Chính sách huỷ</span></h4><small>ví dụ: "Miễn phí huỷ trước 05/10" · đơn này trống → ẩn</small></div>
+  </div>
+
+  <div class="acc" style="border-color:var(--acc)"><b>4 · Lịch sử đặt phòng</b><span>▾</span></div>
+  <div class="box" style="gap:7px">
+    <div style="display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center"><span style="width:9px;height:9px;border-radius:50%;background:var(--ok)"></span><span>Đặt phòng được tạo</span><small>21:38 07/10/2026</small></div>
+    <small>Mới nhất ở trên; thêm "Đã sửa", "Đã huỷ" khi có (theo 3 trạng thái của kênh).</small>
+  </div>
+
+  <div class="acc" style="border-color:var(--acc)"><b>5 · Thông tin kỹ thuật</b><span>▾ (gập sẵn, cho người hỗ trợ)</span></div>
+  <div class="grid2">
+    <div class="box"><h4><span>Mã</span></h4><div class="kv" style="grid-template-columns:96px 1fr"><span>Mã hệ thống</span><span>CX-D510E23F-4 ⧉</span><span>Mã đặt phòng</span><span>AGO-1783234064 ⧉</span><span>Mã gốc kênh</span><span style="word-break:break-all">cb37174d-9252-4d78-b639-347cd510e23f ⧉</span><span>Mã phiên bản</span><span style="word-break:break-all">311dd08f-317b-4e7f-be5e-f21f7c744497 ⧉</span><span>RUID</span><span>—</span></div></div>
+    <div class="box"><h4><span>Đồng bộ</span></h4><div class="kv" style="grid-template-columns:96px 1fr"><span>Đồng bộ PMS</span><span class="pl" style="width:max-content">Đã nhận</span><span>Hình thức TT</span><span>—</span><span>Bản tin gốc</span><span>▸ xem nguyên văn (A–F cũ gom vào đây)</span></div></div>
+  </div>
+</div></div></div>
+<div class="src">Ảnh bạn gửi · khách sạn Mây Sapa. Chữ xám "ẩn khi trống" là ghi chú của em, không phải chữ trên màn hình.</div>
+
+<h2>Mục cũ nằm ở đâu sau khi đổi</h2>
+<div class="web"><div class="b"><div class="dr" style="max-width:760px">
+<table>
+<tr><th>Mục hiện tại</th><th>Sau khi đổi</th></tr>
+<tr><td>Chi phí đơn (Tổng tiền, Thu tiền, Tiền cọc)</td><td>Tổng đơn → khung tóm tắt + dòng cuối bảng Phòng; Thu tiền, Tiền cọc → <b>Thanh toán</b></td></tr>
+<tr><td>A. Đặt phòng bản tin gốc (Mã OTA, Giờ đến, Bảo lãnh)</td><td>Mã → khung tóm tắt; Giờ đến, Bảo lãnh → <b>Khách / Thanh toán</b>, ẩn khi trống</td></tr>
+<tr><td>B. Khách bản tin gốc · A. Thông tin liên hệ khách</td><td>Gộp thành <b>Khách</b> (một lần)</td></tr>
+<tr><td>C. Phòng · D. Yêu cầu đặc biệt · E. Chính sách huỷ</td><td><b>Ghi chú đặt phòng</b>; Phòng đã nằm trong bảng Phòng; mục trống thì ẩn</td></tr>
+<tr><td>F. Tiền bản tin gốc · D. Thông tin phòng (Giá gốc, Thuế, Hoa hồng, Thực nhận)</td><td><b>Thanh toán</b> (sau thuế, thuế, hoa hồng) và <b>cột phụ trong bảng Phòng</b>; chỉ hiện khi có số</td></tr>
+<tr><td>B. Thông tin khách sạn (Loại phòng)</td><td>Cột "Hạng phòng" trong bảng Phòng</td></tr>
+<tr><td>C. Thông tin đặt phòng (mã, trạng thái, kênh, ngày, lưu trú, PMS)</td><td>Khung tóm tắt; mã và đồng bộ PMS → <b>Thông tin kỹ thuật</b></td></tr>
+<tr><td>Lịch sử thanh toán · Lịch sử đặt phòng</td><td>Trong <b>Thanh toán</b> và <b>Lịch sử đặt phòng</b></td></tr>
+</table></div></div></div>
+<div class="note"><b class="t">Một chỗ cần bạn biết</b>Ở màn hiện tại, nhãn <b>"Mã đặt phòng OTA"</b> hiện <b>hai giá trị khác nhau</b>: AGO-1783234064 (mục A) và cb37174d-… (mục C). Em tách thành hai nhãn: <b>"Mã đặt phòng"</b> (có tiền tố kênh, như BUG-1012-0002 đã chốt) và <b>"Mã gốc kênh"</b> (chuỗi dài, nằm trong Thông tin kỹ thuật). Nếu bạn muốn gọi tên khác, nói em.</div>
+
+<h2>Thay đổi (cách A)</h2>
+<ol class="steps">
+  <li><b>Khung tóm tắt ở đầu trang</b>: mã đặt phòng (sao chép được), kênh, trạng thái, khoảng ngày, số đêm, số phòng, số khách, ngày đặt, <b>tổng đơn chữ lớn</b>.</li>
+  <li><b>Bảng "Phòng (n)" ngay dưới</b>: mỗi phòng <b>một dòng</b> gồm Phòng i/n · hạng phòng · <b>gói giá</b> · số khách · <b>giá phòng</b>; <b>▾ mở giá từng đêm</b> (ngày · gói giá · số tiền · khuyến mãi); dòng cuối là <b>tổng đơn</b>, ghi công thức "= 4 × 544.680 ₫" khi các phòng cùng giá, khác giá thì ghi cộng từng phòng.</li>
+  <li>Phòng cùng hạng, cùng giá <b>không còn lặp khối cao</b>; muốn xem từng đêm thì mở từng dòng.</li>
+  <li><b>Thông tin trùng chỉ hiện một lần</b> (mã, kênh, ngày đặt, trạng thái, khách), ở khung tóm tắt.</li>
+  <li><b>Mục không có dữ liệu</b> (Yêu cầu đặc biệt, Chính sách huỷ, Tiền bản tin gốc…) <b>không chiếm chỗ</b>: ẩn, hoặc gộp một dòng "Không có"; mục có dữ liệu mới hiện.</li>
+  <li><b>Khách, Thanh toán, Lịch sử</b> thành các mục <b>gập</b> (mặc định đóng, ghi tóm tắt một dòng bên cạnh).</li>
+  <li><b>Thông tin kỹ thuật</b> (mã hệ thống, mã phiên bản, RUID, bản tin gốc A–F) gom vào <b>một mục gập</b> ở cuối; bỏ hai bộ A–D trùng chữ cái.</li>
+  <li><b>Năm mục gập</b> theo thứ tự: Khách · Thanh toán (có lịch sử thanh toán một dòng) · Ghi chú đặt phòng (yêu cầu đặc biệt, chính sách huỷ) · Lịch sử đặt phòng (dòng thời gian) · Thông tin kỹ thuật. Mục trống ẩn hẳn.</li>
+  <li><b>Tách nhãn mã</b>: "Mã đặt phòng" (có tiền tố kênh) và "Mã gốc kênh" (chuỗi dài, trong Thông tin kỹ thuật), mỗi mã có nút sao chép.</li>
+  <li><b>Số tiền từng phòng</b> (giá gốc, thuế, hoa hồng, thực nhận) thành cột phụ trong bảng Phòng, chỉ hiện khi có số.</li>
+  <li>Giữ nguyên: <b>che email và số điện thoại</b>; số liệu giá lấy đúng từ Channex; trạng thái đặt phòng theo IMP-1013-0001 khi làm.</li>
+</ol>
+
+<div class="note"><b class="t">Đã có sẵn</b>Chi tiết đặt phòng đã có phần khối phòng giá từng đêm (IMP-1012-0012, deployed 13/10) và các nhóm bản tin gốc A–F (FEAT-0928-0003). Ticket này <b>chỉ sắp xếp lại và gập bớt</b>, không đổi dữ liệu hay cách tính. Mọi khách sạn thấy giao diện mới khi lên production nên em để <b>làm kỹ</b>: bạn duyệt xong em soạn ticket cho bạn xem trước khi tạo.</div>
+
+<div class="acts">
+  <button type="button" class="btn go" id="ok">✓ Duyệt · xem ticket trước</button>
+  <button type="button" class="btn" id="chg">✎ Sửa</button>
+  <textarea id="note" placeholder="Cần sửa gì"></textarea>
+  <span class="saved" id="saved"></span>
+</div>
+</div>
+<script>
+(function(){
+ var db=null,me=null,DOC="previews/chi-tiet-dat-phong-gon",state={};
+ function paint(){var s=document.getElementById("saved");
+  s.textContent=state.at?("đã lưu "+new Date(state.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+(state.verdict==="ok"?" · đã duyệt, cách "+String(state.choice||"").toUpperCase():" · cần sửa")):"";
+  document.getElementById("ok").setAttribute("aria-pressed",String(state.verdict==="ok"));}
+ async function save(v){var t=document.getElementById("note").value;
+  state=Object.assign({},state,{verdict:v,note:t,choice:(document.querySelector('[data-mean][aria-pressed="true"]')||{dataset:{}}).dataset.mean,by:me,at:new Date().toISOString()});
+  paint(); if(db){try{await db.doc(DOC).set(state);}catch(e){}}}
+ document.addEventListener("click",function(e){
+  var m=e.target.closest("[data-mean]"); if(m){document.querySelectorAll("[data-mean]").forEach(function(x){x.setAttribute("aria-pressed",String(x===m));});return;}
+  if(e.target.id==="ok")save("ok"); if(e.target.id==="chg")save("change");});
+ (async function(){var c=window.claude; if(!c||!c.use)return; db=await c.use("db"); var u=await c.use("user");
+  try{me=u?await u.id():null;}catch(e){} if(db)db.doc(DOC).onSnapshot(function(d){if(d.exists){state=d.data();paint();}},function(){});})();
+})();
+</script>

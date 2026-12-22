@@ -1,0 +1,60 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Báo cáo tài chính trên điện thoại</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#eef1f5;color:#14213d;font:14px/1.45 system-ui,sans-serif}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 10px}p{margin:0 0 12px;color:#56627a}
+button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:6px;max-width:340px}
+.ph{width:340px;height:660px;background:#f7f8fa;border:1px solid #cfd6e0;border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.hd{height:46px;flex:none;background:#fff;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;padding:0 12px;font-weight:600}
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:10px}
+.nv{height:52px;flex:none;background:#fff;border-top:1px solid #e5e9f0;display:flex;justify-content:space-around;align-items:center;font-size:10px;color:#6b7280}
+.seg{display:flex;background:#eef1f5;border-radius:10px;padding:3px;gap:2px}.seg button{flex:1;border:0;background:none;white-space:nowrap;padding:7px 2px;font-size:13px}.seg .on{background:#fff;font-weight:600;box-shadow:0 1px 3px #0002}
+.two{display:flex;gap:8px;align-items:center}.two>.seg{flex:none;width:150px}.date{flex:1;white-space:nowrap;font-size:13px}
+.sum{display:flex;background:#fff;border:1px solid #e2e8f0;border-radius:14px}.sum div{flex:1;padding:10px 6px;text-align:center;border-left:1px solid #eef2f7;font-size:12px;color:#64748b}.sum div:first-child{border:0}.sum b{display:block;font-size:15px;color:#2e8b47;white-space:nowrap}.sum .o b{color:#cb3a31}
+.list{flex:1;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;display:flex;flex-direction:column}
+.empty{margin:auto;text-align:center;color:#98a2b3}
+.pri{background:#14213d;color:#fff;border-color:#14213d;font-weight:600;padding:11px}
+.big{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px}.big b{display:block;font-size:18px;color:#2e8b47}
+.ov{position:absolute;inset:0;background:rgba(15,23,42,.4);display:flex;align-items:flex-end}.sh{width:100%;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px}.sh label{display:block;margin:10px 0;color:#56627a}.sh input{display:block;width:100%;padding:9px;border:1px solid #d5dce6;border-radius:10px;font:14px system-ui}.sh .two button{flex:1}
+.s{width:220px;height:330px;font-size:11px}.s .seg button,.s .date{font-size:11px}.s .two>.seg{width:96px}.s .sum b{font-size:11px}.s .sum div{font-size:10px;padding:7px 2px}.pick{outline:3px solid #3d8c84;outline-offset:2px}
+ol{padding-left:18px;max-width:660px}li{margin-bottom:5px}
+</style></head><body>
+<h1>Dòng tiền › Báo cáo tài chính</h1>
+<p>Lời bạn: "Khoảng ngày rớt thành hai dòng, ba thẻ tổng cao và thưa."</p>
+<div class="row">
+<figure><figcaption>Sau · bấm khoảng ngày để thử</figcaption><div class="ph" id="ph"><div class="hd">Khách sạn A</div><div class="bd">
+<div class="seg"><button>Quỹ tiền mặt</button><button>Quỹ tiền gửi</button><button class="on">Báo cáo tài chính</button></div>
+<div class="two"><div class="seg" id="kind"><button class="on">Tất cả</button><button>Thu</button><button>Chi</button></div><button class="date" id="date">01/12 → 22/12/2026 ⌄</button></div>
+<div class="sum"><div>Tổng thu<b>0đ</b></div><div class="o">Tổng chi<b>0đ</b></div><div>Lợi nhuận<b>0đ</b></div></div>
+<div class="list"><div class="empty">Chưa có giao dịch nào trong kỳ này</div></div>
+<button class="pri">+ Thêm giao dịch</button>
+</div><div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span>Chức năng</span></div></div></figure>
+<figure><figcaption>Trước (vẽ lại theo màn thử)</figcaption><div class="ph"><div class="hd">Khách sạn A</div><div class="bd" style="overflow:hidden">
+<div class="seg"><button>Quỹ tiền mặt</button><button>Quỹ tiền gửi</button><button class="on">Báo cáo tài chính</button></div><button class="pri">+ Thêm giao dịch</button>
+<div class="two"><div class="seg"><button class="on">Tất cả</button><button>Thu</button><button>Chi</button></div><button style="width:130px">01/12/2026</button> →</div><button style="width:130px">22/12/2026</button>
+<div class="big">Tổng thu<b>0đ</b></div><div class="big">Tổng chi<b style="color:#cb3a31">0đ</b></div><div class="big">Lợi nhuận<b>0đ</b></div>
+<div class="big" style="text-align:center">Chưa có giao dịch nào trong kỳ này<br><br><button class="pri">+ Thêm giao dịch</button></div>
+</div><div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span>Chức năng</span></div></div></figure>
+</div>
+<h2>Ba cách hiểu</h2>
+<div class="row">
+<figure><figcaption>A (đề xuất): ngày một dòng, ba số chung một thẻ</figcaption><div class="ph s pick"><div class="bd"><div class="two"><div class="seg"><button class="on">Tất cả</button><button>Thu</button><button>Chi</button></div><button class="date">01/12→22/12</button></div><div class="sum"><div>Thu<b>0đ</b></div><div class="o">Chi<b>0đ</b></div><div>Lãi<b>0đ</b></div></div><div class="list"><div class="empty">Chưa có giao dịch</div></div><button class="pri">+ Thêm</button></div></div></figure>
+<figure><figcaption>B: Thu và Chi cạnh nhau, Lợi nhuận một hàng dưới</figcaption><div class="ph s"><div class="bd"><button class="date" style="flex:none">01/12 → 22/12/2026</button><div class="two"><div class="big" style="flex:1">Thu<b>0đ</b></div><div class="big" style="flex:1">Chi<b>0đ</b></div></div><div class="big">Lợi nhuận<b>0đ</b></div><div class="list"></div></div></div></figure>
+<figure><figcaption>C: ba thẻ như cũ nhưng thấp, mỗi thẻ một dòng</figcaption><div class="ph s"><div class="bd"><button class="date" style="flex:none">01/12 → 22/12/2026</button><div class="big">Tổng thu · 0đ</div><div class="big">Tổng chi · 0đ</div><div class="big">Lợi nhuận · 0đ</div><div class="list"></div></div></div></figure>
+</div>
+<h2>Thay đổi (theo A)</h2>
+<ol>
+<li>Khoảng ngày là một ô, một dòng; bấm mở bảng chọn từ dưới lên, cùng kiểu BUG-1222-0014.</li>
+<li>Ba số tổng nằm chung một thẻ thấp.</li>
+<li>Danh sách giao dịch lấp phần còn lại của màn.</li>
+<li>Chỉ một nút "+ Thêm giao dịch", dính trên thanh dưới (hiện có hai nút giống nhau).</li>
+<li>Số liệu, cách tính và bản máy tính không đổi.</li>
+</ol>
+<p>Cỡ: <b>nhỏ</b>.</p>
+<script>
+document.querySelectorAll('#kind button').forEach(b=>b.onclick=()=>{document.querySelector('#kind .on').className='';b.className='on'});
+const ph=document.getElementById('ph');
+document.getElementById('date').onclick=()=>{const o=document.createElement('div');o.className='ov';o.innerHTML='<div class="sh"><b>Chọn khoảng ngày</b><label>Từ ngày<input type="date" value="2026-12-01"></label><label>Đến ngày<input type="date" value="2026-12-22"></label><div class="two"><button class="x">Huỷ</button><button class="x pri">Áp dụng</button></div></div>';o.onclick=e=>{if(e.target===o||e.target.closest('.x'))o.remove()};ph.appendChild(o)};
+</script></body></html>

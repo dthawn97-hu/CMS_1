@@ -1,0 +1,1763 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt phòng — Joi Boutique Seaview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c40c5692ed0b028f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'channel-agoda': '#6B21A8',
+        'on-channel-agoda': '#FFFFFF',
+        'channel-agoda-alt': '#1D4ED8',
+        'on-channel-agoda-alt': '#FFFFFF',
+        'channel-booking': '#4338CA',
+        'on-channel-booking': '#FFFFFF',
+        'channel-direct': '#B45309',
+        'on-channel-direct': '#FFFFFF',
+        'status-warning': '#B45309',
+        'status-warning-container': '#FEF3C7',
+        'on-status-warning-container': '#78350F',
+        'status-success': '#15803D',
+        'status-success-container': '#DCFCE7',
+        'on-status-success-container': '#14532D',
+        'maintenance-bg': '#EAE7EA',
+        'on-maintenance-bg': '#44474D',
+        'light-primary': '#06261D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#143D2F',
+        'light-on-primary-container': '#D7E3FF',
+        'light-secondary': '#0B3D2E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E8DD',
+        'light-on-secondary-container': '#0B3D2E',
+        'light-tertiary': '#180E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#332201',
+        'light-on-tertiary-container': '#FEDEAB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FB',
+        'light-on-background': '#1B1B1D',
+        'light-surface': '#FBF8FB',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FBF8FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F5',
+        'light-surface-container': '#EFEDEF',
+        'light-surface-container-high': '#EAE7EA',
+        'light-surface-container-highest': '#E4E2E4',
+        'light-on-surface': '#1B1B1D',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C5C6CE',
+        'light-inverse-surface': '#303032',
+        'light-inverse-on-surface': '#F2F0F2',
+        'light-inverse-primary': '#B9C7E6',
+        'dark-primary': '#B9C7E6',
+        'dark-on-primary': '#233049',
+        'dark-primary-container': '#17253D',
+        'dark-on-primary-container': '#D7E3FF',
+        'dark-secondary': '#7DD6C9',
+        'dark-on-secondary': '#0B3D2E',
+        'dark-secondary-container': '#00756A',
+        'dark-on-secondary-container': '#9EF8EA',
+        'dark-tertiary': '#E1C291',
+        'dark-on-tertiary': '#402D09',
+        'dark-tertiary-container': '#332201',
+        'dark-on-tertiary-container': '#FEDEAB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131315',
+        'dark-on-background': '#E4E2E4',
+        'dark-surface': '#131315',
+        'dark-surface-dim': '#131315',
+        'dark-surface-bright': '#39393B',
+        'dark-surface-container-lowest': '#0E0E10',
+        'dark-surface-container-low': '#1B1B1D',
+        'dark-surface-container': '#1F1F21',
+        'dark-surface-container-high': '#2A2A2C',
+        'dark-surface-container-highest': '#343537',
+        'dark-on-surface': '#E4E2E4',
+        'dark-surface-variant': '#44474D',
+        'dark-on-surface-variant': '#C5C6CE',
+        'dark-outline': '#8F9098',
+        'dark-outline-variant': '#44474D',
+        'dark-inverse-surface': '#E4E2E4',
+        'dark-inverse-on-surface': '#303032',
+        'dark-inverse-primary': '#515F7A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '12px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; letter-spacing: -0.003em; }
+    h1,h2,h3,h4 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    a, button, input, select, textarea, article {
+      transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+      transition-duration: 220ms; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    button:not(:disabled):hover, a.rounded-full:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgba(2,16,39,.25); }
+    button:not(:disabled):active, a.rounded-full:active { transform: translateY(0) scale(.98); box-shadow: none; }
+    article:hover { box-shadow: 0 14px 32px -14px rgba(2,16,39,.22); }
+    :focus-visible { outline: 2px solid #0B3D2E; outline-offset: 2px; }
+    ::selection { background: #E8D5A3; color: #0B3D2E; }
+    /* ---- visual polish ---- */
+    header.sticky { background: #0B3D2E; backdrop-filter: blur(10px); box-shadow: 0 4px 24px -8px rgba(6,38,29,.45); }
+    .hero-zoom { animation: heroIn 1.6s cubic-bezier(0.2,0,0,1) both; }
+    @keyframes heroIn { from { transform: scale(1.08); } to { transform: scale(1); } }
+    h1 { font-weight: 800; letter-spacing: -0.02em; }
+    h2 { letter-spacing: -0.01em; }
+    h2::after { content:""; display:block; width:32px; height:3px; margin-top:8px; border-radius:2px; background:linear-gradient(90deg,#C9A24B,#E8D5A3); }
+    .overflow-hidden > img { transition: transform 700ms cubic-bezier(0.2,0,0,1); }
+    .overflow-hidden:hover > img { transform: scale(1.05); }
+    input:focus { box-shadow: 0 0 0 4px rgba(11,61,46,.14); }
+    aside.bg-light-surface-container-low { background: linear-gradient(160deg,#F5F3F5,#EAF2EC); border: 1px solid rgba(11,61,46,.12); box-shadow: 0 10px 30px -16px rgba(6,38,29,.3); }
+    .rounded-lg { border-radius: 18px; }
+    .room-mode .list-view { display: none !important; }
+    .room-mode main { border-top: 0; }
+    #room-view .thumb { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; border: 2px solid transparent; opacity: .75; }
+    #room-view .thumb.on { border-color: #0B3D2E; opacity: 1; }
+    #room-view .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .checkout-mode [data-remove] { display: none; }
+    .done-mode #summary-aside { display: none; }
+    #rv-main { cursor: zoom-in; }
+    .hero-box > .bg-gradient-to-t { pointer-events: none; }
+    .bh-lb { border: 0; padding: 0; background: transparent; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .bh-lb::backdrop { background: rgba(0,0,0,.92); }
+    .bh-lb img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: 8px; user-select: none; }
+    .bh-lb-btn { position: absolute; width: 44px; height: 44px; border-radius: 9999px; background: rgba(255,255,255,.16); color: #fff; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px); }
+    .bh-lb-btn:hover { background: rgba(255,255,255,.3); }
+    .bh-lb-btn.l { left: 16px; top: 50%; margin-top: -22px; } .bh-lb-btn.r { right: 16px; top: 50%; margin-top: -22px; } .bh-lb-btn.x { right: 16px; top: 16px; }
+    .bh-lb-n { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; color: #fff; font-size: 13px; font-weight: 600; }
+    /* ---- dialog + toast ---- */
+    .bh-dialog { border: 0; border-radius: 20px; padding: 0; width: min(560px, calc(100% - 24px)); max-height: 88vh; color: #1B1B1D; box-shadow: 0 30px 80px -20px rgba(2,16,39,.5); animation: riseIn .3s cubic-bezier(0.2,0,0,1); }
+    .bh-dialog::backdrop { background: rgba(2,16,39,.55); backdrop-filter: blur(3px); }
+    .bh-dlg-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .bh-field { width: 100%; padding: 10px 12px; border: 1px solid #C5C6CE; border-radius: 10px; background: #FBF8FB; font: inherit; }
+    .bh-btn { height: 44px; border-radius: 9999px; background: #0B3D2E; color: #fff; font-weight: 600; padding: 0 20px; }
+    .bh-btn.ghost { background: #EFEDEF; color: #1B1B1D; }
+    .bh-toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 100; background: #303032; color: #F2F0F2; padding: 10px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); max-width: calc(100% - 32px); text-align: center; animation: riseIn .25s both; }
+    /* ---- mobile ---- */
+    @media (max-width: 767px) {
+      body { padding-bottom: 84px; }
+      html, body { overflow-x: clip; max-width: 100%; overscroll-behavior-x: none; }
+      body { touch-action: pan-y pinch-zoom; }
+      .hero-box nav { touch-action: pan-x pan-y; }
+      .flex.items-end.justify-between > :first-child, .flex.items-center.justify-between > :first-child { min-width: 0; }
+      a.rounded-full, button.rounded-full, header a, .hero-box nav a { white-space: nowrap; flex-shrink: 0; }
+      h2.text-headline-lg { font-size: 19px; line-height: 24px; }
+      h2.text-headline-md { font-size: 18px; line-height: 24px; }
+      h2 { text-wrap: pretty; min-width: 0; }
+      a.rounded-full.h-9 { height: 34px; padding-left: 12px; padding-right: 12px; font-size: 12px; }
+      .flex.items-end.justify-between, .flex.items-center.justify-between { gap: 10px; }
+      .px-gutter-xl { padding-left: 16px !important; padding-right: 16px !important; }
+      .bh-dialog { margin: auto 0 0; width: 100%; max-width: 100%; border-radius: 20px 20px 0 0; }
+      header.sticky .h-16 { height: 56px; gap: 8px; }
+      header.sticky nav { gap: 14px; }
+      header.sticky nav a[href="#phong"], header.sticky nav a[href^="tel"] span:last-child { display: none; }
+      header.sticky a[href="#"] span:last-child { font-size: 14px; }
+      .hero-box { height: 340px; }
+      .hero-box > div.absolute.inset-x-0 { flex-direction: column-reverse; align-items: flex-start; gap: 10px; padding-bottom: 56px; }
+      .hero-box nav { overflow-x: auto; max-width: 100%; white-space: nowrap; gap: 16px; scrollbar-width: none; }
+      .hero-box nav::-webkit-scrollbar { display: none; }
+      h1 { font-size: 28px; line-height: 34px; }
+      .grid-cols-12 > * { grid-column: 1 / -1 !important; }
+      #search-form { grid-template-columns: 1fr 1fr !important; gap: 4px; }
+      #search-form > * { grid-column: span 1 !important; padding: 4px 6px; }
+      #search-form > :nth-child(5) { grid-column: 1 / -1 !important; }
+      #search-form input { font-size: 14px; }
+      .col-span-8.h-80 { height: 230px !important; }
+      .col-span-4.grid.grid-rows-2 { grid-template-rows: none !important; grid-template-columns: 1fr 1fr; height: 120px !important; }
+      ul.grid-cols-3 { grid-template-columns: 1fr 1fr !important; }
+      .grid-cols-3, .grid-cols-4 { grid-template-columns: 1fr !important; }
+      footer .grid-cols-4 { grid-template-columns: 1fr 1fr !important; }
+      footer .justify-between { flex-direction: column; align-items: flex-start; }
+      #phong > div:first-child { flex-direction: column; align-items: stretch; }
+      #phong > div:first-child > div:last-child { flex-wrap: wrap; }
+      [role="tablist"] { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+      [role="tablist"] button { white-space: nowrap; }
+      .grid-cols-12.bg-light-primary { display: none !important; }
+      #room-list article { display: block !important; }
+      #room-list article [class*="border-r"] { border-right: 0 !important; }
+      #room-list article > .col-span-5 { border-bottom: 1px solid #C5C6CE; }
+      [data-rate-type] { display: grid !important; grid-template-columns: 1fr minmax(112px, 38%) !important; }
+      [data-rate-type] > :nth-child(1) { grid-column: 2; grid-row: 1; }
+      [data-rate-type] > :nth-child(2) { grid-column: 1; grid-row: 1 / span 2; }
+      [data-rate-type] > :nth-child(3) { grid-column: 2; grid-row: 2; padding-top: 0; }
+      [data-rate-type] > * { height: auto !important; }
+      /* summary -> bottom bar / sheet */
+      #summary-aside { position: fixed !important; left: 0; right: 0; bottom: 0; top: auto !important; z-index: 40; }
+      #summary-aside > div { border-radius: 20px 20px 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); flex-direction: row; align-items: center; gap: 12px; box-shadow: 0 -10px 30px -10px rgba(6,38,29,.45); position: relative; max-height: 75vh; overflow-y: auto; }
+      #summary-aside > div::before { content: ""; position: absolute; top: 5px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(255,255,255,.4); }
+      #summary-aside > div > :nth-child(1), #summary-aside > div > :nth-child(2), #summary-rooms { display: none; }
+      #summary-aside > div > :last-child { flex: 1; flex-direction: row; align-items: center; gap: 12px; }
+      #summary-aside #summary-hint { flex: 1; font-size: 12px; }
+      #summary-aside #continue-btn { width: auto; flex: none; padding: 0 22px; height: 40px; }
+      #summary-total-row { flex-direction: column; align-items: flex-start !important; border: 0 !important; padding: 0 !important; }
+      #summary-total-price { font-size: 17px; line-height: 22px; }
+      #summary-aside.bh-open > div { flex-wrap: wrap; padding-top: 22px; }
+      #summary-aside.bh-open > div > :nth-child(1), #summary-aside.bh-open > div > :nth-child(2), #summary-aside.bh-open #summary-rooms { display: flex; flex-basis: 100%; }
+    }
+    @keyframes riseIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform:none; } }
+    section > * { animation: riseIn .6s cubic-bezier(0.2,0,0,1) both; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Storefront Header -->
+    <header class="sticky top-0 z-30 bg-light-secondary text-light-on-secondary border-b border-light-on-secondary/15">
+      <div class="max-w-6xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-secondary">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-on-secondary/15 text-light-on-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">villa</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-secondary">Joi Boutique Seaview</span>
+        </a>
+
+        <nav aria-label="Điều hướng đặt phòng" class="flex items-center gap-gutter-lg">
+          <a href="#phong" class="px-gutter-md py-gutter-xs rounded-full bg-light-on-secondary/15 text-light-on-secondary font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-secondary/25">
+            <span data-design-text-token="label-lg">Đặt phòng</span>
+          </a>
+          <a href="#tracuu" id="lookup-link" class="text-light-on-secondary/90 hover:text-light-on-secondary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Tra cứu đặt phòng</span>
+          </a>
+          <a href="tel:0763461843" class="inline-flex items-center gap-gutter-xs text-light-on-secondary font-mono text-label-lg tabular-nums transition-opacity duration-state-change hover:opacity-85">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">0763461843</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Banner + Anchored Search Bar -->
+    <section class="list-view relative bg-light-primary overflow-hidden">
+      <div class="hero-box relative h-[440px] w-full overflow-hidden">
+        <img src="bookingengine-images/hero_joi_seaview.jpg" alt="Toàn cảnh khách sạn Joi Boutique Seaview phong cách Santorini tại Vũng Tàu" class="w-full h-full object-cover hero-zoom" data-stitch-original-src="hero_joi_seaview">
+        <div class="absolute inset-0 bg-gradient-to-t from-light-primary/90 via-light-primary/30 to-light-primary/20"></div>
+
+        <div class="absolute inset-x-0 bottom-0 max-w-6xl mx-auto px-gutter-xl pb-16 flex items-end justify-between gap-gutter-lg">
+          <nav aria-label="Mục trong trang" class="flex items-center gap-gutter-lg">
+            <a href="#mota" class="font-label text-label-md text-light-on-primary/90 hover:text-light-on-primary uppercase tracking-wider">Mô tả</a>
+            <a href="#tiennghi" class="font-label text-label-md text-light-on-primary/90 hover:text-light-on-primary uppercase tracking-wider">Tiện nghi</a>
+            <a href="#vitri" class="font-label text-label-md text-light-on-primary/90 hover:text-light-on-primary uppercase tracking-wider">Vị trí</a>
+            <a href="#chinhsach" class="font-label text-label-md text-light-on-primary/90 hover:text-light-on-primary uppercase tracking-wider">Chính sách</a>
+            <a href="#phong" class="font-label text-label-md text-light-on-primary/90 hover:text-light-on-primary uppercase tracking-wider">Chọn phòng</a>
+          </nav>
+
+          <div class="flex items-baseline gap-gutter-xs text-light-on-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-primary/80">Từ</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">900.000đ</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary/80">/ ngày</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Bar Strip -->
+      <div class="relative z-10 -mt-12 pb-gutter-lg">
+        <div class="max-w-6xl mx-auto px-gutter-xl">
+          <form id="search-form" class="bg-light-surface-container-lowest/95 backdrop-blur border border-light-outline-variant/60 rounded-xl p-gutter-md grid grid-cols-12 items-end gap-gutter-sm shadow-[0_24px_48px_-16px_rgba(2,16,39,.35)]">
+            <div class="col-span-3 flex flex-col gap-gutter-xs px-gutter-sm py-gutter-xs">
+              <label for="checkin-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ngày đến</label>
+              <input id="checkin-input" type="date" value="2026-12-19" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+            </div>
+
+            <div class="col-span-3 flex flex-col gap-gutter-xs px-gutter-sm py-gutter-xs">
+              <label for="checkout-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ngày đi</label>
+              <input id="checkout-input" type="date" value="2026-12-20" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+            </div>
+
+            <div class="col-span-2 flex flex-col gap-gutter-xs px-gutter-sm py-gutter-xs">
+              <label for="adults-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Người lớn</label>
+              <input id="adults-input" type="number" min="1" value="2" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+            </div>
+
+            <div class="col-span-2 flex flex-col gap-gutter-xs px-gutter-sm py-gutter-xs">
+              <label for="children-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Trẻ em</label>
+              <input id="children-input" type="number" min="0" value="0" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+            </div>
+
+            <div class="col-span-2 p-gutter-xs">
+              <button type="submit" id="search-btn" class="w-full h-10 px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg">Tìm phòng</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Property Overview (Full Width before Hạng phòng) -->
+    <section class="list-view max-w-6xl w-full mx-auto px-gutter-xl pt-section pb-gutter-xl flex flex-col gap-section">
+
+      <!-- Property Identity & Full-Width Photo Gallery -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface">Joi Boutique Seaview</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            86 Hạ Long Vũng Tàu Hồ Chí Minh, Phường Vũng Tàu, Bà Rịa - Vũng Tàu, Việt Nam
+          </p>
+          <div class="flex items-center gap-gutter-md pt-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs text-light-secondary font-label text-label-lg tabular-nums">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">0763461843</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-2xs rounded-full bg-status-success-container text-on-status-success-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">Giá trực tiếp tốt nhất</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-sm">
+          <div class="col-span-8 rounded-lg overflow-hidden border border-light-outline-variant h-80">
+            <img src="bookingengine-images/hero_joi_seaview.jpg" alt="Mặt tiền Joi Boutique Seaview" class="w-full h-full object-cover" data-stitch-original-src="hero_joi_seaview">
+          </div>
+          <div class="col-span-4 grid grid-rows-2 gap-gutter-sm h-80">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant">
+              <img src="bookingengine-images/room_deluxe_seaview.jpg" alt="Phòng Deluxe hướng biển" class="w-full h-full object-cover" data-stitch-original-src="room_deluxe_seaview">
+            </div>
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant">
+              <img src="bookingengine-images/room_apartment_2br.jpg" alt="Căn hộ 2 phòng ngủ hướng biển" class="w-full h-full object-cover" data-stitch-original-src="room_apartment_2br">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mô tả (Left 8 cols) + Điểm nổi bật của chỗ nghỉ (Right 4 cols) -->
+      <div class="grid grid-cols-12 items-start gap-gutter-xl pt-gutter-lg border-t border-light-outline-variant">
+        <section id="mota" class="col-span-8 flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Mô tả</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">
+              Giá tốt nhất đang chờ bạn ngay tại trang web này
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Joi Boutique Seaview — Nghỉ dưỡng cao cấp giữa trung tâm Vũng Tàu, chỉ 1 phút đi bộ đến bãi biển và thuận tiện di chuyển đến các điểm tham quan ven biển.
+            </p>
+            <div id="desc-extra" hidden class="flex flex-col gap-gutter-xs pt-gutter-xs text-light-on-surface-variant">
+              <p data-design-text-token="body-md" class="font-body text-body-md">• Nằm ngay mặt tiền đường Hạ Long, tầm nhìn hướng biển thoáng đãng.</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md">• Phù hợp cho cặp đôi, gia đình nhỏ và nhóm bạn tìm kiếm không gian boutique tinh tế.</p>
+            </div>
+            <div>
+              <button type="button" id="toggle-desc" class="font-label text-label-md text-light-secondary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                <span data-design-text-token="label-md">Xem thêm</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="col-span-4 bg-light-surface-container-low rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Điểm nổi bật của chỗ nghỉ</h3>
+          <ul class="flex flex-col gap-gutter-sm text-light-on-surface">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">beach_access</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Mặt tiền đường Hạ Long, 1 phút đi bộ ra bãi biển</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">verified</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Giá trực tiếp tốt nhất, xác nhận đặt phòng tức thì</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Lễ tân hỗ trợ 24/7 và dịch vụ phòng chu đáo</span>
+            </li>
+          </ul>
+          <a href="#phong" class="w-full h-9 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change hover:bg-light-primary">
+            <span data-design-text-token="label-md">Xem phòng trống</span>
+          </a>
+        </aside>
+      </div>
+
+      <!-- Tiện nghi nổi bật (Full Width below Mô tả) -->
+      <section id="tiennghi-noibat" class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tiện nghi nổi bật</h2>
+          <a href="#tiennghi" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary hover:underline">
+            <span data-design-text-token="label-md">Xem tất cả tiện nghi</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+          </a>
+        </div>
+        <ul class="grid grid-cols-3 gap-y-gutter-md gap-x-gutter-lg text-light-on-surface">
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Lễ tân 24 giờ</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">beach_access</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Mặt tiền biển</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">pool</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Hồ bơi trong nhà</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">ac_unit</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Điều hòa</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">smoke_free</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Phòng không hút thuốc</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">room_service</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Dịch vụ phòng</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Vị trí (Full Width below Tiện nghi nổi bật) -->
+      <section id="vitri" class="flex flex-col gap-gutter-sm pt-gutter-lg border-t border-light-outline-variant">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Vị trí</h2>
+        <div class="flex items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+              86 Hạ Long Vũng Tàu Hồ Chí Minh, Phường Vũng Tàu, Bà Rịa - Vũng Tàu, Việt Nam
+            </span>
+          </div>
+          <a href="#vitri" class="shrink-0 inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary hover:underline">
+            <span data-design-text-token="label-md">Xem trên bản đồ</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Chính sách nổi bật (Full Width below Vị trí) -->
+      <section id="chinhsach-noibat" class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Chính sách nổi bật</h2>
+          <a href="#chinhsach" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary hover:underline">
+            <span data-design-text-token="label-md">Xem chi tiết chính sách</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-lg">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" aria-hidden="true">schedule</span>
+            <div class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Nhận &amp; trả phòng</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">14:00 nhận · 12:00 trả</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" aria-hidden="true">event_available</span>
+            <div class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Hoàn hủy linh hoạt</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hoàn tiền trong 14 ngày</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" aria-hidden="true">badge</span>
+            <div class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Giấy tờ tùy thân</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CCCD / VNeID / Hộ chiếu</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- Main 2-Column Room Selection + Sticky Booking Summary (Scoped to Hạng phòng) -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-xl py-section border-t border-light-outline-variant grid grid-cols-12 items-start gap-gutter-xl">
+
+      <!-- Left Room Table Column (8 cols) -->
+      <div id="room-view" hidden class="col-span-8 flex flex-col gap-gutter-xl min-w-0"></div>
+      <div class="list-view col-span-8 flex flex-col">
+
+        <!-- Hạng phòng (Comparison Table) -->
+        <section id="phong" class="flex flex-col gap-gutter-md">
+          <div class="flex items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Phòng trống</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-stay>19/12/2026 → 20/12/2026 · 1 đêm</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" id="filter-free-cancel" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm transition-colors duration-state-change hover:border-light-secondary">
+                <span data-design-text-token="label-sm">Miễn phí hủy</span>
+              </button>
+
+              <!-- Sort Pills -->
+              <div role="tablist" aria-label="Sắp xếp phòng" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container">
+                <button type="button" data-sort="default" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm transition-colors duration-state-change">Mặc định</button>
+                <button type="button" data-sort="asc" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Giá thấp → cao</button>
+                <button type="button" data-sort="desc" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Giá cao → thấp</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Room Comparison Table -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+            <!-- Table Header -->
+            <div class="grid grid-cols-12 bg-light-primary text-light-on-primary">
+              <div class="col-span-5 px-gutter-md py-gutter-sm border-r border-light-on-primary/15">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Loại chỗ nghỉ</span>
+              </div>
+              <div class="col-span-2 px-gutter-md py-gutter-sm border-r border-light-on-primary/15">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Giá hôm nay</span>
+              </div>
+              <div class="col-span-3 px-gutter-md py-gutter-sm border-r border-light-on-primary/15">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Các lựa chọn</span>
+              </div>
+              <div class="col-span-2 px-gutter-md py-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Chọn phòng</span>
+              </div>
+            </div>
+
+            <!-- Room Rows Container -->
+            <div id="room-list" class="flex flex-col">
+
+              <!-- 1. Standard No View -->
+              <article data-price="900000" data-order="1" class="grid grid-cols-12 items-stretch border-t border-light-outline-variant">
+                <div class="col-span-5 p-gutter-md border-r border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <img src="bookingengine-images/room_standard.jpg" alt="Standard No View" class="w-full h-36 object-cover rounded-sm mb-gutter-xs" data-stitch-original-src="room_standard">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-secondary">Standard No View</h3>
+                    <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-error">
+                      <span class="w-2 h-2 rounded-full bg-light-error inline-block" aria-hidden="true"></span>
+                      <span>Chỉ còn 4 phòng</span>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-2xs pt-gutter-xs text-light-on-surface">
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">group</span><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Tối đa 3 khách</span></span>
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">bed</span><span data-design-text-token="body-sm" class="font-body text-body-sm">1 giường queen</span></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">square_foot</span><span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">15 m²</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">ac_unit</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Điều hòa</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">water_drop</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Nước đóng chai</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">checkroom</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Giá treo đồ</span></span>
+                    </div>
+                  </div>
+                  <div>
+                    <button type="button" data-detail class="font-label text-label-sm text-light-secondary hover:underline">Chi tiết phòng &gt;</button>
+                  </div>
+                </div>
+
+                <div class="col-span-7 flex flex-col">
+                  <!-- Rate: Tiết kiệm -->
+                  <div data-rate-type="saver" class="grid grid-cols-7 items-start border-b border-light-outline-variant flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant line-through tabular-nums">1.050.000đ</span>
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">900.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                      <span data-design-text-token="label-sm" class="self-start px-gutter-xs py-gutter-2xs rounded-xs bg-status-success-container text-on-status-success-container font-label text-label-sm">Tiết kiệm 15%</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Tiết kiệm</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface"><span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">cancel</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Không hoàn tiền</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">payments</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán trước khi đến</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng Standard No View gói Tiết kiệm" data-room-select data-room-name="Standard No View (Tiết kiệm)" data-room-price="900000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                      </select>
+                    </div>
+                  </div>
+                  <!-- Rate: Linh động -->
+                  <div data-rate-type="flexible" class="grid grid-cols-7 items-start flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">1.050.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Linh động</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Hủy miễn phí trước 18:00, 19/12</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán tại chỗ nghỉ</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng Standard No View gói Linh động" data-room-select data-room-name="Standard No View (Linh động)" data-room-price="1050000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2. Superior Double -->
+              <article data-price="1250000" data-order="2" class="grid grid-cols-12 items-stretch border-t border-light-outline-variant">
+                <div class="col-span-5 p-gutter-md border-r border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <img src="bookingengine-images/room_superior_double.jpg" alt="Superior Double" class="w-full h-36 object-cover rounded-sm mb-gutter-xs" data-stitch-original-src="room_superior_double">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-secondary">Superior Double</h3>
+                    <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-error">
+                      <span class="w-2 h-2 rounded-full bg-light-error inline-block" aria-hidden="true"></span>
+                      <span>Chỉ còn 4 phòng</span>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-2xs pt-gutter-xs text-light-on-surface">
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">group</span><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Tối đa 3 khách</span></span>
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">bed</span><span data-design-text-token="body-sm" class="font-body text-body-sm">1 giường queen</span></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">square_foot</span><span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">18 m²</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">ac_unit</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Điều hòa</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">water_drop</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Nước đóng chai</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">tv</span><span data-design-text-token="label-sm" class="font-label text-label-sm">TV màn hình phẳng</span></span>
+                    </div>
+                  </div>
+                  <div>
+                    <button type="button" data-detail class="font-label text-label-sm text-light-secondary hover:underline">Chi tiết phòng &gt;</button>
+                  </div>
+                </div>
+
+                <div class="col-span-7 flex flex-col">
+                  <div data-rate-type="saver" class="grid grid-cols-7 items-start border-b border-light-outline-variant flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant line-through tabular-nums">1.400.000đ</span>
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">1.250.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                      <span data-design-text-token="label-sm" class="self-start px-gutter-xs py-gutter-2xs rounded-xs bg-status-success-container text-on-status-success-container font-label text-label-sm">Tiết kiệm 11%</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Tiết kiệm</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface"><span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">cancel</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Không hoàn tiền</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">payments</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán trước khi đến</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng Superior Double gói Tiết kiệm" data-room-select data-room-name="Superior Double (Tiết kiệm)" data-room-price="1250000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div data-rate-type="flexible" class="grid grid-cols-7 items-start flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">1.400.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Linh động</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Hủy miễn phí trước 18:00, 19/12</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán tại chỗ nghỉ</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng Superior Double gói Linh động" data-room-select data-room-name="Superior Double (Linh động)" data-room-price="1400000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 3. Superior Large Window -->
+              <article data-price="1250000" data-order="3" class="grid grid-cols-12 items-stretch border-t border-light-outline-variant">
+                <div class="col-span-5 p-gutter-md border-r border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <img src="bookingengine-images/room_superior_window.jpg" alt="Superior Large Window" class="w-full h-36 object-cover rounded-sm mb-gutter-xs" data-stitch-original-src="room_superior_window">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-secondary">Superior Large Window</h3>
+                    <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-error">
+                      <span class="w-2 h-2 rounded-full bg-light-error inline-block" aria-hidden="true"></span>
+                      <span>Chỉ còn 4 phòng</span>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-2xs pt-gutter-xs text-light-on-surface">
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">group</span><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Tối đa 3 khách</span></span>
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">bed</span><span data-design-text-token="body-sm" class="font-body text-body-sm">1 giường queen</span></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">square_foot</span><span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">15 m²</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">coffee_maker</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Ấm đun nước</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">bedtime</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Gối không lông vũ</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">tv</span><span data-design-text-token="label-sm" class="font-label text-label-sm">TV</span></span>
+                    </div>
+                  </div>
+                  <div>
+                    <button type="button" data-detail class="font-label text-label-sm text-light-secondary hover:underline">Chi tiết phòng &gt;</button>
+                  </div>
+                </div>
+
+                <div class="col-span-7 flex flex-col">
+                  <div data-rate-type="saver" class="grid grid-cols-7 items-start border-b border-light-outline-variant flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant line-through tabular-nums">1.400.000đ</span>
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">1.250.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                      <span data-design-text-token="label-sm" class="self-start px-gutter-xs py-gutter-2xs rounded-xs bg-status-success-container text-on-status-success-container font-label text-label-sm">Tiết kiệm 11%</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Tiết kiệm</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface"><span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">cancel</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Không hoàn tiền</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">payments</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán trước khi đến</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng Superior Large Window gói Tiết kiệm" data-room-select data-room-name="Superior Large Window (Tiết kiệm)" data-room-price="1250000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div data-rate-type="flexible" class="grid grid-cols-7 items-start flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">1.400.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Linh động</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Hủy miễn phí trước 18:00, 19/12</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán tại chỗ nghỉ</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng Superior Large Window gói Linh động" data-room-select data-room-name="Superior Large Window (Linh động)" data-room-price="1400000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 4. Deluxe Sea View -->
+              <article data-price="1750000" data-order="4" class="grid grid-cols-12 items-stretch border-t border-light-outline-variant">
+                <div class="col-span-5 p-gutter-md border-r border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <img src="bookingengine-images/room_deluxe_seaview.jpg" alt="Deluxe Sea View" class="w-full h-36 object-cover rounded-sm mb-gutter-xs" data-stitch-original-src="room_deluxe_seaview">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-secondary">Deluxe Sea View</h3>
+                    <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-error">
+                      <span class="w-2 h-2 rounded-full bg-light-error inline-block" aria-hidden="true"></span>
+                      <span>Chỉ còn 1 phòng</span>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-2xs pt-gutter-xs text-light-on-surface">
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">group</span><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Tối đa 3 khách</span></span>
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">bed</span><span data-design-text-token="body-sm" class="font-body text-body-sm">1 giường queen</span></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">square_foot</span><span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">15 m²</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">ac_unit</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Điều hòa</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">water_drop</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Nước đóng chai</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">tv</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Truyền hình cáp</span></span>
+                    </div>
+                  </div>
+                  <div>
+                    <button type="button" data-detail class="font-label text-label-sm text-light-secondary hover:underline">Chi tiết phòng &gt;</button>
+                  </div>
+                </div>
+
+                <div class="col-span-7 flex flex-col">
+                  <div data-rate-type="saver" class="grid grid-cols-7 items-start border-b border-light-outline-variant flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant line-through tabular-nums">1.950.000đ</span>
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">1.750.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                      <span data-design-text-token="label-sm" class="self-start px-gutter-xs py-gutter-2xs rounded-xs bg-status-success-container text-on-status-success-container font-label text-label-sm">Tiết kiệm 10%</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Tiết kiệm</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface"><span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">cancel</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Không hoàn tiền</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">payments</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán trước khi đến</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng Deluxe Sea View gói Tiết kiệm" data-room-select data-room-name="Deluxe Sea View (Tiết kiệm)" data-room-price="1750000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div data-rate-type="flexible" class="grid grid-cols-7 items-start flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">1.950.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Linh động</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Hủy miễn phí trước 18:00, 19/12</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán tại chỗ nghỉ</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng Deluxe Sea View gói Linh động" data-room-select data-room-name="Deluxe Sea View (Linh động)" data-room-price="1950000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 5. Connecting Room -->
+              <article data-price="2700000" data-order="5" class="grid grid-cols-12 items-stretch border-t border-light-outline-variant">
+                <div class="col-span-5 p-gutter-md border-r border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <img src="bookingengine-images/room_connecting.jpg" alt="Connecting Room" class="w-full h-36 object-cover rounded-sm mb-gutter-xs" data-stitch-original-src="room_connecting">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-secondary">Connecting Room</h3>
+                    <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-error">
+                      <span class="w-2 h-2 rounded-full bg-light-error inline-block" aria-hidden="true"></span>
+                      <span>Chỉ còn 1 phòng</span>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-2xs pt-gutter-xs text-light-on-surface">
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">group</span><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Tối đa 6 khách</span></span>
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">bed</span><span data-design-text-token="body-sm" class="font-body text-body-sm">2 giường queen</span></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">square_foot</span><span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">30 m²</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">ac_unit</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Điều hòa</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">water_drop</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Nước đóng chai</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">coffee_maker</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Ấm đun nước</span></span>
+                    </div>
+                  </div>
+                  <div>
+                    <button type="button" data-detail class="font-label text-label-sm text-light-secondary hover:underline">Chi tiết phòng &gt;</button>
+                  </div>
+                </div>
+
+                <div class="col-span-7 flex flex-col">
+                  <div data-rate-type="saver" class="grid grid-cols-7 items-start border-b border-light-outline-variant flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant line-through tabular-nums">2.950.000đ</span>
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">2.700.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                      <span data-design-text-token="label-sm" class="self-start px-gutter-xs py-gutter-2xs rounded-xs bg-status-success-container text-on-status-success-container font-label text-label-sm">Tiết kiệm 8%</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Tiết kiệm</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface"><span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">cancel</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Không hoàn tiền</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">payments</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán trước khi đến</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng Connecting Room gói Tiết kiệm" data-room-select data-room-name="Connecting Room (Tiết kiệm)" data-room-price="2700000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div data-rate-type="flexible" class="grid grid-cols-7 items-start flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">2.950.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Linh động</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Hủy miễn phí trước 18:00, 19/12</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán tại chỗ nghỉ</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng Connecting Room gói Linh động" data-room-select data-room-name="Connecting Room (Linh động)" data-room-price="2950000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 6. 2 Bedroom Sea View Apartment -->
+              <article data-price="3600000" data-order="6" class="grid grid-cols-12 items-stretch border-t border-light-outline-variant">
+                <div class="col-span-5 p-gutter-md border-r border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <img src="bookingengine-images/room_apartment_2br.jpg" alt="2 Bedroom Sea View Apartment" class="w-full h-36 object-cover rounded-sm mb-gutter-xs" data-stitch-original-src="room_apartment_2br">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-secondary">2 Bedroom Sea View Apartment</h3>
+                    <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-error">
+                      <span class="w-2 h-2 rounded-full bg-light-error inline-block" aria-hidden="true"></span>
+                      <span>Chỉ còn 1 phòng</span>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-2xs pt-gutter-xs text-light-on-surface">
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">group</span><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Tối đa 6 khách</span></span>
+                      <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">bed</span><span data-design-text-token="body-sm" class="font-body text-body-sm">2 giường queen</span></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">square_foot</span><span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">60 m²</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">ac_unit</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Điều hòa</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">water_drop</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Nước đóng chai</span></span>
+                      <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs border border-light-outline-variant"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">tv</span><span data-design-text-token="label-sm" class="font-label text-label-sm">TV màn hình phẳng</span></span>
+                    </div>
+                  </div>
+                  <div>
+                    <button type="button" data-detail class="font-label text-label-sm text-light-secondary hover:underline">Chi tiết phòng &gt;</button>
+                  </div>
+                </div>
+
+                <div class="col-span-7 flex flex-col">
+                  <div data-rate-type="saver" class="grid grid-cols-7 items-start border-b border-light-outline-variant flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant line-through tabular-nums">3.950.000đ</span>
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">3.600.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                      <span data-design-text-token="label-sm" class="self-start px-gutter-xs py-gutter-2xs rounded-xs bg-status-success-container text-on-status-success-container font-label text-label-sm">Tiết kiệm 9%</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Tiết kiệm</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface"><span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">cancel</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Không hoàn tiền</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">payments</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán trước khi đến</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng 2 Bedroom Sea View Apartment gói Tiết kiệm" data-room-select data-room-name="2 Bedroom Sea View Apartment (Tiết kiệm)" data-room-price="3600000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div data-rate-type="flexible" class="grid grid-cols-7 items-start flex-1">
+                    <div class="col-span-2 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-2xs">
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">3.950.000đ</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã bao gồm thuế và phí</span>
+                    </div>
+                    <div class="col-span-3 p-gutter-md border-r border-light-outline-variant h-full flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Linh động</span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Hủy miễn phí trước 18:00, 19/12</span></span>
+                      <span class="inline-flex items-start gap-gutter-xs text-status-success"><span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thanh toán tại chỗ nghỉ</span></span>
+                    </div>
+                    <div class="col-span-2 p-gutter-md h-full">
+                      <select aria-label="Chọn số lượng 2 Bedroom Sea View Apartment gói Linh động" data-room-select data-room-name="2 Bedroom Sea View Apartment (Linh động)" data-room-price="3950000" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-body-sm tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Sticky Booking Summary Card (4 cols) -->
+      <aside id="summary-aside" class="col-span-4 sticky top-20">
+        <div class="bg-light-secondary text-light-on-secondary rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-on-secondary/20">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-secondary">Đơn đặt phòng</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary/85">Joi Boutique Seaview</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-on-secondary/20">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-secondary tabular-nums" data-stay>19/12/2026 → 20/12/2026 · 1 đêm</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary/85">Nhận phòng từ 14:00 · Trả phòng trước 12:00</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary" data-guests>2 người lớn</span>
+          </div>
+
+          <!-- Selected Rooms Container -->
+          <div id="summary-rooms" class="flex flex-col gap-gutter-sm min-h-12">
+            <p id="summary-empty" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary/80">
+              Chưa chọn phòng nào.
+            </p>
+          </div>
+
+          <div id="summary-total-row" hidden class="flex items-center justify-between pt-gutter-sm border-t border-light-on-secondary/20">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-secondary">Tổng cộng</span>
+            <span id="summary-total-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-secondary tabular-nums">0đ</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span id="summary-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary/80">
+              Chọn một phòng trong danh sách bên trái.
+            </span>
+            <button type="button" id="continue-btn" class="w-full h-11 rounded-full bg-light-surface-container-lowest text-light-secondary font-label text-label-lg transition-colors duration-state-change hover:bg-light-secondary-container">
+              <span data-design-text-token="label-lg">Tiếp tục</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- Post-Room Detailed Sections (Full Width) -->
+    <div class="list-view max-w-6xl w-full mx-auto px-gutter-xl pb-section flex flex-col gap-section">
+
+      <!-- Các tiện nghi chi tiết của Joi Boutique Seaview -->
+      <section id="tiennghi" class="flex flex-col gap-gutter-lg pt-gutter-xl border-t border-light-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Các tiện nghi của Joi Boutique Seaview</h2>
+          <a href="#phong" class="h-9 px-gutter-lg rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change hover:bg-light-primary">
+            <span data-design-text-token="label-md">Xem phòng trống</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xl">
+          <!-- Most Popular Row -->
+          <div class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-light-outline-variant">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Các tiện nghi được ưa chuộng nhất</h3>
+            <ul class="flex flex-wrap items-center gap-x-gutter-xl gap-y-gutter-sm text-light-on-surface">
+              <li class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">smoke_free</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Phòng không hút thuốc</span>
+              </li>
+              <li class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">room_service</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Dịch vụ phòng</span>
+              </li>
+              <li class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">beach_access</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Mặt tiền biển</span>
+              </li>
+              <li class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">support_agent</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Lễ tân 24 giờ</span>
+              </li>
+              <li class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">ac_unit</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Điều hòa nhiệt độ</span>
+              </li>
+              <li class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">pool</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Hồ bơi trong nhà</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Detailed 3-Column Checklist Grid -->
+          <div class="grid grid-cols-3 gap-gutter-xl">
+
+            <!-- Column 1 -->
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">bathtub</span>
+                  <h4 data-design-text-token="title-sm" class="font-title text-title-sm">Phòng tắm</h4>
+                </div>
+                <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Phòng tắm riêng</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Vòi sen &amp; bồn tắm</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Đồ vệ sinh cá nhân miễn phí</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Khăn tắm &amp; áo choàng tắm</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Máy sấy tóc</span></li>
+                </ul>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">bed</span>
+                  <h4 data-design-text-token="title-sm" class="font-title text-title-sm">Phòng ngủ &amp; Tiện ích phòng</h4>
+                </div>
+                <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Gối không lông vũ</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Tủ hoặc giá treo quần áo</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Ấm đun nước điện</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Ổ cắm gần giường</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">tv</span>
+                  <h4 data-design-text-token="title-sm" class="font-title text-title-sm">Truyền thông &amp; Công nghệ</h4>
+                </div>
+                <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">TV màn hình phẳng</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Truyền hình cáp</span></li>
+                </ul>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">concierge</span>
+                  <h4 data-design-text-token="title-sm" class="font-title text-title-sm">Ẩm thực &amp; Dịch vụ</h4>
+                </div>
+                <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Nước đóng chai miễn phí</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Dịch vụ phòng</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Lưu giữ hành lý</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Dịch vụ Concierge</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Lễ tân 24 giờ</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">security</span>
+                  <h4 data-design-text-token="title-sm" class="font-title text-title-sm">An toàn &amp; An ninh</h4>
+                </div>
+                <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">An ninh 24 giờ</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Két an toàn</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Camera khu vực chung</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thiết bị báo khói</span></li>
+                </ul>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">info</span>
+                  <h4 data-design-text-token="title-sm" class="font-title text-title-sm">Tổng quát &amp; Ngôn ngữ</h4>
+                </div>
+                <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Thang máy</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Điều hòa toàn khu vực</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Cấm hút thuốc trong khuôn viên</span></li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Tiếng Việt, Tiếng Anh</span></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Chính sách chi tiết -->
+      <section id="chinhsach" class="flex flex-col gap-gutter-lg pt-gutter-xl border-t border-light-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Chính sách của khách sạn</h2>
+          <a href="#phong" class="h-9 px-gutter-lg rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change hover:bg-light-primary">
+            <span data-design-text-token="label-md">Xem phòng trống</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-12 gap-gutter-lg pb-gutter-md border-b border-light-outline-variant items-start">
+            <div class="col-span-3 flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">login</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Nhận phòng</span>
+            </div>
+            <div class="col-span-9 flex flex-col gap-gutter-xs text-light-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">Từ 14:00</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Khách Việt Nam xuất trình CCCD hoặc VNeID; khách nước ngoài xuất trình hộ chiếu bản chính khi nhận phòng.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-lg pb-gutter-md border-b border-light-outline-variant items-start">
+            <div class="col-span-3 flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">logout</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Trả phòng</span>
+            </div>
+            <div class="col-span-9 flex flex-col gap-gutter-xs text-light-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">Trước 12:00</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-lg pb-gutter-md border-b border-light-outline-variant items-start">
+            <div class="col-span-3 flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">child_care</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Trẻ em &amp; giường phụ</span>
+            </div>
+            <div class="col-span-9 flex flex-col gap-gutter-xs text-light-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Em bé: từ 0 đến 0 tuổi. Trẻ em: đến 5 tuổi.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-lg items-start">
+            <div class="col-span-3 flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">payments</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Thanh toán &amp; Hoàn hủy</span>
+            </div>
+            <div class="col-span-9 flex flex-col gap-gutter-xs text-light-on-surface-variant">
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-sm list-disc pl-gutter-lg">
+                <li>Quý khách cần thanh toán sau khi đặt phòng. Nếu thanh toán chưa thành công, vui lòng liên hệ hotline/Zalo <span class="font-mono tabular-nums">+84 703 823 016</span> để được hỗ trợ.</li>
+                <li>Hoàn tiền dự kiến trong 14 ngày làm việc kể từ khi xác nhận hủy hợp lệ.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quy tắc chung -->
+      <section id="quytac" class="flex flex-col gap-gutter-lg pt-gutter-xl border-t border-light-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-2xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Quy tắc chung</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Joi Boutique Seaview nhận yêu cầu đặc biệt — gửi yêu cầu trong bước kế tiếp!
+            </p>
+          </div>
+          <a href="#phong" class="h-9 px-gutter-lg rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change hover:bg-light-primary shrink-0">
+            <span data-design-text-token="label-md">Xem phòng trống</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-12 gap-gutter-lg pb-gutter-md border-b border-light-outline-variant items-start">
+            <div class="col-span-3 flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">person</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Không giới hạn độ tuổi</span>
+            </div>
+            <div class="col-span-9 text-light-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Không có yêu cầu về độ tuổi khi nhận phòng.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-lg pb-gutter-md border-b border-light-outline-variant items-start">
+            <div class="col-span-3 flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">pets</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Vật nuôi</span>
+            </div>
+            <div class="col-span-9 text-light-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Vật nuôi không được phép.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-lg pb-gutter-md border-b border-light-outline-variant items-start">
+            <div class="col-span-3 flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">celebration</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Tiệc tùng</span>
+            </div>
+            <div class="col-span-9 text-light-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Không cho phép tiệc tùng/sự kiện trong khuôn viên khách sạn.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-lg items-start">
+            <div class="col-span-3 flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">smoke_free</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Hút thuốc</span>
+            </div>
+            <div class="col-span-9 text-light-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cấm hút thuốc trong toàn bộ phòng nghỉ và khu vực chung.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Trust Value Props Strip + Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant mt-auto">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-4 gap-gutter-lg pb-gutter-xl border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary pl-gutter-md">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Giá tốt nhất khi đặt trực tiếp</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Không qua trung gian</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary pl-gutter-md">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Xác nhận tức thì</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mã đặt phòng ngay sau khi đặt</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary pl-gutter-md">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Hủy miễn phí</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Với gói giá có hủy miễn phí</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary pl-gutter-md">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Phòng trống thời gian thực</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Giá và phòng trống luôn mới</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-lg text-light-on-surface-variant">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Joi Boutique Seaview</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">86 Hạ Long Vũng Tàu Hồ Chí Minh, Phường Vũng Tàu, Bà Rịa - Vũng Tàu, Việt Nam</span>
+          <a href="tel:0763461843" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums hover:underline">0763461843</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Toggle description extra
+    const toggleDescBtn = document.getElementById('toggle-desc');
+    const descExtra = document.getElementById('desc-extra');
+    toggleDescBtn?.addEventListener('click', () => {
+      const isHidden = descExtra.hidden;
+      descExtra.hidden = !isHidden;
+      toggleDescBtn.querySelector('span').textContent = isHidden ? 'Thu gọn' : 'Xem thêm';
+    });
+
+    // Sort rooms
+    const roomList = document.getElementById('room-list');
+    const sortButtons = document.querySelectorAll('[data-sort]');
+    sortButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-sort');
+        sortButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.className = active
+            ? 'px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm transition-colors duration-state-change'
+            : 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+        });
+
+        const cards = Array.from(roomList.children);
+        cards.sort((a, b) => {
+          const pa = Number(a.getAttribute('data-price'));
+          const pb = Number(b.getAttribute('data-price'));
+          const oa = Number(a.getAttribute('data-order'));
+          const ob = Number(b.getAttribute('data-order'));
+          if (mode === 'asc') return pa - pb;
+          if (mode === 'desc') return pb - pa;
+          return oa - ob;
+        });
+        cards.forEach((card) => roomList.appendChild(card));
+      });
+    });
+
+    // Interactive room selection -> Summary Card
+    const selectedRooms = new Map();
+    const summaryRoomsEl = document.getElementById('summary-rooms');
+    const summaryEmptyEl = document.getElementById('summary-empty');
+    const summaryHintEl = document.getElementById('summary-hint');
+    const summaryTotalRow = document.getElementById('summary-total-row');
+    const summaryTotalPrice = document.getElementById('summary-total-price');
+
+    let nights = 1;
+    const formatVND =(val) => val.toLocaleString('vi-VN') + 'đ';
+
+    const renderSummary = () => {
+      summaryRoomsEl.querySelectorAll('[data-summary-item]').forEach((el) => el.remove());
+      if (selectedRooms.size === 0) {
+        summaryEmptyEl.hidden = false;
+        summaryHintEl.hidden = false;
+        summaryTotalRow.hidden = true;
+        return;
+      }
+
+      summaryEmptyEl.hidden = true;
+      summaryHintEl.hidden = true;
+      summaryTotalRow.hidden = false;
+
+      let total = 0;
+      selectedRooms.forEach(({ qty, price }, name) => {
+        const lineTotal = qty * price * nights;
+        total += lineTotal;
+        const row = document.createElement('div');
+        row.setAttribute('data-summary-item', name);
+        row.className = 'flex items-center justify-between gap-gutter-sm py-gutter-xs';
+        row.innerHTML = `
+          <span class="font-body text-body-sm text-light-on-secondary">${qty} × ${name}${nights > 1 ? ' · ' + nights + ' đêm' : ''}</span>
+          <span class="inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="font-mono text-mono-sm text-light-on-secondary tabular-nums">${formatVND(lineTotal)}</span>
+            <button type="button" data-remove="${name}" aria-label="Bỏ phòng" class="inline-flex w-6 h-6 items-center justify-center rounded-full bg-light-on-secondary/15"><span class="material-symbols-outlined text-body-sm">close</span></button>
+          </span>
+        `;
+        summaryRoomsEl.appendChild(row);
+      });
+      summaryTotalPrice.textContent = formatVND(total);
+    };
+
+    document.querySelectorAll('[data-room-select]').forEach((select) => {
+      select.addEventListener('change', () => {
+        const name = select.getAttribute('data-room-name');
+        const price = Number(select.getAttribute('data-room-price'));
+        const qty = Number(select.value);
+        if (qty > 0) {
+          selectedRooms.set(name, { qty, price });
+        } else {
+          selectedRooms.delete(name);
+        }
+        renderSummary();
+      });
+    });
+
+    // ================= Interactions =================
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmtDate = (iso) => iso.split('-').reverse().join('/');
+    const toast = (msg) => {
+      document.querySelectorAll('.bh-toast').forEach((t) => t.remove());
+      const t = Object.assign(document.createElement('div'), { className: 'bh-toast', textContent: msg });
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2800);
+    };
+    const dlg = document.createElement('dialog');
+    dlg.className = 'bh-dialog';
+    document.body.appendChild(dlg);
+    const openDlg = (html) => { dlg.innerHTML = '<div class="bh-dlg-body">' + html + '</div>'; if (!dlg.open) dlg.showModal(); };
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+
+    // --- Search (dates / guests) ---
+    const searchForm = document.getElementById('search-form');
+    const inIn = document.getElementById('checkin-input');
+    const inOut = document.getElementById('checkout-input');
+    const inAd = document.getElementById('adults-input');
+    const inCh = document.getElementById('children-input');
+    let stayText = '19/12/2026 → 20/12/2026 · 1 đêm';
+    let guestText = '2 người lớn';
+    let guestCount = 2;
+    const addDay = (iso) => { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + 1); return d.toLocaleDateString('sv-SE'); };
+    inIn.addEventListener('change', () => { if (inIn.value && inOut.value <= inIn.value) inOut.value = addDay(inIn.value); inOut.min = addDay(inIn.value); });
+
+    const noRoom = document.createElement('p');
+    noRoom.hidden = true;
+    noRoom.className = 'p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant';
+    noRoom.textContent = 'Không có phòng phù hợp số khách đã chọn. Hãy thử giảm số khách.';
+    roomList.after(noRoom);
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!inIn.value || !inOut.value) return toast('Vui lòng chọn ngày đến và ngày đi');
+      const n = Math.round((new Date(inOut.value) - new Date(inIn.value)) / 86400000);
+      if (n < 1) return toast('Ngày đi phải sau ngày đến');
+      const adults = Math.max(1, parseInt(inAd.value, 10) || 1);
+      const kids = Math.max(0, parseInt(inCh.value, 10) || 0);
+      nights = n;
+      guestCount = adults + kids;
+      stayText = fmtDate(inIn.value) + ' → ' + fmtDate(inOut.value) + ' · ' + n + ' đêm';
+      guestText = adults + ' người lớn' + (kids ? ', ' + kids + ' trẻ em' : '');
+      document.querySelectorAll('[data-stay]').forEach((el) => { el.textContent = stayText; });
+      document.querySelectorAll('[data-guests]').forEach((el) => { el.textContent = guestText; });
+
+      let shown = 0;
+      roomList.querySelectorAll('article').forEach((card) => {
+        const m = /Tối đa ([0-9]+)/.exec(card.textContent);
+        const ok = !m || Number(m[1]) >= guestCount;
+        card.hidden = !ok;
+        if (ok) shown++;
+        else card.querySelectorAll('[data-room-select]').forEach((s) => { s.value = '0'; selectedRooms.delete(s.getAttribute('data-room-name')); });
+      });
+      noRoom.hidden = shown > 0;
+      renderSummary();
+      document.getElementById('phong').scrollIntoView({ behavior: 'smooth' });
+      toast(shown ? 'Còn ' + shown + ' loại phòng phù hợp' : 'Không có phòng phù hợp');
+    });
+
+    // --- Remove item from summary ---
+    summaryRoomsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-remove]');
+      if (!b) return;
+      const sel = [...document.querySelectorAll('[data-room-select]')].find((s) => s.getAttribute('data-room-name') === b.getAttribute('data-remove'));
+      if (sel) { sel.value = '0'; sel.dispatchEvent(new Event('change')); }
+    });
+
+    // --- Mobile bottom sheet toggle ---
+    const aside = document.getElementById('summary-aside');
+    aside.addEventListener('click', (e) => {
+      if (!matchMedia('(max-width: 767px)').matches || e.target.closest('button')) return;
+      aside.classList.toggle('bh-open');
+    });
+
+    // --- Room detail page (#room-N) ---
+    const roomView = document.getElementById('room-view');
+    const siteImgs = [...new Set([...document.querySelectorAll('.list-view img')].map((i) => i.src))];
+    const lastText = (el) => (el.lastElementChild || el).textContent.trim();
+
+    const parseRoom = (card) => {
+      const info = card.firstElementChild.firstElementChild;
+      const wraps = info.querySelectorAll('.flex-wrap');
+      return {
+        order: card.dataset.order,
+        name: info.querySelector('h3').textContent.trim(),
+        img: info.querySelector('img').src,
+        stock: (info.querySelector('.text-light-error') || {}).textContent?.trim() || '',
+        meta: [...wraps[0].children].map(lastText),
+        chips: [...wraps[1].children].map((c) => ({ icon: c.querySelector('.material-symbols-outlined').textContent.trim(), text: lastText(c) })),
+        rates: [...card.querySelectorAll('[data-rate-type]')].map((r) => ({
+          name: r.children[1].firstElementChild.textContent.trim(),
+          lines: [...r.children[1].children].slice(1).map((x) => x.textContent.trim()),
+          sel: r.querySelector('select'),
+        })),
+      };
+    };
+
+    // Fullscreen viewer: click image -> prev/next, arrow keys, swipe, Esc
+    const openLightbox = (imgs, start, onChange) => {
+      let i = start, x0 = null;
+      const lb = document.createElement('dialog');
+      lb.className = 'bh-lb';
+      const btn = (cls, act, icon, label) => '<button type="button" data-lb="' + act + '" aria-label="' + label + '" class="bh-lb-btn ' + cls + '"><span class="material-symbols-outlined">' + icon + '</span></button>';
+      lb.innerHTML = '<img alt="">' + btn('l', '-1', 'chevron_left', 'Ảnh trước') + btn('r', '1', 'chevron_right', 'Ảnh sau') + btn('x', 'x', 'close', 'Đóng') + '<span class="bh-lb-n"></span>';
+      document.body.appendChild(lb);
+      const show = (n) => {
+        i = (n + imgs.length) % imgs.length;
+        lb.querySelector('img').src = imgs[i];
+        lb.querySelector('.bh-lb-n').textContent = (i + 1) + ' / ' + imgs.length;
+        onChange(i);
+      };
+      lb.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-lb]');
+        if (b && b.dataset.lb !== 'x') show(i + Number(b.dataset.lb));
+        else if (b || e.target === lb) lb.close();
+      });
+      lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+      lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); }, { passive: true });
+      lb.addEventListener('close', () => lb.remove());
+      lb.showModal();
+      show(i);
+    };
+
+    const renderRoom = (order) => {
+      const card = roomList.querySelector('article[data-order="' + order + '"]');
+      if (!card) return false;
+      const R = parseRoom(card);
+      const imgs = [R.img, ...siteImgs.filter((s) => s !== R.img)];
+      const area = R.chips.find((c) => c.icon === 'square_foot');
+      const others = [...roomList.querySelectorAll('article')].filter((a) => a !== card);
+      const st = { img: 0, rate: 0, qty: 1 };
+      const price = () => Number(R.rates[st.rate].sel.dataset.roomPrice);
+      const maxQty = () => R.rates[st.rate].sel.options.length - 1;
+
+      roomView.innerHTML =
+        '<div class="flex flex-col gap-gutter-xs"><a href="#phong" class="self-start font-label text-label-md text-light-secondary underline">‹ Quay lại danh sách phòng</a>' +
+        '<h1 class="font-headline text-display-lg-mobile md:text-display-lg">' + esc(R.name) + '</h1>' +
+        '<p class="font-body text-body-sm text-light-on-surface-variant"><b>Joi Boutique Seaview</b> · 86 Hạ Long Vũng Tàu Hồ Chí Minh, Phường Vũng Tàu, Bà Rịa - Vũng Tàu, Việt Nam</p></div>' +
+        '<div class="flex flex-col gap-gutter-sm"><div class="relative rounded-lg overflow-hidden bg-light-surface-container"><img id="rv-main" class="w-full aspect-[3/2] object-cover" alt="' + esc(R.name) + '">' +
+        '<button type="button" data-nav="-1" aria-label="Ảnh trước" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 shadow flex items-center justify-center"><span class="material-symbols-outlined">chevron_left</span></button>' +
+        '<button type="button" data-nav="1" aria-label="Ảnh sau" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 shadow flex items-center justify-center"><span class="material-symbols-outlined">chevron_right</span></button></div>' +
+        '<div class="grid grid-cols-4 md:grid-cols-5 gap-gutter-sm">' + imgs.map((s, i) => '<button type="button" class="thumb" data-i="' + i + '"><img src="' + s + '" alt="" loading="lazy"></button>').join('') + '</div></div>' +
+        '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">' +
+        (R.rates.length > 1 ? '<div class="flex flex-wrap gap-gutter-sm" id="rv-rates">' + R.rates.map((r, i) => '<button type="button" data-rate="' + i + '" class="px-gutter-md py-gutter-xs rounded-full border font-label text-label-md">' + esc(r.name) + '</button>').join('') + '</div>' : '') +
+        '<div class="flex flex-wrap items-end justify-between gap-gutter-md"><div class="flex flex-col gap-gutter-xs">' +
+        '<span id="rv-price" class="font-headline text-headline-lg text-light-error tabular-nums"></span>' +
+        '<span class="font-body text-body-sm text-light-on-surface-variant">/ phòng / ngày · đã gồm thuế và phí</span>' +
+        '<span id="rv-total" class="font-body text-body-sm text-light-on-surface-variant"></span>' +
+        '<label class="inline-flex items-center gap-gutter-sm font-body text-body-sm">Số phòng <select id="rv-qty" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface font-mono"></select></label>' +
+        (R.stock ? '<span class="font-label text-label-sm text-light-error">' + esc(R.stock) + '</span>' : '') + '</div>' +
+        '<button type="button" id="rv-pick" class="bh-btn">Chọn phòng này</button></div>' +
+        '<ul id="rv-rate-lines" class="flex flex-col gap-gutter-2xs font-body text-body-sm text-light-on-surface-variant"></ul></div>' +
+        '<section class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md">Thông tin phòng</h2><div class="grid grid-cols-2 rounded-md border border-light-outline-variant overflow-hidden">' +
+        [['Diện tích', area ? area.text : '—'], ['Giường', (R.meta[1] || '—')], ['Sức chứa', R.meta[0] || '—']].map(([k, v]) => '<div class="p-gutter-md border-b border-r border-light-outline-variant bg-light-surface-container-lowest"><div class="font-body text-body-sm text-light-on-surface-variant">' + k + '</div><div class="font-headline text-title-md">' + esc(v) + '</div></div>').join('') + '</div></section>' +
+        '<section class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md">Tiện nghi trong phòng</h2><ul class="grid grid-cols-2 gap-gutter-sm font-body text-body-md">' +
+        R.chips.filter((c) => c !== area).map((c) => '<li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary">' + esc(c.icon) + '</span>' + esc(c.text) + '</li>').join('') + '</ul></section>' +
+        '<section class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md">Chính sách</h2><p class="font-body text-body-sm text-light-on-surface-variant">Nhận phòng từ 14:00 · Trả phòng trước 12:00</p>' +
+        R.rates.map((r) => '<div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-xs"><b class="font-headline text-title-sm">' + esc(r.name) + '</b>' + r.lines.map((l) => '<span class="font-body text-body-sm text-light-on-surface-variant">' + esc(l) + '</span>').join('') + '</div>').join('') + '</section>' +
+        '<section class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md">Hạng phòng khác</h2><div class="grid grid-cols-2 md:grid-cols-3 gap-gutter-md">' +
+        others.map((o) => { const p = parseRoom(o); return '<a href="#room-' + p.order + '" class="flex flex-col rounded-lg overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant"><img src="' + p.img + '" alt="" class="w-full h-28 object-cover" loading="lazy"><div class="p-gutter-md flex flex-col gap-gutter-2xs"><b class="font-headline text-title-sm">' + esc(p.name) + '</b><span class="font-mono text-mono-sm text-light-error">' + formatVND(Number(o.dataset.price)) + ' / ngày</span></div></a>'; }).join('') + '</div></section>';
+
+      const $v = (s) => roomView.querySelector(s);
+      const sync = () => {
+        $v('#rv-main').src = imgs[st.img];
+        roomView.querySelectorAll('.thumb').forEach((t) => t.classList.toggle('on', Number(t.dataset.i) === st.img));
+        roomView.querySelectorAll('[data-rate]').forEach((b) => {
+          const on = Number(b.dataset.rate) === st.rate;
+          b.className = 'px-gutter-md py-gutter-xs rounded-full border font-label text-label-md ' + (on ? 'bg-light-secondary text-light-on-secondary border-light-secondary' : 'border-light-outline-variant');
+        });
+        st.qty = Math.min(st.qty, maxQty());
+        $v('#rv-qty').innerHTML = Array.from({ length: maxQty() }, (_, i) => '<option' + (i + 1 === st.qty ? ' selected' : '') + '>' + (i + 1) + '</option>').join('');
+        $v('#rv-price').textContent = formatVND(price());
+        $v('#rv-total').textContent = 'Tổng ' + nights + ' ngày × ' + st.qty + ' phòng: ' + formatVND(price() * nights * st.qty);
+        $v('#rv-rate-lines').innerHTML = R.rates[st.rate].lines.map((l) => '<li>• ' + esc(l) + '</li>').join('');
+      };
+      roomView.onclick = (e) => {
+        const t = e.target.closest('.thumb'), n = e.target.closest('[data-nav]'), r = e.target.closest('[data-rate]');
+        if (t) st.img = Number(t.dataset.i);
+        else if (n) st.img = (st.img + Number(n.dataset.nav) + imgs.length) % imgs.length;
+        else if (r) st.rate = Number(r.dataset.rate);
+        else if (e.target.closest('#rv-main')) { openLightbox(imgs, st.img, (i) => { st.img = i; sync(); }); return; }
+        else if (e.target.closest('#rv-pick')) {
+          const sel = R.rates[st.rate].sel;
+          R.rates.forEach((x) => { if (x.sel !== sel && x.sel.value !== '0') { x.sel.value = '0'; x.sel.dispatchEvent(new Event('change')); } });
+          sel.value = String(st.qty);
+          sel.dispatchEvent(new Event('change'));
+          toast('Đã thêm vào đơn đặt phòng');
+          return;
+        } else return;
+        sync();
+      };
+      roomView.onchange = (e) => { if (e.target.id === 'rv-qty') { st.qty = Number(e.target.value); sync(); } };
+      sync();
+      return true;
+    };
+
+    const continueLabel = document.querySelector('#continue-btn span');
+    const route = () => {
+      const h = location.hash;
+      const m = /^#room-([0-9]+)$/.exec(h);
+      const body = document.body.classList;
+      body.remove('checkout-mode', 'done-mode');
+      continueLabel.textContent = 'Tiếp tục';
+      if (m && renderRoom(m[1])) {
+        body.add('room-mode');
+        roomView.hidden = false;
+        window.scrollTo(0, 0);
+      } else if (h === '#checkout') {
+        if (!selectedRooms.size) { location.hash = '#phong'; toast('Vui lòng chọn ít nhất một phòng'); return; }
+        renderCheckout();
+        body.add('room-mode', 'checkout-mode');
+        continueLabel.textContent = 'Xác nhận đặt phòng';
+        roomView.hidden = false;
+        window.scrollTo(0, 0);
+      } else if (body.contains('room-mode')) {
+        body.remove('room-mode');
+        roomView.hidden = true;
+        const t = /^#[A-Za-z0-9_-]+$/.test(h) && document.querySelector(h);
+        (t || document.getElementById('phong')).scrollIntoView();
+      }
+    };
+
+    roomList.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-detail], article img, article h3');
+      if (b) location.hash = 'room-' + b.closest('article').dataset.order;
+    });
+    // Hotel gallery + hero photos -> fullscreen viewer
+    const galleryImgs = document.querySelectorAll('.hero-box img, section.list-view .grid-cols-12 > div img');
+    galleryImgs.forEach((img) => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => openLightbox(siteImgs, Math.max(0, siteImgs.indexOf(img.src)), () => {}));
+    });
+    window.addEventListener('hashchange', route);
+
+    // --- Checkout ---
+    const BK = 'bh_bookings';
+    const loadBk = () => { try { return JSON.parse(localStorage.getItem(BK)) || []; } catch (_) { return []; } };
+    const panel = (title, inner) => '<section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md">' + title + '</h2>' + inner + '</section>';
+    const field = (label, html) => '<label class="flex flex-col gap-gutter-xs font-label text-label-md">' + label + html + '</label>';
+
+    const renderCheckout = () => {
+      roomView.onclick = null;
+      roomView.onchange = null;
+      const pkgs = [...selectedRooms].map(([name, v]) => {
+        const sel = [...document.querySelectorAll('[data-room-select]')].find((s) => s.getAttribute('data-room-name') === name);
+        const lines = sel ? [...sel.closest('[data-rate-type]').children[1].children].slice(1).map((x) => x.textContent.trim()) : [];
+        return '<div class="flex flex-col gap-gutter-xs"><b class="font-headline text-title-sm">' + v.qty + ' × ' + esc(name) + '</b>' + lines.map((l) => '<span class="font-body text-body-sm text-light-on-surface-variant">' + esc(l) + '</span>').join('') + '</div>';
+      }).join('');
+      roomView.innerHTML =
+        '<div class="flex flex-col gap-gutter-sm"><a href="#phong" class="self-start font-label text-label-md text-light-secondary underline">← Sửa phòng đã chọn</a><h1 class="font-headline text-display-lg-mobile md:text-display-lg">Thông tin &amp; thanh toán</h1></div>' +
+        '<form id="checkout-form" class="flex flex-col gap-gutter-lg" novalidate>' +
+        panel('Người đặt phòng',
+          field('Họ tên', '<input class="bh-field" name="name" autocomplete="name">') +
+          '<div class="grid grid-cols-2 gap-gutter-md">' + field('Số điện thoại', '<input class="bh-field" name="phone" type="tel" inputmode="tel" autocomplete="tel">') + field('Email', '<input class="bh-field" name="email" type="email" autocomplete="email">') + '</div>' +
+          field('Yêu cầu đặc biệt (không bắt buộc)', '<textarea class="bh-field" name="note" rows="3" placeholder="Giờ đến dự kiến, tầng cao, giường phụ…"></textarea>')) +
+        panel('Gói giá &amp; dịch vụ', pkgs) +
+        panel('Hình thức thanh toán', '<p class="font-body text-body-md">Thanh toán tại khách sạn</p>') +
+        '</form>';
+    };
+
+    const submitCheckout = () => {
+      const form = document.getElementById('checkout-form');
+      const f = new FormData(form);
+      const name = String(f.get('name')).trim();
+      const phone = String(f.get('phone')).replace(/[ .-]/g, '');
+      const email = String(f.get('email')).trim();
+      if (name.length < 2) return toast('Vui lòng nhập họ tên');
+      if (!/^(0|\+84)[0-9]{9,10}$/.test(phone)) return toast('Số điện thoại chưa hợp lệ');
+      if (email && !/^[^ @]+@[^ @]+[.][^ @]+$/.test(email)) return toast('Email chưa hợp lệ');
+      let total = 0;
+      const rooms = [...selectedRooms].map(([n, v]) => { total += v.qty * v.price * nights; return v.qty + ' × ' + n; });
+      const code = 'JOI' + Math.floor(100000 + Math.random() * 900000);
+      localStorage.setItem(BK, JSON.stringify([{ code, name, phone, stay: stayText, guests: guestText, rooms, total }, ...loadBk()]));
+      selectedRooms.clear();
+      document.querySelectorAll('[data-room-select]').forEach((s) => { s.value = '0'; });
+      renderSummary();
+      document.body.classList.add('done-mode');
+      roomView.innerHTML = panel('Đặt phòng thành công',
+        '<div class="flex flex-col items-center text-center gap-gutter-sm py-gutter-lg"><span class="material-symbols-outlined text-light-secondary" style="font-size:56px;width:56px;height:56px">check_circle</span>' +
+        '<p class="font-body text-body-sm text-light-on-surface-variant">Mã đặt phòng của bạn</p><div class="font-mono text-headline-md text-light-secondary tracking-wider">' + code + '</div>' +
+        '<p class="font-body text-body-sm text-light-on-surface-variant">Dùng mã này và số điện thoại để tra cứu đặt phòng.</p><a href="#phong" class="bh-btn inline-flex items-center">Về trang đặt phòng</a></div>');
+      window.scrollTo(0, 0);
+    };
+
+    roomView.addEventListener('submit', (e) => { e.preventDefault(); submitCheckout(); });
+    document.getElementById('continue-btn').addEventListener('click', () => {
+      if (document.body.classList.contains('checkout-mode')) return submitCheckout();
+      if (!selectedRooms.size) return toast('Vui lòng chọn ít nhất một phòng');
+      location.hash = 'checkout';
+    });
+    // --- Lookup ---
+    document.getElementById('lookup-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      openDlg('<h3 class="font-headline text-headline-md">Tra cứu đặt phòng</h3><form id="lookup-form" class="flex flex-col gap-gutter-sm" novalidate><input class="bh-field" name="code" placeholder="Mã đặt phòng (VD: JOI123456)"><input class="bh-field" name="phone" type="tel" inputmode="tel" placeholder="Số điện thoại"><div id="lookup-result"></div><div class="flex gap-gutter-sm"><button type="button" data-close class="bh-btn ghost flex-1">Đóng</button><button type="submit" class="bh-btn flex-1">Tra cứu</button></div></form>');
+      dlg.querySelector('#lookup-form').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const f = new FormData(ev.target);
+        const code = String(f.get('code')).trim().toUpperCase();
+        const phone = String(f.get('phone')).replace(/[ .-]/g, '');
+        const r = loadBk().find((b) => b.code === code && b.phone === phone);
+        dlg.querySelector('#lookup-result').innerHTML = r
+          ? '<div class="p-gutter-md rounded-md bg-light-surface-container-low flex flex-col gap-gutter-xs font-body text-body-sm"><b>' + esc(r.name) + '</b><span class="font-mono">' + esc(r.stay) + '</span><span>' + esc(r.guests) + '</span>' + r.rooms.map((x) => '<span>' + esc(x) + '</span>').join('') + '<b>Tổng: ' + formatVND(r.total) + '</b></div>'
+          : '<p class="text-light-error font-body text-body-sm">Không tìm thấy đặt phòng. Kiểm tra lại mã và số điện thoại.</p>';
+      });
+    });
+
+    route();
+
+    // Free cancellation filter toggle
+    const freeCancelBtn = document.getElementById('filter-free-cancel');
+    const saverRows = document.querySelectorAll('[data-rate-type="saver"]');
+    freeCancelBtn?.addEventListener('click', () => {
+      const nextActive = freeCancelBtn.getAttribute('aria-pressed') !== 'true';
+      freeCancelBtn.setAttribute('aria-pressed', String(nextActive));
+      freeCancelBtn.className = nextActive
+        ? 'px-gutter-md py-gutter-xs rounded-full border border-light-secondary bg-light-secondary text-light-on-secondary font-label text-label-sm transition-colors duration-state-change'
+        : 'px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm transition-colors duration-state-change hover:border-light-secondary';
+      saverRows.forEach((row) => {
+        row.hidden = nextActive;
+      });
+    });
+  </script>
+
+
+</body></html>

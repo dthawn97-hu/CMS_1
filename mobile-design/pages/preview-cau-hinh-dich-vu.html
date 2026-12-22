@@ -1,0 +1,106 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cấu hình dịch vụ trên điện thoại</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#eef1f5;color:#14213d;font:14px/1.45 system-ui,sans-serif}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:20px 0 8px}p{margin:0 0 8px;color:#56627a}
+.wrap{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}.side{max-width:430px}
+.ph{width:375px;height:760px;background:#f7f8fa;border:1px solid #cfd6e0;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.hd,.nv{background:#fff;flex:none;display:flex;align-items:center}
+.hd{height:54px;padding:0 14px;border-bottom:1px solid #e5e9f0;font-weight:600;justify-content:space-between}
+.av{width:36px;height:36px;border-radius:50%;background:#14213d;color:#fff;display:grid;place-items:center;font-size:12px}
+.nv{height:60px;border-top:1px solid #e5e9f0;justify-content:space-around;font-size:11px;color:#6b7280}.nv .on{color:#2f7d80;font-weight:700}
+.bd{flex:1;overflow:auto;padding:12px}
+button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}
+.sel{display:flex;width:100%;align-items:center;gap:8px;border-radius:12px;padding:12px;margin-bottom:10px;text-align:left;color:#6b7280}
+.sel b{flex:1;color:#14213d;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.card{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 8px 12px 14px;margin-bottom:8px}
+.card div{flex:1;min-width:0}.card small{display:block;color:#64748b}
+.tag{font-size:12px;padding:2px 9px;border-radius:99px;background:#e8f6ec;color:#2e7d4f}.tag.off{background:#eef0f3;color:#64748b}
+.more{border:0;padding:6px 10px;font-weight:700}
+.cap{font-size:11px;font-weight:700;letter-spacing:.1em;color:#98a2b3;text-transform:uppercase;margin:4px 2px 8px;display:flex;justify-content:space-between}
+.pri{background:#14213d;color:#fff;border-color:#14213d;width:100%}
+.ov{position:absolute;inset:0;background:rgba(15,23,42,.4);display:flex;align-items:flex-end}
+.sh{width:100%;max-height:82%;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:16px}
+.sh h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:8px;padding:14px 12px}
+.it.on{background:#f1faf8;border-left-color:#3d8c84;color:#2f7d70;font-weight:600}.red{color:#c93a30}
+label{display:block;font-size:12px;color:#56627a;margin-bottom:10px}
+input[type=text]{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid #d5dce6;border-radius:10px;font:inherit}
+label.ck{display:flex;gap:8px;align-items:center;font-size:14px;color:#14213d}
+.two{display:flex;gap:10px}.two>*{flex:1}
+.box{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:12px}
+ol{padding-left:18px}li{margin-bottom:4px}
+</style></head><body>
+<div class="wrap">
+<div class="ph" id="ph">
+ <div class="hd">Khách sạn A<span class="av">KA</span></div>
+ <div class="bd" id="bd"></div>
+ <div class="nv"><span>Tổng quan</span><span>Lễ tân</span><span>Lịch</span><span>Đặt phòng</span><span class="on">Chức năng</span></div>
+</div>
+<div class="side">
+<h1>Cấu hình dịch vụ trên điện thoại</h1>
+<p>Bản vẽ bấm thử được (dữ liệu mẫu, không lưu gì). Bảng chọn mở từ dưới lên, giống ảnh bạn gửi.</p>
+<h2>Cách dùng</h2>
+<ol>
+<li>Chọn <b>Dịch vụ mở rộng</b> → hiện các nhóm của loại đó.</li>
+<li>Chọn <b>Nhóm dịch vụ</b> → hiện thẻ từng dịch vụ trong nhóm.</li>
+</ol>
+<h2>Đủ chức năng như bản máy tính</h2>
+<ol>
+<li>Nhóm: thêm, sửa tên, chuyển loại dịch vụ, ngừng / dùng lại, xóa (nút "…" cạnh ô chọn nhóm).</li>
+<li>Dịch vụ: thêm, sửa, chuyển nhóm, ngừng / dùng lại, xóa (nút "…" trên thẻ).</li>
+<li>Form dịch vụ: tên, mã, đơn vị, đơn giá, cho phép sửa giá, quản lý tồn kho, tính phí, nguyên vật liệu trừ kho.</li>
+<li>Ngừng và xóa đều hỏi lại trước.</li>
+</ol>
+<p>Form thêm và câu hỏi "Ngừng sử dụng" lấy đúng chữ trên bản thật. Form sửa, bảng chuyển và câu hỏi xóa là bản phác, mình chưa mở bản thật.</p>
+<p>Đã bỏ tiêu đề lớn và dòng mô tả, theo bản vẽ mẫu. Máy tính không đổi.</p>
+</div>
+</div>
+<script>
+const cats=['Đền bù','Dịch vụ khác','Giặt là','Minibar','Dịch vụ phòng'];
+let G=[{c:'Đền bù',n:'Đồ dùng phòng tắm',on:1,s:[{n:'Chai dầu gội + tắm',p:'100.000',u:'chai',on:1},{n:'Khăn tắm',p:'150.000',u:'cái',on:1}]},
+       {c:'Đền bù',n:'Đồ dùng phòng ngủ',on:1,s:[{n:'Đền bù dép',p:'50.000',u:'đôi',on:0}]},
+       {c:'Minibar',n:'Nước uống',on:1,s:[{n:'Suối nhỏ',p:'10.000',u:'chai',on:1}]}];
+let cat='Đền bù',g=G[0];
+const $=id=>document.getElementById(id);
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const close=()=>document.querySelector('.ov')?.remove();
+function sheet(title,html){close();const o=el(`<div class="ov"><div class="sh"><h3>${title}<button class="x">✕</button></h3>${html}</div></div>`);
+ o.onclick=e=>{if(e.target===o||e.target.closest('.x'))close()};$('ph').appendChild(o);return o}
+function list(title,items,cur,pick){const o=sheet(title,items.map((t,i)=>`<button class="it ${t===cur?'on':''}" data-i="${i}">${t}</button>`).join(''));
+ o.querySelectorAll('.it').forEach(b=>b.onclick=()=>{close();pick(items[b.dataset.i])})}
+function actions(title,a){const o=sheet(title,a.map((x,i)=>`<button class="it ${x[2]||''}" data-i="${i}">${x[0]}</button>`).join(''));
+ o.querySelectorAll('.it').forEach(b=>b.onclick=()=>{close();a[b.dataset.i][1]()})}
+function ask(title,text,ok,fn){const o=sheet(title,`<p>${text}</p><div class="two"><button class="x">Huỷ</button><button class="y" style="background:#cb3a31;color:#fff">${ok}</button></div>`);
+ o.querySelector('.y').onclick=()=>{close();fn();draw()}}
+const inGroups=()=>G.filter(x=>x.c===cat);
+function setCat(c){cat=c;g=inGroups()[0];draw()}
+function groupForm(x){const o=sheet(x?'Sửa tên nhóm':'Thêm nhóm dịch vụ',`<label>Tên nhóm *<input type="text" id="gn" placeholder="VD: Giặt là khách sạn" value="${x?x.n:''}"></label><p>Loại: ${cat}</p><div class="two"><button class="x">Huỷ</button><button class="pri y">Lưu</button></div>`);
+ o.querySelector('.y').onclick=()=>{const n=$('gn').value.trim();if(!n)return;if(x)x.n=n;else{g={c:cat,n,on:1,s:[]};G.push(g)}close();draw()}}
+function svcForm(s){const o=sheet(s?'Sửa dịch vụ':'Thêm dịch vụ',`<label>Tên dịch vụ *<input type="text" id="sn" placeholder="VD: Giặt áo sơ mi" value="${s?s.n:''}"></label>
+ <div class="two"><label>Mã dịch vụ<input type="text" placeholder="LDY-01"></label><label>Đơn vị<input type="text" id="su" placeholder="VD: Cái, Kg, Giờ..." value="${s?s.u:''}"></label></div>
+ <label>Đơn giá (VNĐ) *<input type="text" id="sp" inputmode="numeric" placeholder="50000" value="${s?s.p:''}"></label>
+ <label class="ck"><input type="checkbox">Cho phép sửa giá khi đăng ký</label><label class="ck"><input type="checkbox">Quản lý tồn kho</label><label class="ck"><input type="checkbox" checked>Tính phí (billable)</label>
+ <div class="box"><b>Nguyên vật liệu trừ kho</b><p>Mỗi lần thêm dịch vụ vào đặt phòng sẽ trừ các nguyên vật liệu này khỏi kho Lễ tân.</p><b>+ Thêm nguyên vật liệu</b></div>
+ <div class="two"><button class="x">Huỷ</button><button class="pri y">Lưu</button></div>`);
+ o.querySelector('.y').onclick=()=>{const n=$('sn').value.trim(),p=$('sp').value.trim();if(!n||!p)return;const v={n,p,u:$('su').value,on:1};if(s)Object.assign(s,v,{on:s.on});else g.s.push(v);close();draw()}}
+function groupMenu(){actions(g.n,[['Sửa tên nhóm',()=>groupForm(g)],
+ ['Chuyển loại dịch vụ',()=>list('Chuyển sang loại',cats,cat,c=>{g.c=c;setCat(c)})],
+ [g.on?'Ngừng sử dụng':'Dùng lại',()=>g.on?ask('Ngừng sử dụng nhóm?',`Nhóm <b>${g.n}</b> đang hoạt động. Xác nhận sẽ ngừng nhóm này.`,'Xác nhận ngừng',()=>g.on=0):(g.on=1,draw())],
+ ['Xóa nhóm',()=>ask('Xóa nhóm?',`Xóa nhóm <b>${g.n}</b>?`,'Xóa',()=>{G=G.filter(x=>x!==g);g=inGroups()[0]}),'red']])}
+function svcMenu(s){actions(s.n,[['Sửa dịch vụ',()=>svcForm(s)],
+ ['Chuyển nhóm',()=>list('Chuyển sang nhóm',G.map(x=>x.n),g.n,n=>{const to=G.find(x=>x.n===n);if(to!==g){g.s.splice(g.s.indexOf(s),1);to.s.push(s)}draw()})],
+ [s.on?'Ngừng sử dụng':'Dùng lại',()=>s.on?ask('Ngừng sử dụng dịch vụ?',`Dịch vụ <b>${s.n}</b> đang hoạt động. Xác nhận sẽ ngừng dịch vụ này.`,'Xác nhận ngừng',()=>s.on=0):(s.on=1,draw())],
+ ['Xóa dịch vụ',()=>ask('Xóa dịch vụ?',`Xóa dịch vụ <b>${s.n}</b>?`,'Xóa',()=>g.s.splice(g.s.indexOf(s),1)),'red']])}
+function draw(){
+ $('bd').innerHTML=`<button class="sel" id="c">Dịch vụ mở rộng › <b>${cat}</b>⌄</button>
+ <div style="display:flex;gap:8px"><button class="sel" id="n" style="flex:1;min-width:0">Nhóm › <b>${g?g.n:'Chưa có nhóm'}</b>⌄</button>${g?'<button id="gm" style="height:46px;font-weight:700">…</button>':''}<button id="ga" style="height:46px" title="Thêm nhóm">+</button></div>
+ ${g?`<div class="cap"><span>${g.s.length} dịch vụ${g.on?'':' · nhóm đang ngừng'}</span></div>${g.s.map((s,i)=>`<div class="card"><div><b>${s.n}</b><small>${s.p}₫ / ${s.u||'—'}</small></div><span class="tag ${s.on?'':'off'}">${s.on?'Hoạt động':'Ngừng'}</span><button class="more" data-i="${i}">…</button></div>`).join('')}<button class="pri" id="sa">+ Thêm dịch vụ</button>`:'<div class="card"><div>Chưa có nhóm nào. Bấm + để thêm nhóm.</div></div>'}`;
+ $('c').onclick=()=>list('Chọn dịch vụ mở rộng',cats,cat,setCat);
+ $('n').onclick=()=>list('Chọn nhóm dịch vụ',inGroups().map(x=>x.n),g?.n,n=>{g=inGroups().find(x=>x.n===n);draw()});
+ $('ga').onclick=()=>groupForm();
+ if(!g)return;$('gm').onclick=groupMenu;$('sa').onclick=()=>svcForm();
+ $('bd').querySelectorAll('.more').forEach(b=>b.onclick=()=>svcMenu(g.s[b.dataset.i]))}
+draw();
+if(location.hash==='#chon')$('c').click();
+</script></body></html>

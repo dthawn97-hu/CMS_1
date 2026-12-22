@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bellhop Roadmap</title>
+<meta name="claude:search" content="Roadmap sản phẩm Bellhop: Extranet, PMS free, PMS tính tiền, mẫu khách sạn, Booking Engine, UIUX mobile. Trạng thái từng module: hoàn thành, đang làm, chưa làm, chờ quyết định, kèm mốc thời gian.">
+<style>
+:root{--ok:#12a36f;--wip:#f59e0b;--todo:#94a3b8;--bg:#f4f6fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--line:#e5e9f2;--brand:#4f46e5;--sh:0 1px 2px #0f172a0a,0 4px 16px #0f172a0a}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);padding:32px 16px;-webkit-font-smoothing:antialiased}
+main{max-width:820px;margin:auto}
+h1{margin:0 0 2px;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--brand)}
+main>.sub{color:var(--mu);margin-bottom:18px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.stat b{display:block;font-size:22px;font-weight:800;line-height:1.2}
+.stat span{color:var(--mu);font-size:11.5px;line-height:1.3;display:block}
+h2{font-size:11px;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);font-weight:700}
+.card{background:var(--card);border-radius:10px;padding:2px 14px;margin-bottom:8px;border:1px solid var(--line)}
+details.card{padding:0;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f8f9fd}
+.name{font-weight:650;font-size:14.5px}
+summary .name::before{content:"▸";display:inline-block;width:16px;color:var(--mu);transition:transform .15s}
+details[open] summary .name::before{transform:rotate(90deg)}
+.pill{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:#e7f8f0;color:#0b8a5e}.pill.wip{background:#fef3d7;color:#b45309}.pill.todo{background:#eef1f6;color:#64748b}.pill.wait{background:#fee2e2;color:#b91c1c}
+.bar{height:3px;background:#eef1f7;margin:0}
+.bar i{display:block;height:100%}
+.body{padding:2px 14px 8px;border-top:1px solid var(--line)}
+.grp{font-size:10.5px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.1em;margin:10px 0 0}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:34px;padding:5px 0;border-bottom:1px solid #f0f2f8;font-size:13.5px}
+.it:last-child{border-bottom:0}
+.it.sub{padding-left:22px;color:#64748b;font-size:13px}
+.it.sec{font-weight:600}
+.it>span:first-child{min-width:0;overflow-wrap:anywhere}.it a{color:var(--brand);text-decoration:none;font-size:12px;margin-left:6px}.it a:hover{text-decoration:underline}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mu);flex-wrap:wrap}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Bellhop Roadmap</h1>
+<div class="sub">Cập nhật 21/12/2026 · bấm vào từng sản phẩm để xem chi tiết · <a href="timeline.html" style="color:var(--brand)">Xem dạng timeline</a></div>
+
+<div class="stats">
+  <div class="stat"><b style="color:var(--ok)">3</b><span>Hoàn thành: UIUX mẫu khách sạn, xây dựng Booking Engine, UIUX mobile Extranet (các màn hiện tại)</span></div>
+  <div class="stat"><b style="color:var(--wip)">4</b><span>Đang làm: Buồng phòng, Quản lý kho, mobile PMS, UAT Booking Engine</span></div>
+  <div class="stat"><b>4</b><span>Chưa làm: Phân tích, Đối thủ cạnh tranh, Tiếp thị email, Thông báo lưu trú</span></div>
+  <div class="stat"><b style="color:#b91c1c">1</b><span>Chờ quyết định: Hóa đơn (với kế toán)</span></div>
+</div>
+
+<div class="lg"><span><i style="background:var(--ok)"></i>Hoàn thành</span><span><i style="background:var(--wip)"></i>Đang làm</span><span><i style="background:var(--todo)"></i>Chưa làm</span><span><i style="background:#ef4444"></i>Chờ quyết định</span></div>
+
+<h2>Mốc gần nhất</h2>
+<div class="card">
+  <div class="it"><span>Buồng phòng (PMS free)</span><span class="pill wip">Dự kiến thứ 5 · 24/12</span></div>
+  <div class="it"><span>UIUX mobile · PMS Vận hành</span><span class="pill wip">14 ngày · ~04/01/2027</span></div>
+  <div class="it"><span>Quản lý kho (PMS tính phí)</span><span class="pill wip">Dự kiến thứ 6 · 25/12</span></div>
+</div>
+
+<h2>Sản phẩm</h2>
+
+<details class="card"><summary><span class="name">Bellhop Extranet</span><span class="pill wip">7 / 9 mục xong</span></summary>
+<div class="bar"><i style="width:78%;background:var(--wip)"></i></div>
+<div class="body">
+  <div class="it sec"><span>Lịch phòng</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sub"><span>Bán phòng</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sub"><span>Cập nhật hàng loạt</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sec"><span>Đặt phòng OTA</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sec"><span>Quản lý doanh thu</span><span></span></div>
+  <div class="it sub"><span>Chính sách giá</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sub"><span>Giá liên kết</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sub"><span>Giá thông minh</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sub"><span>Đối thủ cạnh tranh</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it sec"><span>Nhật ký hoạt động</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sec"><span>Tiếp thị email</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it sub"><span>Chiến dịch email · Lịch sử · Cấu hình</span><span></span></div>
+</div></details>
+
+<details class="card"><summary><span class="name">PMS free</span><span class="pill wip">9 / 10 mục xong</span></summary>
+<div class="bar"><i style="width:90%;background:var(--wip)"></i></div>
+<div class="body">
+  <div class="grp">PMS Vận hành</div>
+  <div class="it"><span>Lễ tân</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Sơ đồ phòng</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Đặt phòng</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Quản lý khách</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Buồng phòng</span><span class="pill wip">Đang làm · dự kiến thứ 5 (24/12)</span></div>
+  <div class="it"><span>Duyệt yêu cầu</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Bán hàng tại quầy</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="grp">Tài chính</div>
+  <div class="it"><span>Quản lý dòng tiền</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Quản lý bàn giao ca</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="grp">Chung</div>
+  <div class="it"><span>Cấu hình chung</span><span class="pill ok">Hoàn thành</span></div>
+</div></details>
+
+<details class="card"><summary><span class="name">PMS tính phí</span><span class="pill wip">2 / 6 mục xong</span></summary>
+<div class="bar"><i style="width:33%;background:var(--wip)"></i></div>
+<div class="body">
+  <div class="grp">PMS Vận hành</div>
+  <div class="it"><span>Thông báo lưu trú</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it"><span>Nhà hàng</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Quản lý kho</span><span class="pill wip">Đang làm · dự kiến thứ 6 (25/12)</span></div>
+  <div class="grp">Tài chính</div>
+  <div class="it"><span>Hóa đơn</span><span class="pill wait">Chờ quyết định với kế toán</span></div>
+  <div class="it"><span>Quản lý công nợ</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Phân tích</span><span class="pill todo">Chưa làm</span></div>
+</div></details>
+
+<details class="card"><summary><span class="name">Mẫu khách sạn</span><span class="pill ok">Hoàn thành UIUX</span></summary>
+<div class="bar"><i style="width:100%;background:var(--ok)"></i></div>
+<div class="body">
+  <div class="it"><span>Khách sạn lẻ · bản 1 <a href="https://my-lif3.vercel.app/" target="_blank">my-lif3.vercel.app</a></span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Khách sạn lẻ · bản 2 <a href="https://web-3-three-opal.vercel.app/" target="_blank">web-3-three-opal.vercel.app</a></span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Resort <a href="https://web-lif.vercel.app/" target="_blank">web-lif.vercel.app</a></span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it"><span>Chuỗi <a href="https://my-web1-pearl.vercel.app/" target="_blank">my-web1-pearl.vercel.app</a></span><span class="pill ok">Hoàn thành</span></div>
+</div></details>
+
+<details class="card"><summary><span class="name">Booking Engine</span><span class="pill wip">UAT Layer 1</span></summary>
+<div class="bar"><i style="width:60%;background:var(--wip)"></i></div>
+<div class="body">
+  <div class="it"><span>Xây dựng Booking Engine</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sub"><span>Joi Central <a href="https://book.bellhop.biz/joi-hotel-central-1" target="_blank">book.bellhop.biz/joi-hotel-central-1</a></span><span class="pill wip">UAT Layer 1</span></div>
+  <div class="it sub"><span>Citydot <a href="https://book.bellhop.biz/citydot-tan-dinh-saigon-center" target="_blank">book.bellhop.biz/citydot-tan-dinh-saigon-center</a></span><span class="pill wip">UAT Layer 1</span></div>
+  <div class="it sub"><span>Joi Boutique Seaview <a href="https://book.bellhop.biz/joi-boutique-seaview" target="_blank">book.bellhop.biz/joi-boutique-seaview</a></span><span class="pill wip">UAT Layer 1</span></div>
+</div></details>
+
+<h2>UIUX mobile</h2>
+
+<details class="card" open><summary><span class="name">Bellhop Extranet</span><span class="pill ok">Hoàn thành các màn hiện tại</span></summary>
+<div class="bar"><i style="width:100%;background:var(--ok)"></i></div>
+<div class="body">
+  <div class="it sec"><span>Lịch phòng (Bán phòng, Cập nhật hàng loạt)</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sec"><span>Đặt phòng OTA</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sec"><span>Quản lý doanh thu: Chính sách giá, Giá liên kết, Giá thông minh</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sub"><span>Đối thủ cạnh tranh</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it sec"><span>Nhật ký hoạt động</span><span class="pill ok">Hoàn thành</span></div>
+  <div class="it sec"><span>Tiếp thị email (Chiến dịch email, Lịch sử, Cấu hình)</span><span class="pill todo">Chưa làm</span></div>
+</div></details>
+
+<details class="card" open><summary><span class="name">PMS · Vận hành, Tài chính</span><span class="pill wip">Đang làm · 14 ngày · ~04/01/2027</span></summary>
+<div class="bar"><i style="width:30%;background:var(--wip)"></i></div>
+<div class="body">
+  <div class="it"><span>Lễ tân</span><span class="pill wip">Đang làm</span></div>
+  <div class="it"><span>Sơ đồ phòng</span><span class="pill wip">Đang làm</span></div>
+  <div class="it"><span>Đặt phòng</span><span class="pill wip">Đang làm</span></div>
+  <div class="it"><span>Quản lý khách</span><span class="pill wip">Đang làm</span></div>
+  <div class="it"><span>Buồng phòng</span><span class="pill wip">Đang làm</span></div>
+  <div class="it"><span>Duyệt yêu cầu</span><span class="pill wip">Đang làm</span></div>
+  <div class="it"><span>Bán hàng tại quầy</span><span class="pill wip">Đang làm</span></div>
+  <div class="it"><span>Nhà hàng</span><span class="pill wip">Đang làm</span></div>
+  <div class="it"><span>Quản lý kho</span><span class="pill wip">Đang làm</span></div>
+  <div class="it sub"><span>Cấu hình kho</span><span class="pill wip">Đang làm</span></div>
+  <div class="it sub"><span>Quản lý kho</span><span class="pill wip">Đang làm</span></div>
+  <div class="it sub"><span>Quản lý mua hàng</span><span class="pill wip">Đang làm</span></div>
+  <div class="grp">Tài chính</div>
+  <div class="it"><span>Hóa đơn</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it"><span>Hóa đơn điện tử</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it"><span>Quản lý dòng tiền</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it"><span>Quản lý công nợ</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it"><span>Quản lý bàn giao ca</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it"><span>Phân tích</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it sub"><span>Thống kê chung</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it sub"><span>Thống kê vận hành</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it sub"><span>Doanh thu</span><span class="pill todo">Chưa làm</span></div>
+  <div class="it sub"><span>Báo cáo</span><span class="pill todo">Chưa làm</span></div>
+</div></details>
+</main>
+</body>
+</html>

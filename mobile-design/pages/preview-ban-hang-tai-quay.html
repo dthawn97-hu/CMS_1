@@ -1,0 +1,143 @@
+<title>Bán hàng tại quầy (điện thoại)</title>
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--hold:#A8761C;--hold-soft:#F8EFDE;--dark:#0F1B33;--sky:#E6F3F5;--skyi:#1D7480}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--hold:#DDAC55;--hold-soft:#241C0C;--dark:#E3E9F2;--sky:#10272B;--skyi:#6CC3CF}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--hold:#DDAC55;--hold-soft:#241C0C;--dark:#E3E9F2;--sky:#10272B;--skyi:#6CC3CF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-inline:18px;padding-block:0 48px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.02em;margin:26px 0 12px}
+h2{font-size:20px;margin:34px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.strip span{font-size:13.5px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--hold);border-radius:12px;padding:12px 16px;margin:0 0 20px}
+.note b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--hold);margin-bottom:4px}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.opt{border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:14px;display:grid;gap:10px;min-width:0}
+.opt.rec{border-color:var(--ok);background:var(--ok-soft)}
+.k{font-weight:700;font-size:14px}.opt .t{font-size:14.5px;font-weight:650}.opt .s{font-size:13.5px;color:var(--mute)}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:300px;background:var(--sunk)}
+.shot img{display:block;width:100%}
+.flab{font-weight:700;margin:0 0 6px}.flab.a{color:var(--ok)}.flab.b{color:var(--no)}
+.row3{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;color:var(--mute);max-width:280px;margin-top:6px}
+.ph{width:280px;height:560px;border:2px solid var(--line);border-radius:26px;background:var(--bg);position:relative;overflow:hidden;font-size:12px;line-height:1.35;flex:none;margin-inline:auto}
+.ph.sm{height:250px}
+.ph .in{padding:12px 10px 70px;display:grid;gap:8px;align-content:start;height:100%;overflow:hidden}
+.srch{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:7px 10px;color:var(--mute)}
+.chips{display:flex;gap:6px;overflow:hidden;white-space:nowrap}
+.chips span{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 10px;font-weight:600;color:var(--mute)}
+.chips span.on{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+.tabsline{display:grid;grid-template-columns:1fr 1fr;background:var(--sunk);border-radius:10px;padding:3px;text-align:center;font-weight:600}
+.tabsline span{padding:6px;border-radius:8px;color:var(--mute)}.tabsline span.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 10px 0;display:grid;gap:4px;overflow:hidden}
+.tile .n{font-weight:700}.tile .c{justify-self:start;font-size:10px;background:var(--sky);color:var(--skyi);border-radius:99px;padding:1px 8px;font-weight:700}
+.tile .pr{background:var(--dark);color:var(--paper);margin:6px -10px 0;padding:5px 10px;font-weight:750}
+.tile.sel{outline:2px solid var(--ok)}.tile .qty{position:absolute}
+.foot{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:9px 10px;display:flex;gap:8px;align-items:center}
+.foot .tt{flex:1;font-weight:700}.foot .tt small{display:block;color:var(--mute);font-weight:500;font-size:10.5px}
+.foot b{background:var(--dark);color:var(--paper);border-radius:9px;padding:8px 14px;font-weight:700}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:90px;background:var(--paper);border-radius:16px 16px 0 0;padding:10px 12px;display:grid;gap:7px;align-content:start;box-shadow:0 -6px 18px rgba(0,0,0,.3);overflow:hidden}
+.sheet .gb{width:34px;height:4px;background:var(--line);border-radius:4px;margin:0 auto}
+.sheet h4{margin:0;font-size:14px;display:flex;justify-content:space-between}
+.ln{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;align-items:center}
+.ln small{color:var(--mute);display:block}
+.step{display:inline-flex;gap:6px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-weight:700}
+.fld{display:grid;gap:2px}.fld small{color:var(--mute)}.fld div{border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.tot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}.tot div{background:var(--sunk);border-radius:8px;padding:5px}.tot small{display:block;color:var(--mute);font-size:10px}
+.bt{display:flex;gap:6px}.bt b{flex:1;text-align:center;border-radius:8px;padding:7px;font-weight:700;border:1px solid var(--line);background:var(--paper)}.bt b.d{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:grid;gap:3px}
+.hd{display:flex;justify-content:space-between;gap:6px}.am{font-weight:750}
+.tag{display:inline-block;font-size:10px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--ok-soft);color:var(--ok);justify-self:start}
+ol.steps{margin:0 0 22px;padding-left:22px;display:grid;gap:6px}
+.ask{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;font-weight:650}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop Extranet</span><span>Điện thoại · Chức năng › Bán hàng tại quầy (Tạo hóa đơn)</span><span>kích thước: small</span><span>làn kỹ: thu tiền</span></div>
+<h1>Bán hàng tại quầy trên điện thoại</h1>
+<div class="note"><b>Bạn nói</b><p>"Vẽ luôn" (bản vẽ cũ khác bản thật nên cần vẽ lại theo chức năng đang chạy).</p></div>
+
+<h2>Đang có gì</h2>
+<ol class="steps">
+<li><b>Bản vẽ cũ:</b> ba tab "Quầy tiện ích / Quầy lưu niệm / Đền bù", thẻ dịch vụ có thanh giá, "Đơn hiện tại", ô chọn khách lẻ hoặc ghi vào phòng, "Tạm tính + VAT 8%", nút Thanh toán.</li>
+<li><b>Bản thật (đã xem ngày 21/12):</b> tiêu đề lớn "Tạo hóa đơn", khung dịch vụ có cuộn riêng (chỉ thấy khoảng 4 dịch vụ), "Danh sách đã chọn" xuống hai dòng kèm ba nút (Lưu bản nháp, Làm mới, LƯU HÓA ĐƠN), rồi tab "Thanh toán / Danh sách đã thanh toán", ô Hình thức thanh toán, Loại tiền, Số tiền phải trả, Tổng tiền / Đã thanh toán / Còn lại, nút Thanh toán ở cuối trang.</li>
+<li>Bản vẽ mới giữ <b>chức năng của bản thật</b> và mượn kiểu thẻ có thanh giá của bản vẽ cũ.</li></ol>
+
+<h2>Ba cách đặt đơn và thanh toán · chọn 1</h2>
+<div class="grid">
+ <div class="opt rec"><div class="k">A — đề xuất</div>
+  <div class="ph sm"><div class="in" style="padding-bottom:50px"><div class="g2"><div class="tile"><div class="n">Cà phê sữa</div><span class="c">FB-02</span><div class="pr">35.000đ</div></div><div class="tile"><div class="n">Mì ly</div><span class="c">FB-03</span><div class="pr">25.000đ</div></div></div></div><div class="foot"><div class="tt">2 món<small>85.000đ</small></div><b>Thanh toán</b></div></div>
+  <div class="t">Thanh dưới cố định (số món, tổng tiền, nút Thanh toán); chạm thanh mở "Đơn hiện tại" từ dưới lên.</div><div class="s">Luôn thấy tổng tiền và nút thanh toán, dịch vụ chiếm trọn màn hình. Thêm một lần chạm để xem đơn.</div></div>
+ <div class="opt"><div class="k">B</div>
+  <div class="ph sm"><div class="in" style="padding-bottom:6px"><div class="g2"><div class="tile"><div class="n">Cà phê sữa</div><div class="pr">35.000đ</div></div><div class="tile"><div class="n">Mì ly</div><div class="pr">25.000đ</div></div></div><div class="card"><b>Danh sách đã chọn</b><span style="color:var(--mute)">2 món…</span></div><div class="card"><b>Thanh toán</b><span style="color:var(--mute)">Hình thức, loại tiền…</span></div></div></div>
+  <div class="t">Một trang dài cuộn: dịch vụ → đã chọn → thanh toán.</div><div class="s">Gần bản thật nhất, ít thay đổi; nhưng phải cuộn xuống mới thấy tổng tiền và nút Thanh toán.</div></div>
+ <div class="opt"><div class="k">C</div>
+  <div class="ph sm"><div class="in" style="padding-bottom:6px"><div class="tabsline"><span class="on">Chọn dịch vụ</span><span>Đơn (2)</span></div><div class="g2"><div class="tile"><div class="n">Cà phê sữa</div><div class="pr">35.000đ</div></div><div class="tile"><div class="n">Mì ly</div><div class="pr">25.000đ</div></div></div></div></div>
+  <div class="t">Hai tab trên cùng: "Chọn dịch vụ" và "Đơn (số món)".</div><div class="s">Rõ ràng, không che nội dung; nhưng tổng tiền chỉ thấy ở tab Đơn và phải chuyển tab liên tục khi thêm món.</div></div>
+</div>
+
+<h2>Bốn màn theo cách A</h2>
+<div class="row3">
+ <div><p class="flab a">1. Chọn dịch vụ</p>
+  <div class="ph"><div class="in"><div class="srch">Tìm kiếm dịch vụ…</div>
+   <div class="chips"><span class="on">Tất cả</span><span>Dịch vụ khác</span><span>Đền bù</span><span>Minibar</span></div>
+   <div class="g2">
+    <div class="tile"><div class="n">Nước suối</div><span class="c">FB-01</span><div class="pr">15.000đ</div></div>
+    <div class="tile sel"><div class="n">Cà phê sữa ×2</div><span class="c">FB-02</span><div class="pr">35.000đ</div></div>
+    <div class="tile"><div class="n">Mì ly</div><span class="c">FB-03</span><div class="pr">25.000đ</div></div>
+    <div class="tile"><div class="n">Bia lon</div><span class="c">FB-04</span><div class="pr">30.000đ</div></div>
+    <div class="tile"><div class="n">Giặt ủi</div><span class="c">DVK</span><div class="pr">50.000đ</div></div>
+    <div class="tile"><div class="n">Minibar</div><span class="c">MB</span><div class="pr">40.000đ</div></div>
+   </div></div><div class="foot"><div class="tt">3 món<small>Tổng 85.000đ</small></div><b>Thanh toán</b></div></div>
+  <div class="cap">Bỏ tiêu đề lớn và khung cuộn lồng. Thẻ đã chọn viền xanh kèm số lượng.</div></div>
+
+ <div><p class="flab a">2. Đơn hiện tại (chạm thanh dưới)</p>
+  <div class="ph"><div class="in"><div class="srch">Tìm kiếm dịch vụ…</div></div><div class="dim"></div>
+   <div class="sheet"><div class="gb"></div><h4><span>Danh sách đã chọn</span><span style="color:var(--mute)">✕</span></h4>
+    <div class="ln"><div>Cà phê sữa<small>35.000đ</small></div><span class="step">− 2 +</span></div>
+    <div class="ln"><div>Nước suối<small>15.000đ</small></div><span class="step">− 1 +</span></div>
+    <div class="bt"><b>Lưu bản nháp</b><b>Làm mới</b></div>
+    <div class="tot"><div><small>Tổng tiền</small>85.000đ</div><div><small>Đã thanh toán</small>0đ</div><div><small>Còn lại</small>85.000đ</div></div>
+    <div class="bt"><b class="d">Tiếp tục thanh toán ›</b></div></div></div>
+  <div class="cap">Danh sách món có nút −/+; Lưu bản nháp và Làm mới nằm trong khung; tổng tiền rõ ràng.</div></div>
+
+ <div><p class="flab a">3. Thanh toán</p>
+  <div class="ph"><div class="in"><div class="srch">Tìm kiếm dịch vụ…</div></div><div class="dim"></div>
+   <div class="sheet"><div class="gb"></div><h4><span>Thanh toán</span><span style="color:var(--mute)">✕</span></h4>
+    <div class="fld"><small>Hình thức thanh toán</small><div>Tiền mặt ▾</div></div>
+    <div class="fld"><small>Loại tiền</small><div>VND ▾</div></div>
+    <div class="fld"><small>Số tiền phải trả</small><div>85.000</div></div>
+    <div class="tot"><div><small>Tổng tiền</small>85.000đ</div><div><small>Đã thanh toán</small>0đ</div><div><small>Còn lại</small>85.000đ</div></div>
+    <div class="bt"><b>Quay lại</b><b class="d">Thanh toán</b></div></div></div>
+  <div class="cap">Đủ các ô như bản thật: Hình thức thanh toán, Loại tiền, Số tiền phải trả. Bấm Thanh toán có bước hỏi lại số tiền như các màn thu chi khác.</div></div>
+
+ <div><p class="flab a">4. Danh sách đã thanh toán</p>
+  <div class="ph"><div class="in"><div class="tabsline"><span>Thanh toán</span><span class="on">Đã thanh toán</span></div>
+   <div class="card"><div class="hd"><b>Hóa đơn #0012</b><span class="am">85.000đ</span></div><span style="color:var(--mute)">14:20 hôm nay · Tiền mặt</span><span class="tag">Đã thanh toán</span></div>
+   <div class="card"><div class="hd"><b>Hóa đơn #0011</b><span class="am">120.000đ</span></div><span style="color:var(--mute)">11:05 hôm nay · Chuyển khoản</span><span class="tag">Đã thanh toán</span></div>
+   <div class="card"><div class="hd"><b>Hóa đơn #0010</b><span class="am">35.000đ</span></div><span style="color:var(--mute)">Hôm qua · Tiền mặt</span><span class="tag">Đã thanh toán</span></div>
+  </div></div>
+  <div class="cap">Từ tab "Danh sách đã thanh toán": mỗi hóa đơn là một thẻ (mã, giờ, hình thức, tổng tiền). Nội dung thẻ suy ra từ bản máy tính, chưa thấy bản thật.</div></div>
+</div>
+
+<h2>Thay đổi so với bản thật</h2>
+<ol class="steps">
+<li>Bỏ tiêu đề lớn "Tạo hóa đơn" và mô tả; đầu trang là ô tìm và hàng nhãn loại vuốt ngang.</li>
+<li>Dịch vụ trải theo trang, không còn khung cuộn lồng; thẻ đã chọn viền xanh có số lượng.</li>
+<li>Thanh dưới cố định: số món, tổng tiền, nút Thanh toán; chạm thanh mở "Đơn hiện tại".</li>
+<li>Lưu bản nháp, Làm mới, Hình thức thanh toán, Loại tiền, Số tiền phải trả, Tổng tiền / Đã thanh toán / Còn lại: giữ đủ, xếp trong khung từ dưới lên.</li>
+<li>Giữ nguyên: cách tính tiền, VAT, lưu hóa đơn, trừ kho, các hình thức thanh toán.</li></ol>
+
+<div class="note"><b>Mình nêu ra, không tự quyết</b>
+<p>1. Mình <b>không vẽ</b> ba tab "Quầy tiện ích / Quầy lưu niệm" và ô "ghi vào phòng" của bản vẽ cũ vì chưa thấy trên bản thật. Nếu đó là chức năng thật hoặc sắp có thì báo mình để thêm.</p>
+<p>2. Dòng "Tạm tính + VAT 8%" của bản vẽ cũ chưa thấy ở bản thật nên mình chỉ vẽ "Tổng tiền". Nếu VAT cần hiện riêng thì báo mình.</p>
+<p>3. Dịch vụ, mã, hóa đơn và số tiền trong bản vẽ chỉ là mẫu. Mình chưa thấy màn khi đã chọn dịch vụ và màn "Danh sách đã thanh toán" thật, nên hai màn này cần kiểm lại khi làm.</p>
+<p>4. Mình chưa thấy ô "chọn kho" của thay đổi trừ kho (FEAT-1221-0001, đang QA) trên điện thoại, nên chưa vẽ ô này. Khi thay đổi đó lên, cần thêm vào khung đơn.</p></div>
+
+<div class="ask">Bạn chọn A, B hay C. Sau khi bạn chọn, mình vẽ 4 màn thành trang trong bộ thiết kế điện thoại (như Duyệt yêu cầu) rồi mới soạn ticket Bán hàng tại quầy.</div>
+</div>

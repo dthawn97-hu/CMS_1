@@ -1,0 +1,178 @@
+<title>Duyệt yêu cầu (điện thoại)</title>
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--no-soft:#FBE9E7;--hold:#A8761C;--hold-soft:#F8EFDE;--dark:#0F1B33;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1512;--hold:#DDAC55;--hold-soft:#241C0C;--dark:#E3E9F2}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1512;--hold:#DDAC55;--hold-soft:#241C0C;--dark:#E3E9F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);padding-inline:18px;padding-block:0 48px}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.02em;margin:26px 0 12px}
+h2{font-size:20px;margin:34px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.strip span{font-size:13.5px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--hold);border-radius:12px;padding:12px 16px;margin:0 0 20px}
+.note b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--hold);margin-bottom:4px}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.opt{border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:14px;display:grid;gap:10px;min-width:0}
+.opt.rec{border-color:var(--ok);background:var(--ok-soft)}
+.k{font-weight:700;font-size:14px}
+.opt .t{font-size:14.5px;font-weight:650}.opt .s{font-size:13.5px;color:var(--mute)}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:300px;background:var(--sunk)}
+.shot img{display:block;width:100%}
+.flab{font-weight:700;color:var(--no);margin:0 0 6px}.flab.a{color:var(--ok)}
+.row3{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;color:var(--mute);max-width:280px;margin-top:6px}
+/* phone */
+.ph{width:280px;height:540px;border:2px solid var(--line);border-radius:26px;background:var(--bg);position:relative;overflow:hidden;font-size:12px;line-height:1.35;flex:none;margin-inline:auto}
+.ph .in{padding:12px 10px 66px;display:grid;gap:8px;align-content:start;height:100%;overflow:hidden}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sunk);border-radius:10px;padding:3px;text-align:center;font-weight:600}
+.tabs span{padding:6px;border-radius:8px;color:var(--mute)}.tabs span.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.chips{display:flex;gap:6px;overflow:hidden;white-space:nowrap}
+.chips span{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 11px;font-weight:600;color:var(--mute)}
+.chips span.on{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+.grp{font-weight:700;display:flex;justify-content:space-between;color:var(--mute);margin-top:2px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:grid;gap:6px}
+.card .hd{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+.card .ty{font-weight:700}.card .am{font-weight:750;white-space:nowrap}
+.card .m{color:var(--mute);font-size:11px}
+.tag{display:inline-block;font-size:10px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--acc-soft);color:var(--acc)}
+.tag.ch{background:var(--hold-soft);color:var(--hold)}
+.bt{display:flex;gap:6px}
+.bt b{flex:1;text-align:center;border-radius:8px;padding:6px;font-weight:700;border:1px solid var(--line);background:var(--paper)}
+.bt b.ok{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+.bt b.no{color:var(--no)}
+.sel{display:flex;gap:8px;align-items:center}
+.cb{width:16px;height:16px;border:1.5px solid var(--mute);border-radius:4px;flex:none}.cb.on{background:var(--ok);border-color:var(--ok);position:relative}
+.cb.on::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:11px;text-align:center;line-height:14px}
+.foot{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:8px 10px;display:flex;gap:6px;align-items:center}
+.foot u{text-decoration:none;color:var(--mute);flex:1;font-weight:600}
+.foot b{border-radius:8px;padding:7px 10px;font-weight:700;border:1px solid var(--line)}
+.foot b.ok{background:var(--dark);color:var(--paper);border-color:var(--dark)}.foot b.no{color:var(--no)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:16px 16px 0 0;padding:10px 12px 12px;display:grid;gap:8px;box-shadow:0 -6px 18px rgba(0,0,0,.3)}
+.sheet .gb{width:34px;height:4px;background:var(--line);border-radius:4px;margin:0 auto}
+.sheet h4{margin:0;font-size:14px}
+.kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.kv span{color:var(--mute)}
+.warn{background:var(--hold-soft);color:var(--hold);border-radius:8px;padding:6px 8px;font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+ol.steps{margin:0 0 22px;padding-left:22px;display:grid;gap:6px}
+.ask{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;font-weight:650}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop Extranet</span><span>Điện thoại · Chức năng › Duyệt yêu cầu</span><span>kích thước: small</span><span>làn kỹ: liên quan tiền (hoàn tiền, phiếu chi)</span><span>ticket: IMP-1221-0023</span></div>
+
+<h1>Duyệt yêu cầu trên điện thoại</h1>
+<div class="note"><b>Bạn nói</b><p>"Tạo bản vẽ cho Duyệt yêu cầu" (bản vẽ cũ bị cắt ở mép phải, chưa có nút Duyệt cho từng yêu cầu).</p></div>
+
+<h2>Bản vẽ cũ</h2>
+<p class="flab">Bản vẽ cũ trong bộ thiết kế điện thoại</p>
+<div class="shot"><img src="preview-duyet-ban-ve-cu.jpg" alt="Bản vẽ cũ của Duyệt yêu cầu, bảng bị cắt ở mép phải"></div>
+<p class="cap">Chỉ thấy cột Loại và một phần cột Nội dung; nhãn lọc cuối ("Từ chối…") bị cắt; không có số tiền, người gửi, nút Duyệt. Bản thật trên điện thoại cũng là bảng (Loại, Nội dung, Chi tiết, Số tiền, Người gửi, Gửi lúc…) nên bị cắt giống vậy.</p>
+
+<h2>Ba cách vẽ lại · chọn 1</h2>
+<div class="grid">
+ <div class="opt rec"><div class="k">A — đề xuất</div>
+  <div class="ph"><div class="in">
+   <div class="tabs"><span class="on">Chờ duyệt (5)</span><span>Đã xử lý</span></div>
+   <div class="chips"><span class="on">Tất cả 5</span><span>Thu chi 4</span><span>Phòng 1</span></div>
+   <div class="grp"><span>Thu chi</span><span>4 yêu cầu</span></div>
+   <div class="card"><div class="hd"><div><span class="tag">Hoàn tiền</span><div class="ty">Hoàn tiền đặt phòng</div></div><div class="am">1.200.000đ</div></div><div class="m">Lễ tân A · 09:12 hôm nay</div><div class="bt"><b class="no">Từ chối</b><b class="ok">Duyệt</b></div></div>
+   <div class="card"><div class="hd"><div><span class="tag ch">Chi</span><div class="ty">Phiếu chi</div></div><div class="am">350.000đ</div></div><div class="m">Lễ tân B · 08:40 hôm nay</div><div class="bt"><b class="no">Từ chối</b><b class="ok">Duyệt</b></div></div>
+   <div class="card"><div class="hd"><div><span class="tag ch">Chi</span><div class="ty">Phiếu chi</div></div><div class="am">120.000đ</div></div><div class="m">Lễ tân B · hôm qua</div><div class="bt"><b class="no">Từ chối</b><b class="ok">Duyệt</b></div></div>
+  </div></div>
+  <div class="t">Mỗi yêu cầu là một thẻ, có nút Từ chối / Duyệt ngay trên thẻ; chạm thân thẻ mở chi tiết; luôn hỏi lại một lần.</div>
+  <div class="s">Nhanh nhất cho người duyệt; có bước hỏi lại để tránh bấm nhầm khi liên quan tiền.</div></div>
+
+ <div class="opt"><div class="k">B</div>
+  <div class="ph"><div class="in">
+   <div class="tabs"><span class="on">Chờ duyệt (5)</span><span>Đã xử lý</span></div>
+   <div class="chips"><span class="on">Tất cả 5</span><span>Thu chi 4</span><span>Phòng 1</span></div>
+   <div class="grp"><span>Thu chi</span><span>Chọn tất cả (4)</span></div>
+   <div class="card"><div class="sel"><i class="cb on"></i><div style="flex:1"><span class="tag">Hoàn tiền</span> <b>1.200.000đ</b><div class="m">Lễ tân A · 09:12</div></div></div></div>
+   <div class="card"><div class="sel"><i class="cb on"></i><div style="flex:1"><span class="tag ch">Chi</span> <b>350.000đ</b><div class="m">Lễ tân B · 08:40</div></div></div></div>
+   <div class="card"><div class="sel"><i class="cb"></i><div style="flex:1"><span class="tag ch">Chi</span> <b>120.000đ</b><div class="m">Lễ tân B · hôm qua</div></div></div></div>
+  </div><div class="foot"><u>Đã chọn 2</u><b class="no">Từ chối</b><b class="ok">Duyệt</b></div></div>
+  <div class="t">Thẻ gọn có ô chọn bên trái; thanh dưới luôn hiện "Từ chối / Duyệt đã chọn" như bản máy tính. Duyệt từng yêu cầu: chọn 1 rồi bấm Duyệt.</div>
+  <div class="s">Giống bản máy tính nhất, duyệt hàng loạt nhanh; nhưng nhiều thao tác hơn khi chỉ duyệt 1 yêu cầu và dễ chọn nhầm.</div></div>
+
+ <div class="opt"><div class="k">C</div>
+  <div class="ph"><div class="in">
+   <div class="tabs"><span class="on">Chờ duyệt (5)</span><span>Đã xử lý</span></div>
+   <div class="chips"><span class="on">Tất cả 5</span><span>Thu chi 4</span><span>Phòng 1</span></div>
+   <div class="grp"><span>Thu chi</span><span>4 yêu cầu</span></div>
+   <div class="card"><div class="hd"><div><span class="tag">Hoàn tiền</span><div class="ty">Hoàn tiền đặt phòng</div></div><div class="am">1.200.000đ</div></div><div class="m">Lễ tân A · 09:12 hôm nay</div><div class="bt"><b>Xem và duyệt ›</b></div></div>
+   <div class="card"><div class="hd"><div><span class="tag ch">Chi</span><div class="ty">Phiếu chi</div></div><div class="am">350.000đ</div></div><div class="m">Lễ tân B · 08:40 hôm nay</div><div class="bt"><b>Xem và duyệt ›</b></div></div>
+   <div class="card"><div class="hd"><div><span class="tag ch">Chi</span><div class="ty">Phiếu chi</div></div><div class="am">120.000đ</div></div><div class="m">Lễ tân B · hôm qua</div><div class="bt"><b>Xem và duyệt ›</b></div></div>
+  </div></div>
+  <div class="t">Thẻ chỉ có "Xem và duyệt"; duyệt/từ chối chỉ nằm trong bảng chi tiết mở từ dưới lên.</div>
+  <div class="s">An toàn nhất vì luôn thấy đủ lý do và số tiền trước khi duyệt; nhưng thêm một lần chạm cho mỗi yêu cầu.</div></div>
+</div>
+
+<h2>Sau khi sửa (cách A) · ba màn</h2>
+<div class="row3">
+ <div><p class="flab a">1. Danh sách</p>
+  <div class="ph"><div class="in">
+   <div class="tabs"><span class="on">Chờ duyệt (5)</span><span>Đã xử lý</span></div>
+   <div class="chips"><span class="on">Tất cả 5</span><span>Thu chi 4</span><span>Phòng 1</span></div>
+   <div class="grp"><span>Thu chi</span><span>4 yêu cầu</span></div>
+   <div class="card"><div class="hd"><div><span class="tag">Hoàn tiền</span><div class="ty">Hoàn tiền đặt phòng</div></div><div class="am">1.200.000đ</div></div><div class="m">Lễ tân A · 09:12 hôm nay</div><div class="bt"><b class="no">Từ chối</b><b class="ok">Duyệt</b></div></div>
+   <div class="card"><div class="hd"><div><span class="tag ch">Chi</span><div class="ty">Phiếu chi</div></div><div class="am">350.000đ</div></div><div class="m">Lễ tân B · 08:40 hôm nay</div><div class="bt"><b class="no">Từ chối</b><b class="ok">Duyệt</b></div></div>
+   <div class="grp"><span>Phòng</span><span>1 yêu cầu</span></div>
+   <div class="card"><div class="hd"><div><span class="tag" style="background:var(--sunk);color:var(--mute)">Phòng</span><div class="ty">Xóa lịch bảo trì · Phòng 201</div></div></div><div class="m">Lễ tân A · hôm qua</div><div class="bt"><b class="no">Từ chối</b><b class="ok">Duyệt</b></div></div>
+  </div></div>
+  <div class="cap">Chạm giữ một thẻ để chọn nhiều; khi có thẻ được chọn, thanh dưới hiện "Từ chối đã chọn / Duyệt đã chọn".</div></div>
+
+ <div><p class="flab a">2. Chi tiết (chạm thân thẻ)</p>
+  <div class="ph"><div class="in">
+   <div class="tabs"><span class="on">Chờ duyệt (5)</span><span>Đã xử lý</span></div>
+   <div class="chips"><span class="on">Tất cả 5</span><span>Thu chi 4</span><span>Phòng 1</span></div>
+   <div class="card"><div class="hd"><div><span class="tag">Hoàn tiền</span><div class="ty">Hoàn tiền đặt phòng</div></div><div class="am">1.200.000đ</div></div></div></div>
+   <div class="dim"></div>
+   <div class="sheet"><div class="gb"></div><h4>Hoàn tiền đặt phòng</h4>
+    <div class="kv"><span>Số tiền</span><b>1.200.000đ</b></div>
+    <div class="kv"><span>Người gửi</span><b>Lễ tân A</b></div>
+    <div class="kv"><span>Gửi lúc</span><b>09:12 hôm nay</b></div>
+    <div class="kv"><span>Đặt phòng</span><b>Xem đặt phòng ›</b></div>
+    <div class="kv"><span>Lý do</span><b>Khách hủy sớm</b></div>
+    <div class="bt"><b class="no">Từ chối</b><b class="ok">Duyệt</b></div></div></div>
+  <div class="cap">Bảng từ dưới lên: số tiền, người gửi, thời gian, đặt phòng liên quan, lý do.</div></div>
+
+ <div><p class="flab a">3. Hỏi lại trước khi duyệt</p>
+  <div class="ph"><div class="in">
+   <div class="tabs"><span class="on">Chờ duyệt (5)</span><span>Đã xử lý</span></div>
+   <div class="chips"><span class="on">Tất cả 5</span><span>Thu chi 4</span><span>Phòng 1</span></div>
+   <div class="card"><div class="hd"><div><span class="tag ch">Chi</span><div class="ty">Phiếu chi</div></div><div class="am">350.000đ</div></div></div></div>
+   <div class="dim"></div>
+   <div class="sheet"><div class="gb"></div><h4>Duyệt phiếu chi 350.000đ?</h4>
+    <div class="warn">Quỹ tiền mặt sẽ trừ 350.000đ ngay sau khi duyệt.</div>
+    <div class="bt"><b>Quay lại</b><b class="ok">Duyệt</b></div></div></div>
+  <div class="cap">Luôn có một bước hỏi lại, ghi số tiền và tác động lên quỹ. Từ chối cũng hỏi lại, có ô lý do.</div></div>
+</div>
+
+<h2>Khi không có yêu cầu</h2>
+<div class="row3"><div class="ph" style="height:260px"><div class="in"><div class="tabs"><span class="on">Chờ duyệt (0)</span><span>Đã xử lý</span></div><div class="chips"><span class="on">Tất cả 0</span><span>Thu chi 0</span><span>Phòng 0</span></div><div class="empty">Không có yêu cầu chờ duyệt</div></div></div>
+<div class="cap" style="margin-top:20px">Thay cho hai bảng trống như bản thật hiện nay.</div></div>
+
+<h2>Thay đổi so với bản cũ</h2>
+<ol class="steps">
+<li>Bỏ bảng nhiều cột, đổi thành thẻ: loại, nội dung, số tiền, người gửi, thời gian; không còn cột bị cắt.</li>
+<li>Tab "Chờ duyệt (số) / Đã xử lý" và các nhãn Tất cả / Thu chi / Phòng nằm một hàng, vuốt ngang nếu thiếu chỗ.</li>
+<li>Thêm nút Từ chối / Duyệt trên thẻ (bản cũ chưa có).</li>
+<li>Thêm bảng chi tiết yêu cầu và bước hỏi lại (bản cũ chưa có).</li>
+<li>Chọn nhiều: chạm giữ để chọn, thanh dưới hiện "Từ chối / Duyệt đã chọn" (bản cũ chỉ có nút Từ chối đã chọn).</li>
+<li>Trạng thái trống: dòng "Không có yêu cầu chờ duyệt".</li>
+<li>Giữ nguyên: ai được duyệt, loại yêu cầu, cách ghi quỹ sau khi duyệt.</li>
+</ol>
+
+<div class="note"><b>Mình nêu ra, không tự quyết</b>
+<p>1. Dữ liệu trong bản vẽ (tên "Lễ tân A/B", số tiền, lý do) chỉ là mẫu.</p>
+<p>2. "Duyệt đã chọn" chưa có trong bản vẽ cũ (chỉ có "Từ chối đã chọn"), nhưng bản máy tính có cả hai nên mình vẽ cả hai.</p>
+<p>3. Mình chưa thấy được yêu cầu thật trên điện thoại (khách sạn đang xem không có yêu cầu chờ), nên các thông tin trong chi tiết (lý do, đặt phòng liên quan) lấy theo bản máy tính, cần kiểm lại khi làm.</p></div>
+
+<div class="ask">Bạn chọn A, B hay C. Sau khi bạn chọn, mình vẽ thành trang trong bộ thiết kế điện thoại và gắn vào ticket IMP-1221-0023.</div>
+</div>

@@ -1,0 +1,131 @@
+<title>Ô thả xuống Nhập Xuất hàng</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--hold:#A8761C;--hold-soft:#F8EFDE;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--hold:#DDAC55;--hold-soft:#241C0C}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--hold:#DDAC55;--hold-soft:#241C0C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);font-variant-numeric:tabular-nums;padding-inline:18px;padding-block:0 40px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:26px 0 12px}
+h2{font-size:21px;font-weight:700;margin:32px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.strip span{font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.said{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.said b,.note b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.said q{font-size:19px;quotes:"“" "”"}
+.mean{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.mopt{border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:12px;display:grid;gap:9px;text-align:left;font:inherit;cursor:pointer}
+.mopt[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.mopt .k{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.mopt .lb{font-size:15px;font-weight:650}
+.frames{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px}
+.fcol{flex:0 0 auto;display:grid;gap:8px;align-content:start}
+.flab{font-size:14.5px;font-weight:700;display:flex;gap:8px;align-items:center}
+.flab.b{color:var(--no)}.flab.a{color:var(--ok)}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--hold-soft);color:var(--hold)}
+.web{width:270px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper)}
+.frames .web{width:300px}
+.web .u{background:var(--sunk);font-family:var(--mono);font-size:11px;color:var(--mute);padding:6px 9px;border-bottom:1px solid var(--line)}
+.web .b{padding:10px;display:grid;gap:8px;font-size:13px;min-height:150px;align-content:start}
+.src{font-size:12.5px;color:var(--mute);max-width:300px}
+ol.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s;display:grid;gap:7px}
+ol.steps li{counter-increment:s;position:relative;padding-left:32px;font-size:17px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--hold);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.note b{color:var(--hold)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.btn{font:650 16px var(--sans);padding:11px 20px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{flex:1 1 260px;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.saved{font-size:14px;color:var(--mute)}
+mark{background:var(--ok-soft);color:inherit;outline:2px solid var(--ok);outline-offset:1px;border-radius:4px}
+/* dropdown drawings */
+.lbl{font-size:11px;color:var(--mute);margin-bottom:2px}
+.sel{display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 9px;font-size:12.5px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.sel.old{border-radius:2px;border-color:var(--mute);font-weight:600}
+.sel.old i{font-style:normal;font-size:11px}
+.sel.new{border-radius:8px}
+.sel.new i{font-style:normal;color:var(--mute);font-size:12px;transform:scaleX(1.3)}
+.list{border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12);margin-top:3px;padding:3px;font-size:12px;background:var(--paper)}
+.list div{padding:5px 8px 5px 22px;border-radius:5px;position:relative}
+.list div.on{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.list div.on::before{content:"✓";position:absolute;left:7px}
+.list .s{padding:4px 8px;border:1px solid var(--line);border-radius:5px;color:var(--mute);margin-bottom:3px}
+.dash{border:1px dashed var(--mute);border-radius:6px;padding:2px 6px;font-size:11px;color:var(--mute);text-align:center}
+@media (max-width:820px){.mean{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop Extranet</span><span>production</span><span>khách sạn: Smoke Test Hotel (ảnh chụp)</span><span>kích thước: small</span><span>ticket: IMP-1018-0002 (đã tạo, chờ bản này)</span></div>
+
+<h1>Ô thả xuống ở Nhập hàng và Xuất hàng (Kho › Quản lý kho)</h1>
+<div class="said"><b>Bạn nói</b><q>sửa lại UIUX ở các phần được khoanh trong màn Nhập hàng &amp; Xuất hàng</q></div>
+
+<h2>Mình hiểu là một trong ba cách · Chọn 1</h2>
+<div class="mean">
+  <button type="button" class="mopt" data-mean="a" aria-pressed="true"><span class="k">A — đề xuất</span>
+    <div class="web"><div class="u">Kho › Quản lý kho › Xuất hàng</div><div class="b">
+      <div><div class="lbl">Trạng thái</div><div class="sel new"><span>Tất cả trạng thái</span><i>⌄</i></div>
+      <div class="list"><div class="on">Tất cả trạng thái</div><div>…</div></div></div></div></div>
+    <span class="lb">Dùng đúng ô thả xuống đã duyệt ở Báo hàng: ô trắng bo góc, mũi tên mảnh, danh sách có dấu tick. Cả hai tab cùng kiểu.</span></button>
+  <button type="button" class="mopt" data-mean="b" aria-pressed="false"><span class="k">B</span>
+    <div class="web"><div class="u">Kho › Quản lý kho › Xuất hàng</div><div class="b">
+      <div><div class="lbl">Trạng thái</div><div class="sel old"><span>Tất cả trạng thái</span><i>▾</i></div>
+      <div class="dash" style="margin-top:6px">chỉ chỉnh mũi tên và lề, danh sách giữ nguyên</div></div></div></div>
+    <span class="lb">Chỉ chỉnh phần khoanh đỏ (mũi tên, độ cao ô). Danh sách mở vẫn theo trình duyệt, không đồng bộ với Quản lý mua hàng.</span></button>
+  <button type="button" class="mopt" data-mean="c" aria-pressed="false"><span class="k">C</span>
+    <div class="web"><div class="u">Kho › Quản lý kho › Xuất hàng</div><div class="b">
+      <div><div class="lbl">Trạng thái</div><div class="sel new"><span>Tất cả trạng thái</span><i>⌄</i></div>
+      <div class="list"><div class="s">Gõ để tìm…</div><div class="on">Tất cả trạng thái</div></div></div></div></div>
+    <span class="lb">Như A, thêm ô gõ tìm trong danh sách. Chưa cần: danh sách chỉ có vài mục, và thiết kế dùng chung chưa chọn ô tìm.</span></button>
+</div>
+
+<h2>Trước và sau (cách A, tab Xuất hàng)</h2>
+<div class="frames">
+  <div class="fcol"><div class="flab b">Trước <span class="chip">Phác thảo — chưa kiểm chứng</span></div>
+    <div class="web"><div class="u">Kho › Quản lý kho › Xuất hàng</div><div class="b">
+      <div><div class="lbl">Khoảng thời gian</div><mark><div class="sel old"><span>Hôm nay</span><i>▾</i></div></mark></div>
+      <div><div class="lbl">Trạng thái</div><mark><div class="sel old"><span>Tất cả trạng thái</span><i>▾</i></div></mark></div>
+      <div class="dash">Từ ngày · Đến ngày · Lấy dữ liệu (giữ nguyên)</div></div></div>
+    <div class="src">Vẽ theo 2 ảnh bạn gửi lúc 18/10/2026: hai ô có khoanh đỏ ở mũi tên. Kiểu chính xác của ô hiện tại mình chưa thấy trực tiếp, bạn nhìn và báo nếu khác.</div></div>
+  <div class="fcol"><div class="flab a">Sau (cách A)</div>
+    <div class="web"><div class="u">Kho › Quản lý kho › Xuất hàng</div><div class="b">
+      <div><div class="lbl">Khoảng thời gian</div><div class="sel new"><span>Hôm nay</span><i>⌄</i></div></div>
+      <div><div class="lbl">Trạng thái</div><div class="sel new"><span>Tất cả trạng thái</span><i>⌄</i></div></div>
+      <div class="dash">Từ ngày · Đến ngày · Lấy dữ liệu (giữ nguyên)</div></div></div>
+    <div class="src">Hai ô cùng chiều cao, viền, bo góc.</div></div>
+  <div class="fcol"><div class="flab a">Sau, khi mở ô "Khoảng thời gian"</div>
+    <div class="web"><div class="u">Kho › Quản lý kho › Nhập hàng</div><div class="b">
+      <div><div class="lbl">Khoảng thời gian</div><div class="sel new"><span>Hôm nay</span><i>⌃</i></div>
+      <div class="list"><div>Tùy chọn khoảng ngày</div><div class="on">Hôm nay</div><div>Tuần này</div><div>Tháng này</div><div>Tháng trước</div><div>Quý này …</div></div></div></div></div>
+    <div class="src">Tab Nhập hàng: chỉ có ô này. Danh sách bo góc, mục đang chọn có dấu tick và nền nhạt. Điện thoại: trượt lên từ đáy màn hình.</div></div>
+</div>
+
+<h2>Thay đổi</h2>
+<ol class="steps"><li>Nhập hàng: ô "Khoảng thời gian" dùng ô thả xuống dùng chung.</li><li>Xuất hàng: "Khoảng thời gian" và "Trạng thái" dùng ô dùng chung, cùng kiểu với nhau.</li><li>Mũi tên mảnh, ô trắng bo góc, danh sách có dấu tick ở mục đang chọn, không còn danh sách xanh dương của hệ điều hành.</li><li>Giữ nguyên các mục, cách lọc, hai ô ngày và nút "Lấy dữ liệu".</li></ol>
+
+<div class="note"><b>Đã có sẵn / chưa rõ</b>Ô thả xuống dùng chung đã duyệt ngày 16/10 (IMP-1016-0003, đang QA) và đã gắn vào 5 tab Quản lý mua hàng (IMP-1016-0004, đang QA). Quản lý kho chưa được gắn. Ba tab còn lại (Điều chuyển, Kiểm kê, Tồn kho) nằm ngoài yêu cầu của bạn; nếu bộ lọc ngày dùng chung thì dev sẽ báo bạn trước khi đổi. Kích thước small nên nút duyệt tạo luôn; ticket IMP-1018-0002 đã có, mình sẽ cập nhật theo lựa chọn của bạn.</div>
+
+<div class="acts">
+  <button type="button" class="btn go" id="ok">✓ Duyệt · cập nhật ticket</button>
+  <button type="button" class="btn" id="chg">✎ Sửa</button>
+  <textarea id="note" placeholder="Cần sửa gì"></textarea>
+  <span class="saved" id="saved"></span>
+</div>
+</div>
+<script>
+(function(){
+ var db=null,me=null,DOC="previews/kho-o-tha-xuong",state={};
+ function paint(){document.getElementById("saved").textContent=state.at?("đã lưu "+new Date(state.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})):"";}
+ async function save(v){var t=document.getElementById("note").value;
+  state=Object.assign({},state,{verdict:v,note:t,choice:(document.querySelector('[data-mean][aria-pressed="true"]')||{dataset:{}}).dataset.mean,by:me,at:new Date().toISOString()});
+  paint(); if(db){try{await db.doc(DOC).set(state);}catch(e){}}}
+ document.addEventListener("click",function(e){
+  var m=e.target.closest("[data-mean]"); if(m){document.querySelectorAll("[data-mean]").forEach(function(x){x.setAttribute("aria-pressed",String(x===m));});return;}
+  if(e.target.id==="ok")save("ok"); if(e.target.id==="chg")save("change");});
+ (async function(){var c=window.claude; if(!c||!c.use)return; db=await c.use("db"); var u=await c.use("user");
+  try{me=u?await u.id():null;}catch(e){} if(db)db.doc(DOC).onSnapshot(function(d){if(d.exists){state=d.data();paint();}},function(){});})();
+})();
+</script>

@@ -1,10 +1,11 @@
 import { useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpDown, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Download, Globe, MoreVertical, Plus, Printer, Search, X } from 'lucide-react';
+import { ArrowUpDown, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Download, Globe, MoreVertical, Plus, Printer, Search, X, Lock } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Btn, Card, Title, ask, toast } from '../ui.jsx';
 import { addDays, ymd } from '../store.jsx';
 import { useBookingCfg } from '../bookingStore.js';
-import { usePlan } from '../planStore.js';
+import { PLAN_IDS, usePlan } from '../planStore.js';
 
 // ponytail: dữ liệu mẫu tạo cố định trong trang (PMS chưa có backend) — nối API khi có PMS
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7) / 9973, pick = (a, s) => a[Math.floor(hash(s) * a.length)];
@@ -77,15 +78,15 @@ const Checks = ({ title, groups, on, set, def }) => <div className="w-[640px] ma
 
 export function Bookings() {
   const [q, setQ] = useState(''), [pre, setPre] = useState('Tất cả đặt phòng'), [f, setF] = useState(F0), [dr, setDr] = useState(F0), [on, setOn] = useState(DEF_COLS), [size, setSize] = useState(10), [page, setPage] = useState(0), [sort, toggle] = useSort({ k: 'id', d: -1 });
-  const t = ymd(new Date()), lc = x => String(x ?? '').toLowerCase(), apply = (v, close) => { setF(v); setDr(v); setPage(0); close?.(); };
-  const rows = useMemo(() => BOOK.filter(r => lc(r.id + r.guest + r.ota).includes(lc(q)) && PRE[pre](r, t) && (!f.from || `${r.arr}T${r.at}` >= f.from) && (!f.to || `${r.arr}T${r.at}` <= f.to) && (!f.src.length || f.src.includes(r.src)) && (f.stt === 'Tất cả' || STT[f.stt].includes(r.st))
+  const free = usePlan() === 'free', t = ymd(new Date()), keep = free ? addDays(t, -122) : '', lc = x => String(x ?? '').toLowerCase(), apply = (v, close) => { setF(v); setDr(v); setPage(0); close?.(); };
+  const rows = useMemo(() => BOOK.filter(r => lc(r.id + r.guest + r.ota).includes(lc(q)) && PRE[pre](r, t) && (!keep || r.arr >= keep) && (!f.from || `${r.arr}T${r.at}` >= f.from) && (!f.to || `${r.arr}T${r.at}` <= f.to) && (!f.src.length || f.src.includes(r.src)) && (f.stt === 'Tất cả' || STT[f.stt].includes(r.st))
     && (f.rm === 'Tất cả' || (f.rm === 'Đã xếp') === (r.room !== 'N/A')) && (f.rt === 'Tất cả' || r.rtype === f.rt) && lc(r.guest).includes(lc(f.name)) && lc(r.id).includes(lc(f.code)))
-    .sort((a, b) => sort.d * String(a[sort.k]).localeCompare(String(b[sort.k]), 'vi')), [q, pre, f, sort]), cols = BCOLS.filter(c => on.includes(c.k)), view = rows.slice(page * size, page * size + size),
+    .sort((a, b) => sort.d * String(a[sort.k]).localeCompare(String(b[sort.k]), 'vi')), [q, pre, f, sort, keep]), cols = BCOLS.filter(c => on.includes(c.k)), view = rows.slice(page * size, page * size + size),
     n = (f.from || f.to ? 1 : 0) + (f.src.length ? 1 : 0) + ['stt', 'rm', 'rt'].filter(k => f[k] !== 'Tất cả').length + (f.name ? 1 : 0) + (f.code ? 1 : 0);
   const chip = (on, label, click) => <button key={label} type="button" onClick={click} className={`px-2.5 py-1 rounded-full border text-xs ${on ? 'bg-ink text-white border-ink' : 'bg-white text-slate-600 border-slate-200 hover:border-ink'}`}>{label}</button>;
   const H = ({ children }) => <div className="text-xs font-semibold tracking-wide text-slate-500 mb-2">{children}</div>, up = p => setDr({ ...dr, ...p });
   const sel = (l, k, opts) => <select className="field !py-2" value={dr[k]} onChange={e => up({ [k]: e.target.value })}>{['Tất cả', ...opts].map(o => <option key={o} value={o}>{l}: {o}</option>)}</select>;
-  return <>    <Card className="p-4 mb-5 flex items-center gap-3 max-md:flex-wrap max-md:gap-2"><label className="relative w-72 max-md:w-full max-md:basis-full"><Search className="w-4 h-4 absolute left-3.5 top-[14px] text-slate-400" /><input className="field !pl-10 !h-11" placeholder="Tìm mã đặt phòng..." value={q} onChange={e => { setQ(e.target.value); setPage(0); }} /></label>
+  return <>    {free && <p className="mb-3 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-800">Gói Miễn phí chỉ lưu dữ liệu 4 tháng gần nhất. Nâng cấp để xem toàn bộ lịch sử.</p>}<Card className="p-4 mb-5 flex items-center gap-3 max-md:flex-wrap max-md:gap-2"><label className="relative w-72 max-md:w-full max-md:basis-full"><Search className="w-4 h-4 absolute left-3.5 top-[14px] text-slate-400" /><input className="field !pl-10 !h-11" placeholder="Tìm mã đặt phòng..." value={q} onChange={e => { setQ(e.target.value); setPage(0); }} /></label>
       <Pop label={`Bộ lọc${n ? ` (${n})` : ''}`}>{close => <div className="w-[640px] max-w-full space-y-3.5">
         <div><H>NGÀY</H><div className="grid grid-cols-[1fr_auto_1fr] max-md:grid-cols-1 items-center gap-2"><input type="datetime-local" title="Từ ngày giờ" className="field !py-2" value={dr.from} onChange={e => up({ from: e.target.value })} /><span className="text-slate-400 max-md:hidden">→</span><input type="datetime-local" title="Đến ngày giờ" className="field !py-2" value={dr.to} onChange={e => up({ to: e.target.value })} /></div>
           <div className="flex flex-wrap gap-1.5 mt-2">{[['Hôm nay', t, t], ['Ngày mai', addDays(t, 1), addDays(t, 1)], ['7 ngày tới', t, addDays(t, 6)], ['Tháng này', t.slice(0, 8) + '01', ymd(new Date(+t.slice(0, 4), +t.slice(5, 7), 0))]].map(([l, a, b]) => chip(dr.from === a + 'T00:00' && dr.to === b + 'T23:59', l, () => up({ from: a + 'T00:00', to: b + 'T23:59' })))}</div></div>
@@ -113,7 +114,8 @@ const GF0 = { kind: 'Tất cả', tier: 'Tất cả', nat: 'Tất cả', name: '
 const GCOLS = [{ k: 'name', l: 'Tên khách', s: 1 }, { k: 'grp', l: 'Đoàn / Lẻ' }, { k: 'tier', l: 'Hạng', s: 1 }, { k: 'phone', l: 'SĐT' }, { k: 'email', l: 'Email' }, { k: 'doc', l: 'CMND/Hộ chiếu' }, { k: 'nat', l: 'Quốc tịch' }, { k: 'type', l: 'Loại khách' }, { k: 'stays', l: 'Số lần lưu trú', s: 1 }, { k: 'last', l: 'Lần gần nhất', s: 1 }];
 
 export function Guests() {
-  const paid = usePlan() !== 'free', GC = paid ? GCOLS : GCOLS.filter(c => c.k !== 'tier' && c.k !== 'type');
+  const nav = useNavigate();
+  const paid = PLAN_IDS.indexOf(usePlan()) >= 2, GC = paid ? GCOLS : GCOLS.filter(c => c.k !== 'tier' && c.k !== 'type');
   const [q, setQ] = useState(''), [f, setF] = useState(GF0), [dr, setDr] = useState(GF0), [list, setList] = useState(GUEST), [on, setOn] = useState(GCOLS.map(c => c.k)), [size, setSize] = useState(10), [page, setPage] = useState(0), [sort, toggle] = useSort({ k: 'name', d: 1 }), [dlg, setDlg] = useState(null), [menu, setMenu] = useState(null);
   const rows = useMemo(() => list.map(g => ({ ...g, tier: TIER(g.stays) })).filter(g => (f.tier === 'Tất cả' || g.tier === f.tier) && (f.nat === 'Tất cả' || g.nat === f.nat) && (f.kind === 'Tất cả' || g.type === f.kind) && g.name.toLowerCase().includes(f.name.trim().toLowerCase()) && `${g.phone} ${g.doc}`.toLowerCase().includes(f.contact.trim().toLowerCase()) && `${g.name} ${g.phone} ${g.email} ${g.doc}`.toLowerCase().includes(q.trim().toLowerCase())).sort((a, b) => sort.d * (typeof a[sort.k] === 'number' ? a[sort.k] - b[sort.k] : String(a[sort.k]).localeCompare(String(b[sort.k]), 'vi'))), [list, f, q, sort]);
   const apply = (v, close) => { setF(v); setDr(v); setPage(0); close?.(); }, up = p => setDr({ ...dr, ...p }), n = ['kind', 'tier', 'nat'].filter(k => f[k] !== 'Tất cả').length + (f.name ? 1 : 0) + (f.contact ? 1 : 0), H = ({ children }) => <div className="text-xs font-semibold tracking-wide text-slate-500 mb-2">{children}</div>,
@@ -122,6 +124,8 @@ export function Guests() {
   const save = () => { if (!dlg.name.trim()) return toast('Nhập tên khách', true); const g = { ...dlg, name: dlg.name.trim() }; setList(dlg.id ? list.map(x => x.id === dlg.id ? g : x) : [{ ...g, id: 'g' + Date.now(), stays: 0, last: '' }, ...list]); setDlg(null); toast(dlg.id ? 'Đã lưu khách' : 'Đã thêm khách'); };
   const cell = (g, k) => k === 'name' ? <span className="inline-flex items-center gap-2"><b>{g.name}</b></span> : k === 'grp' ? (g.type === 'Khách đoàn' ? <Pill cls="bg-amber-50 text-amber-700">Đoàn</Pill> : <Pill cls="bg-slate-100 text-slate-700">Lẻ</Pill>) : k === 'type' ? <Pill cls={g.type === 'Khách đoàn' ? 'bg-amber-50 text-amber-700' : g.type === 'Khách công ty' ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-700'}>{g.type}</Pill> : k === 'tier' ? <Pill>{g.tier}</Pill> : k === 'last' ? (g.last ? dmy(g.last) : '—') : k === 'stays' ? g.stays : (g[k] || '—');
   return <><Title keep t="Quản lý khách" sub="Tìm kiếm và quản lý khách lẻ, khách đoàn từ tất cả các nguồn." />
+    {!paid && <div className="relative mb-5 rounded-xl border border-amber-200 bg-amber-50/50 p-4 max-md:p-3"><div aria-hidden className="grid grid-cols-4 gap-3 opacity-50 blur-[1.5px] select-none">{TIERS.map(t => <div key={t} className="rounded-lg bg-white border p-4 max-md:p-2"><div className="text-xs text-slate-500">{t}</div><div className="text-2xl max-md:text-lg font-bold text-ink">{cnt(t)}</div></div>)}</div>
+      <div className="absolute inset-0 flex items-center justify-center gap-3 max-md:flex-col max-md:gap-2 px-4 text-center"><span className="inline-flex items-center gap-2 text-sm font-semibold text-amber-900"><Lock className="w-4 h-4" />Phân hạng & loại khách thân thiết có từ gói Nâng cao</span><button type="button" onClick={() => nav('/plans/checkout/max?y=1&r=10')} className="h-9 px-4 rounded-lg bg-amber-400 text-navy-900 text-sm font-bold hover:bg-amber-300">Nâng cấp ngay</button></div></div>}
     {paid && <div className="grid grid-cols-4 gap-5 max-md:gap-3 mb-5">{TIERS.map(t => <Card key={t} className="p-5 max-md:p-4"><div className="text-xs text-slate-500">{t}</div><div className="text-2xl font-bold text-ink mt-1">{cnt(t)}</div></Card>)}</div>}
     <div className="flex items-center gap-3 mb-4 max-md:flex-wrap max-md:gap-2"><label className="relative w-72 max-md:w-full max-md:basis-full"><Search className="w-4 h-4 absolute left-3.5 top-[14px] text-slate-400" /><input className="field !pl-10 !h-11" placeholder="Tìm tên, SĐT, email, giấy tờ..." value={q} onChange={e => { setQ(e.target.value); setPage(0); }} /></label><Pop label={`Bộ lọc${n ? ` (${n})` : ''}`}>{close => <div className="w-[640px] max-w-full space-y-3.5">
         <div><H>LOẠI KHÁCH</H><div className="flex flex-wrap gap-1.5">{['Khách lẻ', 'Khách đoàn', 'Khách công ty'].map(o => chip(dr.kind === o, o, () => up({ kind: dr.kind === o ? 'Tất cả' : o })))}</div></div>

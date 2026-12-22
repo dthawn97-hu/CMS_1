@@ -1,0 +1,151 @@
+<title>Cột Trạng thái hạng phòng</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#6B7A7E;--line:#DCE4E4;
+ --acc:#23467E;--acc-soft:#E8EEF7;--ok:#0B7A48;--ok-soft:#E4F2EA;--no:#BF362B;--no-soft:#FBE7E4;--hold:#A8761C;--hold-soft:#F8EFDE;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1311;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#7E8D91;--line:#263133;--acc:#7EA6E0;--acc-soft:#16233A;--ok:#3FC084;--ok-soft:#0F281D;--no:#FF7B6C;--no-soft:#2A1311;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);font-variant-numeric:tabular-nums;padding-inline:18px;padding-block:0 40px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:26px 0 12px;text-wrap:balance}
+h2{font-size:21px;font-weight:700;margin:32px 0 12px}
+.strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.strip span{font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--mute)}
+.said{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.said b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.said q{font-size:19px;quotes:"“" "”"}
+.mean{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.mopt{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:12px;display:grid;gap:9px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0;align-content:start}
+.mopt[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.mopt .k{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.mopt .lb{font-size:15px;font-weight:650}
+.web{width:100%;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper);min-width:0}
+.web .u{background:var(--sunk);font-family:var(--mono);font-size:11px;color:var(--mute);padding:6px 9px;border-bottom:1px solid var(--line)}
+.web .b{padding:10px;font-size:13px}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--hold-soft);color:var(--hold)}
+.flab{font-size:14.5px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.flab.b{color:var(--no)}
+.src{font-size:12.5px;color:var(--mute);margin-top:6px}
+ol.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s;display:grid;gap:7px}
+ol.steps li{counter-increment:s;position:relative;padding-left:32px;font-size:17px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--hold);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.note b.t{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hold);margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.btn{font:650 16px var(--sans);padding:11px 20px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{flex:1 1 260px;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.saved{font-size:14px;color:var(--mute)}
+.tiny{font-size:13px;color:var(--mute);margin:0 0 18px}
+@media (max-width:820px){.mean{grid-template-columns:1fr}}
+
+/* status-cell drawings */
+.st{display:grid;font-size:11px;line-height:1.3}
+.st .r{display:grid;grid-template-columns:1.2fr 1.1fr;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 4px;min-height:56px}
+.st .h{color:var(--mute);font-size:9px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;min-height:0;padding-block:5px}
+.st .nm{font-weight:650}
+.st small{display:block;color:var(--mute);font-size:9.5px}
+.pl{display:inline-flex;align-items:center;gap:4px;border-radius:99px;font-size:10px;font-weight:600;padding:2px 9px;white-space:nowrap;border:1px solid transparent}
+.pl.on{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.pl.cn{background:transparent;color:var(--ok);border-color:var(--ok)}
+.pl.er{background:var(--no-soft);color:var(--no);border-color:var(--no)}
+.rf{display:inline-block;width:13px;height:13px;border:1.5px solid var(--ink);border-radius:50%;vertical-align:middle}
+.old .cell{display:grid;gap:5px;justify-items:center}
+.old .cell .row2{display:flex;align-items:center;gap:6px}
+.fix .cell{display:grid;gap:5px;justify-items:start}
+.fix .pl{width:112px;justify-content:flex-start}
+.fix .pl .sp{margin-left:auto}
+.ctr .cell{display:grid;gap:5px;justify-items:center}
+.ctr .pl{width:112px;justify-content:center}
+.one .cell{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.dot.r{background:var(--no)}
+.tx{display:inline-flex;align-items:center;gap:4px}
+.tx.ok{color:var(--ok)}.tx.no{color:var(--no)}
+mark{background:var(--ok-soft);color:inherit;outline:2px solid var(--ok);outline-offset:1px;border-radius:4px}
+</style>
+<div class="wrap">
+<div class="strip"><span>Bellhop · Extranet</span><span>Cấu hình → Cấu hình Phòng &amp; Giá → cột Trạng thái</span><span>kích thước: micro</span><span>làm nhanh: tạo luôn</span></div>
+
+<h1>Cột Trạng thái: hai nhãn "Hoạt động" và "Kết nối" đang lệch nhau</h1>
+<div class="said"><b>Bạn nói</b><q>BUG-1012-0008 đã được, nhưng còn Hoạt động và Kết nối làm như vậy đang hơi lệch và trông khó chịu.</q></div>
+
+<div class="note"><b class="t">Em thấy gì trong ảnh</b>Trong cột Trạng thái, mỗi hạng phòng có hai nhãn xếp dọc nhưng <b style="display:inline;font-family:inherit;letter-spacing:0;text-transform:none;font-size:inherit;color:inherit">độ rộng mỗi nhãn một khác</b> ("Hoạt động" ngắn, "Đã kết nối" dài hơn), cả hai canh giữa nên mép trái và mép phải nhảy qua lại giữa các dòng. Với hạng phòng lỗi, nhãn "Lỗi" còn kèm nút làm mới ↻ nằm <b style="display:inline;font-family:inherit;letter-spacing:0;text-transform:none;font-size:inherit;color:inherit">ngoài</b> nhãn, đẩy nhãn lệch sang trái so với các dòng khác.</div>
+
+<h2>Bạn chọn một cách · Chọn 1</h2>
+<p class="tiny">Hình vẽ lại theo ảnh bạn gửi (Phòng Deluxe: Hoạt động + Lỗi; Phòng_01: Hoạt động + Đã kết nối). Chỉ vẽ hai cột liên quan.</p>
+<div class="mean">
+
+  <button type="button" class="mopt" data-mean="a" aria-pressed="true"><span class="k">A — đề xuất</span>
+    <div class="web"><div class="u">Trạng thái · canh trái, cùng độ rộng</div><div class="b"><div class="st fix">
+      <div class="r h"><span>Hạng phòng</span><span>Trạng thái</span></div>
+      <div class="r"><span><span class="nm">Phòng Deluxe</span><small>Deluxe Room · DLX</small></span><span class="cell"><span class="pl on">Hoạt động</span><span class="pl er">⊗ Lỗi <i class="rf sp"></i></span></span></div>
+      <div class="r"><span><span class="nm">Phòng_01</span><small>Phòng_01 · P_01</small></span><span class="cell"><span class="pl on">Hoạt động</span><span class="pl cn">✓ Đã kết nối</span></span></div>
+      <div class="r"><span><span class="nm">Suite</span><small>Phòng Suite · S-03</small></span><span class="cell"><span class="pl on">Hoạt động</span><span class="pl cn">✓ Đã kết nối</span></span></div>
+    </div></div></div>
+    <span class="lb">Hai nhãn <b>cùng độ rộng</b>, <b>canh trái thẳng mép</b>. Nút làm mới nằm <b>trong</b> nhãn Lỗi, sát mép phải, không đẩy nhãn. Gọn, các hàng giống hệt nhau.</span></button>
+
+  <button type="button" class="mopt" data-mean="b" aria-pressed="false"><span class="k">B</span>
+    <div class="web"><div class="u">Trạng thái · canh giữa, cùng độ rộng</div><div class="b"><div class="st ctr">
+      <div class="r h"><span>Hạng phòng</span><span style="text-align:center">Trạng thái</span></div>
+      <div class="r"><span><span class="nm">Phòng Deluxe</span><small>Deluxe Room · DLX</small></span><span class="cell"><span class="pl on">Hoạt động</span><span class="pl er">⊗ Lỗi <i class="rf"></i></span></span></div>
+      <div class="r"><span><span class="nm">Phòng_01</span><small>Phòng_01 · P_01</small></span><span class="cell"><span class="pl on">Hoạt động</span><span class="pl cn">✓ Đã kết nối</span></span></div>
+      <div class="r"><span><span class="nm">Suite</span><small>Phòng Suite · S-03</small></span><span class="cell"><span class="pl on">Hoạt động</span><span class="pl cn">✓ Đã kết nối</span></span></div>
+    </div></div></div>
+    <span class="lb">Giống A nhưng <b>canh giữa</b> cột (như hiện nay), cùng độ rộng. Nút làm mới nằm trong nhãn Lỗi. Giữ cảm giác cũ nhất.</span></button>
+
+  <button type="button" class="mopt" data-mean="c" aria-pressed="false"><span class="k">C</span>
+    <div class="web"><div class="u">Trạng thái · một dòng, không khung</div><div class="b"><div class="st one">
+      <div class="r h"><span>Hạng phòng</span><span>Trạng thái</span></div>
+      <div class="r"><span><span class="nm">Phòng Deluxe</span><small>Deluxe Room · DLX</small></span><span class="cell"><span class="tx"><i class="dot"></i>Hoạt động</span><span class="tx no">⊗ Lỗi kết nối <i class="rf"></i></span></span></div>
+      <div class="r"><span><span class="nm">Phòng_01</span><small>Phòng_01 · P_01</small></span><span class="cell"><span class="tx"><i class="dot"></i>Hoạt động</span><span class="tx ok">✓ Đã kết nối</span></span></div>
+      <div class="r"><span><span class="nm">Suite</span><small>Phòng Suite · S-03</small></span><span class="cell"><span class="tx"><i class="dot"></i>Hoạt động</span><span class="tx ok">✓ Đã kết nối</span></span></div>
+    </div></div></div>
+    <span class="lb">Bỏ khung nhãn, chỉ <b>chấm màu và chữ</b>, xếp một dòng. Nhẹ mắt nhất nhưng <b>lỗi ít nổi</b> hơn, và hàng hẹp sẽ rớt dòng.</span></button>
+</div>
+
+<h2>Trước và sau</h2>
+<div class="flab b">Trước (hiện tại) <span class="chip">Vẽ lại từ ảnh bạn gửi</span></div>
+<div class="web"><div class="u">Trạng thái · lệch</div><div class="b"><div class="st old">
+  <div class="r h"><span>Hạng phòng</span><span style="text-align:center">Trạng thái</span></div>
+  <div class="r"><span><span class="nm">Phòng Deluxe</span><small>Deluxe Room · DLX</small></span><span class="cell"><span class="pl on">Hoạt động</span><span class="row2"><span class="pl er">⊗ Lỗi</span><i class="rf"></i></span></span></div>
+  <div class="r"><span><span class="nm">Phòng_01</span><small>Phòng_01 · P_01</small></span><span class="cell"><span class="pl on">Hoạt động</span><span class="pl cn">✓ Đã kết nối</span></span></div>
+</div></div></div>
+<div class="src">Ảnh bạn gửi · hai nhãn khác độ rộng và canh giữa, nút làm mới nằm ngoài nhãn Lỗi nên hàng lỗi lệch so với hàng khác.</div>
+
+<h2>Thay đổi (cách A)</h2>
+<ol class="steps">
+  <li>Hai nhãn "Hoạt động" và nhãn Kết nối ("Đã kết nối" / "Lỗi") có <b>cùng độ rộng và cùng chiều cao</b>.</li>
+  <li>Cả hai <b>canh trái thẳng mép</b> trong cột Trạng thái; mọi hạng phòng giống hệt nhau, không nhảy qua lại.</li>
+  <li>Nút làm mới ↻ nằm <b>trong</b> nhãn "Lỗi", sát mép phải nhãn, không đẩy nhãn lệch.</li>
+  <li>Màu, chữ và ý nghĩa các trạng thái giữ nguyên (xanh hoạt động, xanh viền đã kết nối, đỏ lỗi).</li>
+  <li>Vẫn vừa khung laptop không cuộn ngang; cột không rộng thêm.</li>
+</ol>
+
+<div class="note"><b class="t">Đã có sẵn</b>Cột Trạng thái đã gộp "Hoạt động" và "Kết nối" ở BUG-1012-0008 (đã deployed). Ticket này chỉ chỉnh căn lề và độ rộng nhãn trong cột, không đổi dữ liệu và không đổi thông tin hiển thị.</div>
+
+<div class="acts">
+  <button type="button" class="btn go" id="ok">✓ Duyệt · tạo luôn</button>
+  <button type="button" class="btn" id="chg">✎ Sửa</button>
+  <textarea id="note" placeholder="Cần sửa gì"></textarea>
+  <span class="saved" id="saved"></span>
+</div>
+</div>
+<script>
+(function(){
+ var db=null,me=null,DOC="previews/cot-trang-thai-hang-phong",state={};
+ function paint(){var s=document.getElementById("saved");
+  s.textContent=state.at?("đã lưu "+new Date(state.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+(state.verdict==="ok"?" · đã duyệt, cách "+String(state.choice||"").toUpperCase():" · cần sửa")):"";
+  document.getElementById("ok").setAttribute("aria-pressed",String(state.verdict==="ok"));}
+ async function save(v){var t=document.getElementById("note").value;
+  state=Object.assign({},state,{verdict:v,note:t,choice:(document.querySelector('[data-mean][aria-pressed="true"]')||{dataset:{}}).dataset.mean,by:me,at:new Date().toISOString()});
+  paint(); if(db){try{await db.doc(DOC).set(state);}catch(e){}}}
+ document.addEventListener("click",function(e){
+  var m=e.target.closest("[data-mean]"); if(m){document.querySelectorAll("[data-mean]").forEach(function(x){x.setAttribute("aria-pressed",String(x===m));});return;}
+  if(e.target.id==="ok")save("ok"); if(e.target.id==="chg")save("change");});
+ (async function(){var c=window.claude; if(!c||!c.use)return; db=await c.use("db"); var u=await c.use("user");
+  try{me=u?await u.id():null;}catch(e){} if(db)db.doc(DOC).onSnapshot(function(d){if(d.exists){state=d.data();paint();}},function(){});})();
+})();
+</script>

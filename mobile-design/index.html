@@ -496,12 +496,12 @@ const MAP=[
  ['Đặt phòng – Danh sách','bookings',{tab:2}],
  ['Quản lý khách','guests',{tab:3}],
  ['Buồng phòng','housekeeping',{tab:3}],
- ['Duyệt yêu cầu','approvals',{tab:3}],
+ ['Duyệt yêu cầu','approvals-the',{tab:3}],
  ['Nhà hàng – Gọi món','fnb',{tab:3}],
  ['Kho – Cấu hình','stock-1',{tab:3},'Kho – Cấu hình · Danh sách kho'],
  ['Kho – Nhập/Xuất/Tồn','stock-2',{tab:3}],
  ['Kho – Mua hàng','stock-3',{tab:3}],
- ['Tạo hóa đơn','pos',{tab:3}],
+ ['Tạo hóa đơn','pos-the',{tab:3}],
  ['Email – Chiến dịch','email-1',{tab:3}],
  ['Email – Lịch sử','email-2',{tab:3}],
  ['Email – Cấu hình SMTP','email-3',{tab:3}],
@@ -531,6 +531,7 @@ const MAP=[
 const DROP=['Dịch vụ – Thêm nhóm','Cấu hình phòng – Phòng/Giường: theo hạng','Nhà hàng – Bàn & Đơn','Bán hàng tại quầy'];
 // khung mới chèn thêm sau một khung có sẵn
 const ADD=[
+ ['Giá thông minh – Tạo/Sửa',[['Giá thông minh – Tạo/Sửa · Công thức',()=>SH('ext-dyn-new',{tab:3,st:560})],['Giá thông minh – Tạo/Sửa · Hạng phòng',()=>SH('ext-dyn-new',{tab:3,st:1500})],['Giá thông minh – Tạo/Sửa · Cuối trang',()=>SH('ext-dyn-new',{tab:3,st:9999})]]],
  ['Kho – Cấu hình',[
   ['Kho – Cấu hình · Chi tiết kho',()=>SH('stock-kho-ct',{tab:3})],
   ['Kho – Cấu hình · Thêm kho',()=>SH('stock-kho-moi',{tab:3})],
@@ -572,6 +573,10 @@ const ADD=[
  ['Kho – Mua hàng',[['Kho – Mua hàng · Quẹt trái (Tạo đơn / In / Xoá)',()=>SH('stock-3',{tab:3,hash:'swipe'})]]],
  ['Đồng bộ CMS',[['Đồng bộ CMS – Chọn kênh OTA',()=>SH('ext-sync',{tab:3,over:OVF('ov-sync-kenh')})],['Đồng bộ CMS – Tìm kênh OTA',()=>SH('ext-sync',{tab:3,over:OVF('ov-sync-kenh-tim')})]]],
  ['Quản lý khách',[['Quản lý khách – Quẹt trái (Sửa / Xoá)',()=>SH('guests',{tab:3,hash:'swipe'})],['Quản lý khách – Sửa khách',()=>SH('guests',{tab:3,st:640,over:OVF('ov-gst-sua')})],['Quản lý khách – Xoá khách',()=>SH('guests',{tab:3,st:640,over:OVF('ov-gst-xoa')})]]],
+ ['Hồ sơ khách sạn – Vận hành',[['Cài đặt chung – Chọn mục (˅)',()=>SH('cai-kenh',{back:1,st:640,over:OVF('ov-cai-chon')})],['Cài đặt chung – Kênh liên lạc',()=>SH('cai-kenh',{back:1})],['Cài đặt chung – Widget',()=>SH('cai-widget',{back:1})],['Cài đặt chung – Cấu hình AI',()=>SH('cai-ai',{back:1})],['Cài đặt chung – Gói dịch vụ',()=>SH('cai-goi',{back:1})],['Cài đặt chung – Nhân viên',()=>SH('cai-nv',{back:1})],['Cài đặt chung – Thông báo',()=>SH('cai-tb',{back:1})],['Cài đặt chung – Kết nối kênh',()=>SH('cai-kn',{back:1})]]],
+ ['Duyệt yêu cầu',[['Duyệt yêu cầu – Chọn nhiều',()=>SH('approvals-the',{tab:3,hash:'chon'})],['Duyệt yêu cầu – Chi tiết',()=>SH('approvals-the',{tab:3,st:640,over:OVF('ov-duyet-ct')})],['Duyệt yêu cầu – Hỏi lại trước khi duyệt',()=>SH('approvals-the',{tab:3,st:640,over:OVF('ov-duyet-xn')})]]],
+ ['Nhà hàng – Gọi món',[['Nhà hàng – Chọn mục (Sơ đồ bàn ˅)',()=>SH('fnb',{tab:3,st:640,over:OVF('ov-fnb-tab')})],['Nhà hàng – Đơn hàng',()=>SH('fnb-don',{tab:3})],['Nhà hàng – Thực đơn',()=>SH('fnb-menu',{tab:3})],['Nhà hàng – Nguyên vật liệu',()=>SH('fnb-nvl',{tab:3})]]],
+ ['Tạo hóa đơn',[['Tạo hóa đơn – Đơn hiện tại',()=>SH('pos-the',{tab:3,st:640,over:OVF('ov-pos-don')})],['Tạo hóa đơn – Thanh toán',()=>SH('pos-the',{tab:3,st:640,over:OVF('ov-pos-tt')})],['Tạo hóa đơn – Đã thanh toán',()=>SH('pos-da-tt',{tab:3})]]],
  ['Máy in – Biểu mẫu',[['Biểu mẫu – Soạn thảo (toàn màn hình)',()=>SH('bieu-mau-edit',{full:1})],['Biểu mẫu – Chèn trường dữ liệu',()=>SH('bieu-mau-sheet',{full:1})]]],
 ];
 S.forEach(sc=>{
