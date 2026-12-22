@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowRight, BarChart3, Check, Clock, Crown, FileText, Link2, Lock, Package, ShieldCheck, Sparkles, UtensilsCrossed, Wallet, Zap, TrendingUp, Gift, CreditCard } from 'lucide-react';
+import { ArrowRight, BarChart3, Check, Clock, Crown, FileText, Link2, Lock, Package, ShieldCheck, Sparkles, UtensilsCrossed, Wallet, Zap, TrendingUp, Gift } from 'lucide-react';
 import { PLAN_IDS, PLAN_NAMES, usePlan } from '../planStore.js';
 
 // Trang giới thiệu tính năng đang bị khoá theo gói: bấm mục khoá ở menu sẽ vào đây, nút nâng cấp dẫn sang /plans
@@ -42,12 +42,6 @@ more('Duyệt yêu cầu', [ShieldCheck, 'Mọi thay đổi nhạy cảm đều 
 more('Quản lý khuyến mãi', [Gift, 'Tạo ưu đãi, đo hiệu quả từng chương trình', 'Tạo mã khuyến mãi theo % hoặc số tiền, đặt thời gian áp dụng và xem đã có bao nhiêu lượt dùng. Có từ gói Nâng cao.',
   [['Mã khuyến mãi', 'Giảm theo % hoặc theo số tiền'], ['Thời gian áp dụng', 'Tự bật và tự hết hạn theo ngày'], ['Bật / tạm dừng', 'Dừng ngay khi không cần nữa'], ['Theo dõi lượt dùng', 'Biết chương trình nào hiệu quả']],
   [['Kéo khách đặt sớm', 'Ưu đãi đúng thời điểm vắng khách.'], ['Giữ khách quay lại', 'Mã riêng cho khách thân thiết.'], ['Đo được hiệu quả', 'Số lượt dùng cho từng chương trình.']], ['Khách sạn bán trực tiếp', 'Homestay', 'Bộ phận kinh doanh']]);
-more('Bellhop Payment', [CreditCard, 'Nhận thanh toán online ngay trong hệ thống', 'Khách thanh toán qua cổng online, tiền được đối soát tự động với đặt phòng. Có từ gói Nâng cao.',
-  [['Link thanh toán', 'Gửi cho khách qua tin nhắn hoặc email'], ['QR chuyển khoản', 'Hiển thị tại quầy hoặc trên màn hình khách'], ['Đối soát tự động', 'Giao dịch khớp với đặt phòng']],
-  [['Thu tiền nhanh', 'Khách trả trước mà không cần đến quầy.'], ['Ít sai sót', 'Giao dịch tự khớp, không đối chiếu tay.'], ['Giảm no-show', 'Thu cọc trước khi khách đến.']], ['Khách sạn bán trực tiếp', 'Khách sạn thu cọc', 'Kế toán']]);
-more('Bellhop Invoice', [FileText, 'Hoá đơn điện tử phát hành thẳng từ đặt phòng', 'Lập, phát hành và gửi hoá đơn điện tử cho khách mà không phải nhập lại thông tin. Có từ gói Nâng cao.',
-  [['Lập từ đặt phòng', 'Tự điền thông tin khách và dịch vụ'], ['Phát hành điện tử', 'Đúng quy định thuế'], ['Gửi cho khách', 'Qua email, kèm file PDF'], ['Quản lý và huỷ / thay thế', 'Theo dõi trạng thái từng hoá đơn']],
-  [['Không nhập lại', 'Dữ liệu lấy từ đặt phòng và folio.'], ['Đúng quy định', 'Tuân thủ quy định hoá đơn điện tử.'], ['Tra cứu nhanh', 'Tìm lại hoá đơn bất kỳ lúc nào.']], ['Kế toán', 'Lễ tân', 'Khách đoàn, công ty']]);
 // bản xem trước màn thật (làm mờ, không bấm được) đặt ngay trong trang giới thiệu
 // màn nhúng có thể khoá cuộn cả trang (vd. Lịch phòng) — đặt sau màn đó trong cùng Suspense để mở khoá lại
 const Unlock = () => { useEffect(() => { document.documentElement.style.overflow = ''; }, []); return null; };

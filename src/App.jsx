@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState, useEffect } from 'react';
 import { Link, NavLink, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { CalendarCheck, Map as MapIcon, Users, BedDouble, UtensilsCrossed, ShoppingCart, ClipboardList, BarChart3, LayoutDashboard, Wallet, Receipt, HandCoins, Handshake, Crown, SlidersHorizontal, Package, PanelLeft, Search, Bell, LogOut, UserRound, BellRing, Building2, CalendarDays, ChevronDown, ChevronRight, Inbox, Link2, TrendingUp, Lock, ShieldCheck, Mail, FileText, Gift, CreditCard } from 'lucide-react';
+import { CalendarCheck, Map as MapIcon, Users, BedDouble, UtensilsCrossed, ShoppingCart, ClipboardList, BarChart3, LayoutDashboard, Wallet, Receipt, HandCoins, Handshake, Crown, SlidersHorizontal, Package, PanelLeft, Search, Bell, LogOut, UserRound, BellRing, Building2, CalendarDays, ChevronDown, ChevronRight, Inbox, Link2, TrendingUp, Lock, ShieldCheck, Mail, FileText, Gift } from 'lucide-react';
 import { DBProvider, useDB } from './store.jsx';
 import HelpChat from './HelpChat.jsx';
 import { PLAN_IDS, PLAN_NAMES, setPlan, usePlan } from './planStore.js';
@@ -71,7 +71,7 @@ const leaves = x => x.flatMap(k => Array.isArray(k[1]) ? leaves(k[1]) : [k[1]]);
 const NAV = [
   [null, [['Tổng quan', LayoutDashboard, '/overview']]],
   ['PMS - VẬN HÀNH', [['Lễ tân', CalendarCheck, PMS_OPS[0][1]], ['Sơ đồ phòng', MapIcon, PMS_OPS[1][1]], ['Đặt phòng', ClipboardList, PMS_OPS[2][1]], ['Quản lý khách', Users, PMS_OPS[3][1]], ['Quản lý khuyến mãi', Gift, '/pms/khuyen-mai'], ['Thông báo lưu trú', FileText, '/pms/thong-bao-luu-tru'], ['Buồng phòng', BedDouble, PMS_OPS[4][1]], ['Duyệt yêu cầu', ShieldCheck, '/pms/duyet-yeu-cau'], ['Nhà hàng', UtensilsCrossed, PMS_OPS[5][1]], ['Quản lý kho', Package, STOCK], ['Bán hàng tại quầy', ShoppingCart, SALES[0][1]]]],
-  ['TÀI CHÍNH', [['Hóa đơn', Receipt, FIN_T[0][1]], ['Quản lý dòng tiền', Wallet, FIN_T[1][1]], ['Quản lý công nợ', HandCoins, FIN_T[2][1]], ['Quản lý bàn giao ca', Handshake, '/pms/quan-ly-ca'], ['Bellhop Payment', CreditCard, '/pms/tai-chinh/payment'], ['Bellhop Invoice', FileText, '/pms/tai-chinh/bellhop-invoice']]],
+  ['TÀI CHÍNH', [['Hóa đơn', Receipt, FIN_T[0][1]], ['Quản lý dòng tiền', Wallet, FIN_T[1][1]], ['Quản lý công nợ', HandCoins, FIN_T[2][1]], ['Quản lý bàn giao ca', Handshake, '/pms/quan-ly-ca']]],
   ['PHÂN TÍCH', [['Phân tích', BarChart3, FIN_A]]],
   ['BELLHOP EXTRANET', [['Lịch phòng', CalendarDays, [['Bán phòng', '/sales'], ['Cập nhật hàng loạt', '/bulk']]],
     ['Đặt phòng OTA', Inbox, '/booking'], ['Đồng bộ', Link2, '/sync'],
@@ -80,7 +80,7 @@ const NAV = [
 ];
 
 // gói tối thiểu (0 Miễn phí · 1 Cơ bản · 2 Nâng cao · 3 Chuyên nghiệp) để dùng từng mục; mục không có tên ở đây dùng được ở mọi gói
-const MIN = { 'BELLHOP EXTRANET': 2, 'Nhà hàng': 2, 'Quản lý mua hàng': 1, 'Thông báo lưu trú': 1, 'Duyệt yêu cầu': 1, 'Phân tích': 2, 'Hóa đơn': 1, 'Quản lý công nợ': 1, 'Giá thông minh': 3, 'Quản lý khuyến mãi': 2, 'Bellhop Payment': 2, 'Bellhop Invoice': 2, 'Tiếp thị Email': 2, 'Lịch phòng': 2, 'Đặt phòng OTA': 2, 'Đồng bộ': 2, 'Công cụ tối ưu doanh thu': 2 };
+const MIN = { 'BELLHOP EXTRANET': 2, 'Nhà hàng': 2, 'Quản lý mua hàng': 1, 'Thông báo lưu trú': 1, 'Duyệt yêu cầu': 1, 'Phân tích': 2, 'Hóa đơn': 1, 'Quản lý công nợ': 1, 'Giá thông minh': 3, 'Quản lý khuyến mãi': 2, 'Tiếp thị Email': 2, 'Lịch phòng': 2, 'Đặt phòng OTA': 2, 'Đồng bộ': 2, 'Công cụ tối ưu doanh thu': 2 };
 // mọi mục thuộc BELLHOP EXTRANET (bị khoá) dùng chung một trang giới thiệu
 const EXTRANET = NAV.find(g => g[0] === 'BELLHOP EXTRANET')[1].map(i => i[0]), upg = n => `/upgrade/${slugOf(EXTRANET.includes(n) ? 'BELLHOP EXTRANET' : n)}`;
 // MIN áp dụng cho cả mục lớn lẫn mục con (vd. Tài chính → Hóa đơn)
@@ -173,7 +173,7 @@ export default function App() {
         <Route path={FIN_T[0][1]} element={<Invoices />} /><Route path={FIN_T[1][1]} element={<CashFlow />} /><Route path={FIN_T[2][1]} element={<Debts />} /><Route path="/pms/quan-ly-ca" element={<ShiftManage />} /><Route path="/pms/duyet-yeu-cau" element={<Approvals />} /><Route path="/pms/thong-bao-luu-tru" element={<StayNotice />} /><Route path={PMS_OPS[0][1]} element={<FrontDesk />} /><Route path={PMS_OPS[1][1]} element={<FrontDesk start="cal" rooms />} /><Route path={PMS_OPS[2][1]} element={<Bookings />} /><Route path={PMS_OPS[4][1]} element={<Housekeeping />} /><Route path={PMS_OPS[5][1]} element={<FnB />} /><Route path={PMS_OPS[6][1]} element={<Navigate to={STOCK[0][1]} replace />} /><Route path={PMS_OPS[7][1]} element={<Navigate to={SALES[0][1]} replace />} /><Route path={SALES[0][1]} element={<PosInvoice />} /><Route path={SALES[1][1][0][1]} element={<Campaigns />} /><Route path={SALES[1][1][1][1]} element={<EmailHistory />} /><Route path={SALES[1][1][2][1]} element={<SmtpConfig />} /><Route path={STOCK[0][1]} element={<StockConfig />} /><Route path={STOCK[1][1]} element={<StockOps />} /><Route path={STOCK[2][1]} element={<Purchasing />} /><Route path={PMS_OPS[3][1]} element={<Guests />} /><Route path={SHIFT[0]} element={<FrontDesk start="shift" />} /><Route path={FIN_A[0][1]} element={<GeneralStats />} /><Route path={FIN_A[1][1]} element={<OpsStats />} /><Route path={FIN_A[2][1]} element={<Revenue />} /><Route path={FIN_A[3][1]} element={<Reports />} />
         <Route path="/sales" element={<Sales />} /><Route path="/bulk" element={<Bulk />} />
         <Route path="/booking" element={<Booking />} /><Route path="/sync" element={<Sync />} />
-        <Route path="/smart" element={<Smart />} /><Route path="/pms/khuyen-mai" element={<Promotions />} />{[['Bellhop Payment', '/pms/tai-chinh/payment'], ['Bellhop Invoice', '/pms/tai-chinh/bellhop-invoice']].map(([t, to]) => <Route key={to} path={to} element={<Soon t={t} />} />)}
+        <Route path="/smart" element={<Smart />} /><Route path="/pms/khuyen-mai" element={<Promotions />} />
         <Route path="/dynamic" element={<Dynamic />} /><Route path="/dynamic/new" element={<DynamicForm />} /><Route path="/dynamic/edit/:id" element={<DynamicForm />} />
         <Route path="/account" element={<Account />} /><Route path="/hotel" element={<SL><Hotel /></SL>} />
         <Route path="/rooms" element={<SL><Rooms /></SL>} /><Route path="/rooms/new" element={<RoomForm />} /><Route path="/rooms/edit/:id" element={<RoomForm />} />
